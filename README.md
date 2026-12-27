@@ -3,7 +3,7 @@
 A 3D winter ski map with GPS. Choose the ski area at the top of the panel:
 
 - **Serre Chevalier:** pistes, lifts, off-piste routes, ski tours, and cliff and avalanche warnings.
-- **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No avalanche bulletin or snow depth, so every route is judged as if the avalanche level were 3 of 5. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source.
+- **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No avalanche bulletin or snow depth, so every route is judged as if the avalanche level were 3 of 5. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
 
 **This is a personal planning tool, not a safety forecast.** Route lines can be tens of metres off, and the snow and avalanche information goes out of date. Always check the official [Météo-France avalanche bulletin](https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche) and the conditions on the ground before you go. For Switzerland, use the [SLF bulletin](https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/).
 
@@ -27,7 +27,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-5`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-2-` too. `tools/` holds the scripts that built those areas.
+If you change any file, raise the cache version (`sc-6`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too. `tools/` holds the scripts that built those areas.
 
 ## Credits
 
