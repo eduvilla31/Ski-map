@@ -1,6 +1,6 @@
 # Ski-map
 
-A 3D winter ski map with GPS. Choose the ski area at the top of the panel:
+The start page (`index.html`) suggests ski tours, off-piste routes and pistes from your level, time, avalanche level, gear and the weather. It can also send friends a link with your spot. The 3D winter map with GPS is `map.html`. Areas:
 
 - **Serre Chevalier:** pistes, lifts, off-piste routes, ski tours, and cliff and avalanche warnings.
 - **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No avalanche bulletin or snow depth, so every route is judged as if the avalanche level were 3 of 5. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
@@ -8,6 +8,10 @@ A 3D winter ski map with GPS. Choose the ski area at the top of the panel:
 **This is a personal planning tool, not a safety forecast.** Route lines can be tens of metres off, and the snow and avalanche information goes out of date. Always check the official [Météo-France avalanche bulletin](https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche) and the conditions on the ground before you go. For Switzerland, use the [SLF bulletin](https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/).
 
 Tap an empty part of the map, or ⤢, for full screen. Tap again to bring the panel back.
+
+## How suggestions work
+
+You enter the avalanche level yourself from the official bulletin. Level 2 leaves out routes touching ground of 40° or more, level 3 leaves out 35° or more, level 4 leaves out 30° or more and routes below steep slopes, and level 5 leaves out everything. Zermatt's marked yellow runs are allowed up to level 3, only when the resort has opened them. Routes above your level, on glaciers without gear, starting at a hut, too long for the day, or too windy or cloudy are left out too. A suggestion is never a statement that a route is safe.
 
 ## Install on iPhone
 
@@ -29,7 +33,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-7`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too. `tools/` holds the scripts that built those areas.
+If you change any file, raise the cache version (`sc-8`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas.
 
 ## Credits
 
