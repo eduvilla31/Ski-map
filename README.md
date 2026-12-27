@@ -11,7 +11,9 @@ Tap an empty part of the map, or ⤢, for full screen. Tap again to bring the pa
 
 ## How suggestions work
 
-You enter the avalanche level yourself from the official bulletin. Level 2 leaves out routes touching ground of 40° or more, level 3 leaves out 35° or more, level 4 leaves out 30° or more and routes below steep slopes, and level 5 leaves out everything. Zermatt's marked yellow runs are allowed up to level 3, only when the resort has opened them. Routes above your level, on glaciers without gear, starting at a hut, too long for the day, or too windy or cloudy are left out too. A suggestion is never a statement that a route is safe.
+You enter the avalanche level yourself from the official bulletin. Level 2 leaves out routes touching ground of 40° or more, level 3 leaves out 35° or more, level 4 leaves out 30° or more and routes below steep slopes, and level 5 leaves out everything. Zermatt's marked yellow runs are allowed up to level 3, only when the resort has opened them. Routes without a mapped line, two or more steps above your level, on glaciers without gear, over 10 hours, or too windy, cloudy or late are left out too.
+
+There are always at least five suggestions. When fewer routes match fully, close matches fill the list and say what does not fit: longer, one step harder, the other type, a hut start or another area. The avalanche, gear and weather rules are never relaxed. If they leave fewer than five, pistes fill the list. A suggestion is never a statement that a route is safe.
 
 ## Install on iPhone
 
@@ -33,7 +35,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-9`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas.
+If you change any file, raise the cache version (`sc-10`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas.
 
 ## Credits
 
