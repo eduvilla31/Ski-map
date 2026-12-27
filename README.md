@@ -7,6 +7,8 @@ A 3D winter ski map with GPS. Choose the ski area at the top of the panel:
 
 **This is a personal planning tool, not a safety forecast.** Route lines can be tens of metres off, and the snow and avalanche information goes out of date. Always check the official [Météo-France avalanche bulletin](https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche) and the conditions on the ground before you go. For Switzerland, use the [SLF bulletin](https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/).
 
+Tap an empty part of the map, or ⤢, for full screen. Tap again to bring the panel back.
+
 ## Install on iPhone
 
 1. Open the map's link in Safari.
@@ -27,7 +29,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-6`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too. `tools/` holds the scripts that built those areas.
+If you change any file, raise the cache version (`sc-7`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too. `tools/` holds the scripts that built those areas.
 
 ## Credits
 
