@@ -346,7 +346,7 @@ $('bD').onclick=()=>{if(!SN)return;snowOn=!snowOn;pr('bD',snowOn);$('ks').hidden
 $('bA').onclick=async()=>{slope=!slope;if(slope&&cliffs){cliffs=autoC=false;pr('bC',false)}if(slope&&snowOn)$('bD').click();pr('bA',slope);$('k2').hidden=!slope;dirty=true;if(!TX.slo)await Promise.all([tex('slow','slope-wide.png'),tex('slo','slope.png')]).catch(()=>{slope=false;pr('bA',false);$('k2').hidden=true})};
 $('zi').onclick=()=>{goal.d*=.65;clampG()};$('zo').onclick=()=>{goal.d*=1.5;clampG()};$('rl').onclick=()=>goal.yaw-=.5;$('rr').onclick=()=>goal.yaw+=.5;$('hm').onclick=home;
 $('td').onclick=()=>{const f=goal.p>1.4;goal.p=f?.62:1.565;if(!f)turn(M.PI);$('td').textContent=f?'2D':'3D';dirty=true};
-$('bN').onclick=()=>{shady=!shady;pr('bN',shady);dirty=true};$('wh').onclick=()=>{if(sel)select(null);setTab('w');$('panel').scrollTop=0;document.body.classList.remove('big');$('grow').textContent='⤢';if(me)go(me);};
+$('bN').onclick=()=>{shady=!shady;pr('bN',shady);dirty=true};$('wh').onclick=()=>{if(sel)select(null);setTab('w');$('panel').scrollTop=0;document.body.classList.remove('big');$('grow').textContent='⤢';if(me)go(me);if(canGPS())$('gps').click()};
 $('lx').onclick=endLive;$('lgx').onclick=()=>saveGpx(live.f);$('lpp').onclick=()=>{$('lpos').hidden=!$('lpos').hidden};
 $('lsim').onclick=()=>{const L=live,T=L.f.cum[L.f.dn];if(L.sim?.on){L.sim.on=false;$('lsim').textContent='Continue';return}if(!L.sim||L.sim.s>=T)L.sim={s:0};L.sim.on=true;$('lsim').textContent='Pause';$('lm').textContent='This is a preview, not your position.'};
 $('lqg').onclick=()=>{const c=parse($('lq').value);if(!c)return $('lm').textContent='I can’t read those coordinates. Try a format like 44.9349, 6.4915.';if(!inside(...c))return $('lm').textContent='That spot is outside this map.';if(live.sim)live.sim.on=false;$('lsim').textContent='Preview';$('lm').textContent='Showing the position you pasted. It does not move by itself.';follow(...toXZ(...c))};
@@ -388,7 +388,7 @@ function drawPeople(){if(tab!=='w')return;const L=$('list');$('lt').textContent=
  L.textContent='';for(const p of people){const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span'),n=document.createElement('b'),m=document.createElement('small'),t=document.createElement('em');i.className='w';n.textContent=names[p.id]||'Someone';m.textContent=(p.msg?p.msg+'. ':'')+near(p.la,p.lo);t.textContent=ago(p.at);s.append(n,m);b.append(i,s,t);b.onclick=e=>{e.stopPropagation();go(p)};li.append(b);L.append(li)}
  $('note').innerHTML=`<p><b>Pins do not move by themselves.</b> Claude blocks live GPS in shared pages, so each person updates their own pin. Check the time next to a name before you rely on it.</p><p><b>In an accident, call 112</b> and read out the coordinates above. Never wait for someone to look at this map.</p>`}
 async function startPeople(){refresh();$('ms').value=me?.msg||'';
- try{const pp=document.permissionsPolicy||document.featurePolicy;if(navigator.geolocation&&pp?.allowsFeature('geolocation'))$('gps').hidden=false}catch{}
+ $('gps').hidden=!canGPS();
  const use=async n=>{try{return await window.claude?.use?.(n)||null}catch{return null}};[db,usr]=await Promise.all([use('db'),use('user')]);if(!db||!usr){drawPeople();return}
  try{uid=await usr.id()}catch{}drawPeople();if(!uid)return;
  try{db.collection('people').onSnapshot(async s=>{rows=s.docs.map(d=>{const v=d.data()||{};return{id:d.id,la:+v.la,lo:+v.lo,at:+v.at||0,msg:String(v.msg||'').slice(0,60)}}).filter(p=>isFinite(p.la)&&isFinite(p.lo)&&inside(p.la,p.lo));
@@ -397,7 +397,7 @@ async function startPeople(){refresh();$('ms').value=me?.msg||'';
 $('tap').onclick=()=>place(true);$('askx').onclick=()=>place(false);
 $('cog').onclick=()=>{const c=parse($('co').value);if(!c)return say('I can’t read those coordinates. Try a format like 44.9349, 6.4915.');$('co').value='';setMe(...c)};
 $('co').onkeydown=e=>{if(e.key==='Enter')$('cog').click()};
-$('gps').onclick=()=>{say('Finding you…');navigator.geolocation.getCurrentPosition(p=>setMe(p.coords.latitude,p.coords.longitude),()=>say('GPS is not available here. Paste your coordinates or tap the map.'),{enableHighAccuracy:true,timeout:15000})};
+$('gps').onclick=()=>{say('Finding you…');navigator.geolocation.getCurrentPosition(p=>{if(!live&&!sel)setMe(p.coords.latitude,p.coords.longitude)},e=>say(e.code===1?'Location is blocked. On iPhone, open Settings, Privacy & Security, Location Services, Safari Websites and choose While Using the App. Then try again.':'No GPS signal. Try again with a clear view of the sky, paste your coordinates or tap the map.'),{enableHighAccuracy:true,timeout:20000})};
 $('ms').onchange=()=>{if(!me)return;me.msg=$('ms').value.trim();keep();if(shared)send()};
 $('sh').onclick=async()=>{const b=$('sh');b.disabled=true;say('');me.msg=$('ms').value.trim();keep();if(shared){if(await unsend())shared=false}else if(await send())shared=true;b.disabled=false;drawPeople()};
 $('rm').onclick=async()=>{if(shared&&!await unsend())return;shared=false;me=null;keep();say('');refresh()};

@@ -22,7 +22,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-2`) at the top of `sw.js` so installed copies update.
+If you change any file, raise the cache version (`sc-3`) at the top of `sw.js` so installed copies update.
 
 ## Credits
 
