@@ -1,0 +1,98 @@
+{
+ "issued": "26 December, 16:00",
+ "label": "27 December 2026",
+ "until": "2026-12-27T18:00:00+01:00",
+ "outlook": "2026-12-28T18:00:00+01:00",
+ "bulletin": {
+  "Pelvoux": {
+   "hi": 2,
+   "lo": 1,
+   "alt": 2000,
+   "asp": [
+    "N",
+    "NE",
+    "NW"
+   ],
+   "txt": "Wind slabs on shady slopes above about 2,000 m, some over an old weak layer that can let a slab break away at a distance."
+  },
+  "Thabor": {
+   "hi": 2,
+   "lo": 1,
+   "alt": 2000,
+   "asp": [
+    "N",
+    "NE",
+    "NW"
+   ],
+   "txt": "Wind slabs on shady slopes above about 2,000 m, some over an old weak layer that can let a slab break away at a distance."
+  },
+  "Queyras": {
+   "hi": 2,
+   "lo": 1,
+   "alt": 2000,
+   "asp": [
+    "N",
+    "NE",
+    "NW"
+   ],
+   "txt": "Wind slabs on shady slopes above about 2,000 m, some over an old weak layer that can let a slab break away at a distance."
+  },
+  "Oisans": {
+   "hi": 2,
+   "lo": 1,
+   "alt": 2000,
+   "asp": [
+    "N",
+    "NE",
+    "NW",
+    "E",
+    "W"
+   ],
+   "txt": "Fresh wind slabs above about 2,000 to 2,300 m, and a few slides of the whole snowpack on steep grass."
+  }
+ },
+ "days": {
+  "2026-12-24": {
+   "snow": 0,
+   "gust": 124,
+   "dir": 351,
+   "tmax": 0.4,
+   "iso": 2600
+  },
+  "2026-12-25": {
+   "snow": 0,
+   "gust": 129,
+   "dir": 349,
+   "tmax": 4.2,
+   "iso": 3000
+  },
+  "2026-12-26": {
+   "snow": 0,
+   "gust": 62,
+   "dir": 2,
+   "tmax": 5.7,
+   "iso": 3840
+  },
+  "2026-12-27": {
+   "snow": 0,
+   "gust": 117,
+   "dir": 340,
+   "tmax": 3.5,
+   "iso": 2440
+  },
+  "2026-12-28": {
+   "snow": 0,
+   "gust": 102,
+   "dir": 347,
+   "tmax": 0.5,
+   "iso": 2400
+  },
+  "2026-12-29": {
+   "snow": 0,
+   "gust": 38,
+   "dir": 325,
+   "tmax": 0.5,
+   "iso": 2400
+  }
+ }
+}

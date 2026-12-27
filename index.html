@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Serre Chevalier ski map</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ski map">
+<meta name="theme-color" content="#0d2136">
+<meta name="claude:search" content="An interactive 3D winter map of the Serre Chevalier ski area, in the style of FATMAP. Tilt and rotate the mountains, browse every piste, lift, 19 off-piste routes and 18 ski tours around Briançon, La Grave and the Clarée, switch on slope angles or estimated snow depth, read elevation profiles, see avalanche and cliff warnings along each route, and follow a run point by point. People can pin where they are and share it with their group. Snowy relief with a panel of route cards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101d2b);--ink:light-dark(#0d2136,#eaf2fa);--soft:light-dark(#e9f0f7,#1b2d40);--mute:light-dark(#4b6076,#a5b9cc);--line:light-dark(#cbd8e5,#30475d);--off:light-dark(#d1006c,#ff5cab);--act:#d1006c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;overflow:hidden;display:grid;grid-template:minmax(0,1fr)/380px minmax(0,1fr)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--off);outline-offset:2px}
+h1,h2,h3,p{margin:0}a{color:inherit}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#map{position:relative;overflow:hidden;background:#cfe0ef;order:2;touch-action:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#labels span{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none;font-size:13px;line-height:1.1;font-weight:600;color:#0d2136;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff,0 0 5px #fff;will-change:transform}
+#labels .v{font-weight:800;font-size:15px}
+#labels .r{background:var(--act);color:#fff;text-shadow:none;padding:5px 8px 3px;border-radius:4px}
+.ctl{position:absolute;right:12px;top:12px;display:grid;gap:6px}
+.ctl button,.lay button{min-width:44px;height:44px;border:0;border-radius:8px;background:#fff;color:#0d2136;font-weight:800;box-shadow:0 1px 5px #0d213655}
+.lay{position:absolute;left:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;right:68px}
+.lay button{padding:3px 10px 0;font-size:15px;font-weight:600}
+.lay button[aria-pressed=true]{background:#0d2136;color:#fff}
+#key{position:absolute;left:12px;top:64px;display:flex;border-radius:6px;overflow:hidden;font-size:13px;font-weight:600;color:#0d2136}
+#key[hidden]{display:none}#key b{padding:5px 9px 3px;font-weight:600}
+.key2{position:absolute;left:12px;top:64px;display:grid;gap:6px;justify-items:start}.key2[hidden]{display:none}
+#key{position:static}#bN{height:44px;border:0;border-radius:8px;background:#fff;color:#0d2136;font-size:14px;font-weight:600;padding:3px 12px 0;box-shadow:0 1px 5px #0d213655}#bN[aria-pressed=true]{background:#0d2136;color:#fff}
+.snow{margin-top:14px;padding:11px 13px 10px;border-radius:8px;background:var(--soft);font-size:15px;line-height:1.4}.snow>b{display:block;font-size:17px}.bar{display:flex;height:14px;border-radius:4px;overflow:hidden;margin:8px 0 5px}.bar i{flex:1}.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}.snow p{margin-top:6px}
+#ks{display:flex;border-radius:6px;overflow:hidden;font-size:13px;font-weight:600;color:#fff;position:absolute;left:12px;top:64px}#ks[hidden]{display:none}#ks b{padding:5px 8px 3px;font-weight:600}
+#labels .k{font-size:13px;font-weight:800;color:#fff;text-shadow:none;padding:3px 6px 1px;border-radius:3px}
+#labels .t{background:#6420c0}
+#labels .w{color:#fff;background:#0068c9;text-shadow:none;padding:5px 9px 3px;border-radius:12px;border:2px solid #fff;font-weight:800;max-width:180px;overflow:hidden;text-overflow:ellipsis}#labels .w.me{background:#d1006c}
+#ask{position:absolute;left:12px;right:68px;bottom:34px;display:flex;gap:10px;align-items:center;justify-content:space-between;background:#0d2136;color:#fff;border-radius:10px;padding:8px 8px 8px 14px;font-weight:600}#ask[hidden]{display:none}#ask button{height:44px;border:0;border-radius:8px;background:#fff;color:#0d2136;font-weight:800;padding:3px 14px 0;flex:none}
+#loc{padding:16px 16px 6px}#loc[hidden]{display:none}#loc h2{font-size:22px;line-height:1.15;margin:0 0 2px}#loc input{width:100%;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px 12px 0}
+#loc label{display:block;font-weight:600;margin-top:14px}#loc .row{display:flex;gap:8px;margin-top:5px}#loc .row button,#loc .wide{min-height:44px;border-radius:8px;border:2px solid var(--act);background:var(--act);color:#fff;font-weight:800;padding:3px 14px 0;flex:none}
+#loc .wide{width:100%;margin-top:12px;min-height:48px}#loc .alt{background:none;color:var(--off);border-color:var(--off)}#loc small{display:block;font-size:14px;line-height:1.4;color:var(--mute);margin-top:6px}#loc [hidden]{display:none}#say{font-weight:600;margin-top:10px}#say:empty{display:none}
+#list i.w{background:#0068c9}
+#fly{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);height:44px;padding:3px 20px 0;border:0;border-radius:22px;background:var(--act);color:#fff;font-weight:800}
+#fly[hidden]{display:none}
+#att{position:absolute;right:0;bottom:0;background:#ffffffd0;color:#0d2136;font-size:13px;line-height:1.3;padding:3px 8px 2px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#0d2136;font-weight:600;pointer-events:none}
+#msg[hidden]{display:none}
+#tip{position:absolute;left:0;top:0;background:#0d2136;color:#fff;padding:5px 9px 3px;border-radius:5px;font-size:14px;pointer-events:none;white-space:nowrap}
+#tip[hidden]{display:none}
+#panel{overflow-y:auto;overscroll-behavior:contain;border-right:1px solid var(--line)}
+.pad{padding:16px 16px 0}
+h1{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
+#risk{margin:12px 16px 0;background:light-dark(#ffe98a,#5b4a00);border-radius:8px;padding:11px 14px 10px;font-size:15px;line-height:1.4}
+#risk b{font-weight:800}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:14px 16px 0}
+.tabs button{flex:1 1 auto;font-size:15px;min-height:44px;border:0;border-radius:8px;background:var(--soft);font-weight:600;padding:4px 4px 0}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.fil{display:flex;gap:6px;padding:8px 16px 0;overflow-x:auto;scrollbar-width:none}
+.fil button{flex:none;min-height:44px;padding:3px 13px 0;border:1px solid var(--line);border-radius:22px;background:none;font-size:15px}
+.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#q{width:calc(100% - 32px);margin:10px 16px 4px;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px 12px 0}
+ul{list-style:none;margin:0;padding:0}
+#list button{width:100%;display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:10px 16px 8px;min-height:54px}
+#list button:hover{background:var(--soft)}
+#list i,.badge i{width:18px;height:18px;border-radius:50%;display:block}
+#list small,.src{display:block;color:var(--mute);font-size:14px;line-height:1.35}
+#list b{font-weight:600}#list em{font-style:normal;font-size:14px;color:var(--mute);white-space:nowrap}
+#list .o i{border-radius:4px;transform:rotate(45deg) scale(.8)}
+.note{padding:14px 16px 24px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}.note b{color:var(--ink)}.note p+p{margin-top:10px}
+#det{padding:10px 16px 28px}
+#det h2{font-size:28px;line-height:1.08;font-weight:800;margin:4px 0 6px}
+#det h3{font-size:16px;font-weight:800;margin:16px 0 2px}
+#back{min-height:44px;border:0;background:none;padding:3px 0 0;font-weight:600;color:var(--off)}
+.badge{display:flex;gap:8px;align-items:center;font-weight:600;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin:14px 0 4px}
+.facts b{display:block;font-size:22px;line-height:1.1;font-weight:800}.facts span{font-size:14px;color:var(--mute)}
+.warn{margin-top:14px;padding:11px 13px 9px;border-radius:8px;background:light-dark(#ffe1ee,#4c1331);font-size:15px;line-height:1.4}
+#prof{display:block;width:100%;height:132px;margin-top:12px;touch-action:pan-y;cursor:crosshair}
+#read{font-size:14px;color:var(--mute);min-height:21px}
+.go{display:flex;gap:8px;margin-top:12px}
+.go button{flex:1;min-height:48px;border-radius:8px;border:2px solid var(--act);background:var(--act);color:#fff;font-weight:800;padding:3px 8px 0}
+.go .sv{background:none;color:var(--off);border-color:var(--off)}
+@media(max-width:760px){body{grid-template:minmax(0,54fr) minmax(0,46fr)/minmax(0,1fr)}body.big{grid-template-rows:minmax(0,1fr) 0}#map{order:0}#panel{border:0}h1{font-size:28px}#att{font-size:13px}}
+@media(min-width:761px){#grow{display:none}}
+.lay #bW{display:none}
+#go1{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:10px;background:var(--act);color:#fff;font-weight:800;font-size:19px;padding:4px 12px 0}
+.dz{margin-top:14px;border-radius:10px;background:var(--soft);overflow:hidden}.dz>p{padding:0 13px 11px;font-size:15px;line-height:1.4}.dz h3{margin:0!important;padding:12px 13px 2px;font-size:19px!important;line-height:1.2}
+.dz button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:10px 13px 9px;font-size:15px;line-height:1.4}.dz button b{display:block;font-size:16px}
+.dz button i,.n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:15px;line-height:1;padding-top:2px}
+.dz button em{font-style:normal;font-weight:600}
+#labels .n{border:2px solid #fff;text-shadow:none;box-shadow:0 0 4px #0007}
+.dif{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0 4px;font-size:15px}.dif u{display:inline-flex;gap:3px;text-decoration:none;margin-inline-end:8px}.dif u i{width:16px;height:8px;border-radius:2px;background:var(--line)}.dif u i.on{background:var(--ink)}
+#list .c{color:var(--ink);font-weight:600}#list .c::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--k);margin-inline-end:5px}
+#live{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;color:#0d2136}#live[hidden]{display:none}#live>div{pointer-events:auto}
+#lb{margin:10px;border-radius:12px;padding:12px 14px 10px;font-size:16px;line-height:1.35;background:#fff;box-shadow:0 1px 8px #0d213666}#lb b{display:block;font-size:23px;line-height:1.15;font-weight:800}
+#lc{background:#fff;padding:12px 14px 14px;box-shadow:0 -1px 8px #0d213655}#lc h2{font-size:18px;line-height:1.2}.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 10px}.st b{display:block;font-size:19px;white-space:nowrap;line-height:1.1}.st span{font-size:13px;color:#4b6076}
+#lp{height:8px;border-radius:4px;overflow:hidden;position:relative;background:#cbd8e5;display:block}#lp i{position:absolute;top:0;bottom:0}#lp u{position:absolute;top:0;bottom:0;width:4px;background:#0d2136;box-shadow:0 0 0 2px #fff}
+.lr{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.lr[hidden]{display:none}.lr button{flex:1 1 auto;min-height:46px;border-radius:8px;border:2px solid #d1006c;background:#fff;color:#d1006c;font-weight:800;padding:3px 10px 0}.lr button.f{background:#d1006c;color:#fff}.lr input{flex:1 1 160px;min-height:46px;border:1px solid #8a9bad;border-radius:8px;background:#fff;color:#0d2136;padding:3px 12px 0}
+#lm{font-size:15px;line-height:1.4;margin-top:8px}#lm:empty{display:none}
+#map.on .lay,#map.on .ctl,#map.on .key2,#map.on #ks,#map.on #att,#map.on #ask{display:none}
+</style></head><body>
+<main id="map" aria-label="3D map"><canvas id="c" tabindex="0" aria-label="3D map. Drag to move, pinch or scroll to zoom, use two fingers or right-drag to rotate and tilt. Arrow keys move, Q and E rotate, plus and minus zoom."></canvas>
+<div id="labels" aria-hidden="true"></div><div id="tip" hidden></div>
+<div class="lay"><button id="bW" aria-pressed="true">Winter</button><button id="bA" aria-pressed="false">Slopes</button><button id="bC" aria-pressed="false">Cliffs</button><button id="bD" aria-pressed="false">Snow</button><button id="bS" aria-pressed="false">Summer</button></div>
+<div id="ks" hidden><b style="background:#9c5a1c">under 50 cm</b><b style="background:#8fd0f5;color:#0d2136">50+</b><b style="background:#2f7fd6">80+</b><b style="background:#1b2f8f">120+</b></div>
+<div class="key2" id="k2" hidden><div id="key"><b style="background:#fadc14">30°</b><b style="background:#ff8214">35°</b><b style="background:#e1141e;color:#fff">40°</b><b style="background:#963caf;color:#fff">45°+</b></div><button id="bN" aria-pressed="false">Only shady slopes over 2,000 m</button></div>
+<div class="ctl"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="rl" aria-label="Rotate left">↺</button><button id="rr" aria-label="Rotate right">↻</button><button id="td" aria-label="Switch between 2D and 3D">2D</button><button id="wh" aria-label="Show my location"><svg width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true" fill="none" stroke="#d1006c" stroke-width="2.4"><circle r="6"/><path d="M0-10V-6M0 6V10M-10 0H-6M6 0H10"/><circle r="1.6" fill="#d1006c"/></svg></button><button id="hm" aria-label="Show the whole area"><svg id="nd" width="22" height="22" viewBox="-11 -11 22 22" aria-hidden="true"><path d="M0-10 5 0H-5Z" fill="#d1006c"/><path d="M0 10 5 0H-5Z" fill="#8a9bad"/></svg></button><button id="grow" aria-label="Make the map larger or smaller">⤢</button></div>
+<div id="ask" hidden><span>Tap where you are on the map</span><button id="askx">Cancel</button></div><button id="fly" hidden>Stop</button>
+<div id="msg">Loading the mountains…</div>
+<div id="live" hidden><div id="lb" role="status" aria-live="polite"></div><div id="lc"><h2 id="ln"></h2><div class="st"><div><b id="s1"></b><span>to go</span></div><div><b id="s2"></b><span id="s2t">drop left</span></div><div><b id="s3"></b><span>altitude</span></div><div><b id="s4"></b><span>off the line</span></div></div><span id="lp"></span><p id="lm"></p>
+<div class="lr" id="lpos" hidden><input id="lq" autocomplete="off" aria-label="GPS coordinates" placeholder="44.9349, 6.4915"><button class="f" id="lqg">Place me</button></div>
+<div class="lr"><button class="f" id="lgps" hidden>Start GPS</button><button id="lsim">Preview</button><button id="lpp">Paste position</button><button id="lgx">GPX file</button><button id="lx">End</button></div></div></div>
+<div id="att">© OpenStreetMap contributors, IGN, Mapzen terrain, Camptocamp</div></main>
+<section id="panel" aria-label="Routes">
+<div id="home"><div class="pad"><h1>Serre Chevalier</h1></div>
+<div id="risk"></div>
+<div class="tabs" role="tablist"><button role="tab" id="to" aria-selected="true">Off-piste</button><button role="tab" id="tt" aria-selected="false">Ski tours</button><button role="tab" id="tp" aria-selected="false">Pistes</button><button role="tab" id="tl" aria-selected="false">Lifts</button><button role="tab" id="ts" aria-selected="false">Saved</button><button role="tab" id="tw" aria-selected="false">People</button></div>
+<div id="loc" hidden><h2 id="lt">Where are you?</h2><p id="ls">Put yourself on the map, then share your spot with your group.</p>
+<button class="wide" id="gps" hidden>Use my GPS</button><button class="wide" id="tap">Tap my spot on the map</button>
+<label for="co">Or paste your GPS coordinates</label><div class="row"><input id="co" inputmode="text" autocomplete="off" placeholder="44.9349, 6.4915"><button id="cog">Place</button></div>
+<small>iPhone: open the Compass app, hold the coordinates at the bottom, then tap Copy. Android: hold your blue dot in Google Maps and copy the numbers.</small>
+<div id="mine" hidden><label for="ms">Note for the group (optional)</label><input id="ms" maxlength="60" placeholder="Lunch at the Bachas at 12:30" style="margin-top:5px">
+<button class="wide" id="sh">Share my spot</button><button class="wide alt" id="rm">Remove me from the map</button></div>
+<p id="say" role="status"></p><small id="shn"></small></div><div class="fil" id="fil"></div><input id="q" type="search" placeholder="Search by name" aria-label="Search by name">
+<ul id="list"></ul>
+<div class="note" id="note"></div></div>
+<div id="det" hidden></div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=Math,cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const COL={g:[.06,.55,.27],b:[.05,.35,.85],r:[.85,.08,.12],n:[.07,.07,.09],o:[.82,0,.42],l:[.25,.32,.4],t:[.39,.125,.75]};
+const CSSC={g:'#0f8c45',b:'#0d59d9',r:'#d9141f',n:'#15151a'},PN={g:'Green',b:'Blue',r:'Red',n:'Black'},LN={gondola:'Gondola',chair:'Chairlift','cable car':'Cable car',drag:'Drag lift'};
+const GR=['Easy','Moderate','Difficult','Severe'],GC=['#0f8c45','#2b7de9','#d9141f','#15151a'];
+const ASP={N:'North',NE:'North-east',E:'East',SE:'South-east',S:'South',SW:'South-west',W:'West',NW:'North-west'},CL=['under 30°','30–35°','35–40°','40–45°','over 45°'],CC=['#8fb4d6','#fadc14','#ff8214','#e1141e','#963caf'];
+let G,G2,F=[],lab=[],tab='o',fs='',fg='',sel=null,slope=false,snowOn=false,SN=null,goodOnly=false,shady=false,sat=false,placing=false,me=null,people=[],mark=null,flying=null,dirty=true,ready=false;
+let saved=new Set();try{saved=new Set(JSON.parse(localStorage.getItem('sc-saved')||'[]'))}catch{}
+const cam={x:62,z:52,d:120,yaw:.62,p:.62},goal={...cam};
+/* ---------- terrain ---------- */
+const U=.01;
+function hAt(x,z){const g=x>=0&&z>=0&&x<=G.W&&z<=G.H?G:G2,i=M.min(g.nx-1.001,M.max(0,(x-g.x0)/g.W*(g.nx-1))),j=M.min(g.ny-1.001,M.max(0,(z-g.z0)/g.H*(g.ny-1))),a=i|0,b=j|0,u=i-a,v=j-b,k=b*g.nx+a,h=g.h;return h[k]*(1-u)*(1-v)+h[k+1]*u*(1-v)+h[k+g.nx]*(1-u)*v+h[k+g.nx+1]*u*v}
+const inB=(x,z,m=0)=>x>=G2.x0+m&&z>=G2.z0+m&&x<=G2.x0+G2.W-m&&z<=G2.z0+G2.H-m;
+/* ---------- matrices ---------- */
+const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o};
+let RAY,VP,eye=[0,0,0],vw=1,vh=1,dpr=1;
+function matrix(){const cp=M.cos(cam.p),ty=hAt(cam.x,cam.z);eye=[cam.x+cam.d*cp*M.sin(cam.yaw),ty+cam.d*M.sin(cam.p),cam.z-cam.d*cp*M.cos(cam.yaw)];
+ const g=hAt(eye[0],eye[2])+1.2;if(eye[1]<g)eye[1]=g;
+ let f=[cam.x-eye[0],ty-eye[1],cam.z-eye[2]],l=M.hypot(...f);f=f.map(v=>v/l);
+ const u0=[-M.sin(cam.yaw)*M.sin(cam.p)*0,1,0],up=M.abs(f[1])>.995?[-M.sin(cam.yaw),0,M.cos(cam.yaw)]:u0;
+ let s=[f[1]*up[2]-f[2]*up[1],f[2]*up[0]-f[0]*up[2],f[0]*up[1]-f[1]*up[0]];l=M.hypot(...s);s=s.map(v=>v/l);
+ const u=[s[1]*f[2]-s[2]*f[1],s[2]*f[0]-s[0]*f[2],s[0]*f[1]-s[1]*f[0]],D=(a)=>-(a[0]*eye[0]+a[1]*eye[1]+a[2]*eye[2]);
+ const V=new Float32Array([s[0],u[0],-f[0],0,s[1],u[1],-f[1],0,s[2],u[2],-f[2],0,D(s),D(u),-D(f),1]);
+ const t=1/M.tan(.38),n=M.max(.15,cam.d*.02),fr=1500,P=new Float32Array([t*vh/vw,0,0,0,0,t,0,0,0,0,(fr+n)/(n-fr),-1,0,0,2*fr*n/(n-fr),0]);
+ if(vw<vh){P[0]=t*1.0;P[5]=t*vw/vh}VP=mul(P,V);RAY=[f,s,u,P[0],P[5]]}
+function proj(x,y,z){const m=VP,w=m[3]*x+m[7]*y+m[11]*z+m[15];if(w<=0)return null;return[(m[0]*x+m[4]*y+m[8]*z+m[12])/w*.5*vw+vw/2,vh/2-(m[1]*x+m[5]*y+m[9]*z+m[13])/w*.5*vh,w]}
+function seen(x,y,z){for(let i=1;i<44;i++){const t=(i/44)**1.6,px=x+(eye[0]-x)*t,pz=z+(eye[2]-z)*t,py=y+(eye[1]-y)*t;if(!inB(px,pz))break;if(hAt(px,pz)>py+.05)return false}return true}
+function cast(mx,my){const[f,s,u,a,b]=RAY,nx=(mx/vw*2-1)/a,ny=(1-my/vh*2)/b,d=[0,1,2].map(i=>f[i]+s[i]*nx+u[i]*ny),at=t=>[eye[0]+d[0]*t,eye[1]+d[1]*t,eye[2]+d[2]*t];let t0=0;for(let t=.2;t<1200;t+=M.max(.12,t*.006)){const p=at(t);if(inB(p[0],p[2])&&p[1]<=hAt(p[0],p[2])){let lo=t0,hi=t;for(let i=0;i<14;i++){const m=(lo+hi)/2,q=at(m);q[1]<=hAt(q[0],q[2])?hi=m:lo=m}return at(hi)}t0=t}return null}
+/* ---------- shaders ---------- */
+function prog(v,f){const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(h));gl.attachShader(p,h)}gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const a=gl.getActiveUniform(p,i).name;u[a]=gl.getUniformLocation(p,a)}return{p,u}}
+let T,L,tv,ti,nt,lv,TX={};
+function setup(){
+ T=prog(`layout(location=0)in vec3 a;layout(location=1)in vec2 n;uniform mat4 m;uniform vec2 s,of;out vec2 uv;out vec3 w;out vec2 nn;void main(){w=a;nn=n;uv=(a.xz-of)/s;gl_Position=m*vec4(a,1.);}`,
+ `in vec2 uv;in vec3 w;in vec2 nn;uniform sampler2D t,k;uniform float o,no,hz;uniform vec4 sn;uniform vec3 fg;uniform vec3 e;out vec4 c;void main(){vec3 b=texture(t,uv).rgb;if(o>0.){vec4 q=texture(k,uv);float sh=no>.5?smoothstep(.30,.42,-nn.y/max(length(nn),1e-4))*step(20.,w.y):1.;if(hz>0.)sh=step(.42,fract((gl_FragCoord.x+gl_FragCoord.y)/hz));if(q.a>.02)b=mix(b,q.rgb,q.a*o*sh);if(hz<=0.){float h=w.y;float f=abs(fract(h-.5)-.5)/max(fwidth(h),1e-4);b=mix(b,vec3(.1,.16,.24),(1.-smoothstep(.4,1.3,f))*.28);}}
+ if(sn.w>0.){float q=w.y;vec3 z=q<sn.x?vec3(.61,.35,.11):q<sn.y?vec3(.56,.82,.96):q<sn.z?vec3(.18,.5,.84):vec3(.106,.184,.56);b=mix(b,z*(.55+.6*dot(b,vec3(.333))),.62);}
+ vec2 g=min(uv,1.-uv);float d=distance(w,e);float ed=smoothstep(0.,.02,min(g.x,g.y)),fo=smoothstep(fg.x,fg.y,d)*.55;vec3 sky=vec3(.812,.878,.937);if(fg.z>.5)c=vec4(mix(b,sky,fo),ed);else c=vec4(mix(b,sky,max(1.-ed,fo)),1.);}`);
+ L=prog(`layout(location=0)in vec3 a;layout(location=1)in vec3 b;layout(location=2)in vec3 q;uniform mat4 m;uniform vec2 v;uniform float wd,bias;out float l;out float x;void main(){vec4 A=m*vec4(a,1.),B=m*vec4(b,1.);if(A.w<.05)A=mix(A,B,clamp((.05-A.w)/(B.w-A.w),0.,1.));if(B.w<.05)B=mix(B,A,clamp((.05-B.w)/(A.w-B.w),0.,1.));vec2 p=A.xy/A.w*v,r=B.xy/B.w*v,d=r-p;float n=length(d);d=n>1e-4?d/n:vec2(1,0);vec4 P=q.y<.5?A:B;float e=q.y<.5?-1.:1.;P.xy+=(vec2(-d.y,d.x)*q.x+d*e*.45)*wd/v*P.w;P.z-=bias*P.w;gl_Position=P;l=q.z;x=q.x;}`,
+ `in float l;in float x;uniform vec4 col;uniform float dash;uniform vec2 ar;out vec4 c;void main(){if(ar.x>0.){float q=fract((l+abs(x)*ar.y)/ar.x)*ar.x/ar.y;if(q>1.5||abs(x)>.72)discard;c=vec4(1,1,1,.95);return;}if(dash>0.&&fract(l/dash)>.58)discard;c=col;}`);
+ const mesh=(g,skip)=>{const X=g.nx,Y=g.ny,n=X*Y,v=new Float32Array(n*3),q=new Float32Array(n*2),cx=2*g.W/(X-1),cz=2*g.H/(Y-1);for(let j=0,k=0;j<Y;j++)for(let i=0;i<X;i++){const c=j*X+i;v[k++]=g.x0+i/(X-1)*g.W;v[k++]=g.h[c];v[k++]=g.z0+j/(Y-1)*g.H;q[c*2]=-(g.h[j*X+M.min(X-1,i+1)]-g.h[j*X+M.max(0,i-1)])/cx;q[c*2+1]=-(g.h[M.min(Y-1,j+1)*X+i]-g.h[M.max(0,j-1)*X+i])/cz}
+  const ix=new Uint32Array((X-1)*(Y-1)*6);let k=0;for(let j=0;j<Y-1;j++)for(let i=0;i<X-1;i++){if(skip&&skip(g.x0+i/(X-1)*g.W,g.z0+j/(Y-1)*g.H,cx/2,cz/2))continue;const a=j*X+i;ix[k++]=a;ix[k++]=a+X;ix[k++]=a+1;ix[k++]=a+1;ix[k++]=a+X;ix[k++]=a+X+1}
+  const o=gl.createVertexArray();gl.bindVertexArray(o);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,q,gl.STATIC_DRAW);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ix.subarray(0,k),gl.STATIC_DRAW);gl.bindVertexArray(null);return{o,n:k}};
+ G.m=mesh(G);G2.m=mesh(G2,(x,z,w,h)=>x>3.2&&z>3.2&&x+w<G.W-3.2&&z+h<G.H-3.2);
+ const out=[],add=(pts)=>{const s=out.length/9;let acc=0;for(let i=0;i+1<pts.length;i++){const a=pts[i],b=pts[i+1],d=M.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);for(const[x,e]of[[-1,0],[1,0],[-1,1],[-1,1],[1,0],[1,1]])out.push(...a,...b,x,e,acc+e*d);acc+=d}return[s,out.length/9-s]};
+ for(const f of F){f.draw=[];f.pts=[];for(const p of f.path){const d=f.t==='l'?wire(p):drape(p);f.pts.push(d);f.draw.push(add(d))}if(f.hike){f.hp=drape(f.hike);f.hd=add(f.hp)}}
+ lv=gl.createVertexArray();gl.bindVertexArray(lv);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(out),gl.STATIC_DRAW);for(let i=0;i<3;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,i*12)}
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA)}
+function smooth(p){if(p.length<3)return p;for(let k=0;k<2;k++){const o=[p[0]];for(let i=0;i+1<p.length;i++){const a=p[i],b=p[i+1];if(i)o.push([a[0]*.75+b[0]*.25,a[1]*.75+b[1]*.25]);if(i+2<p.length)o.push([a[0]*.25+b[0]*.75,a[1]*.25+b[1]*.75])}o.push(p[p.length-1]);p=o}return p}
+function drape(p){const q=smooth(p.map(v=>[v[0]*U,v[1]*U])),o=[];for(let i=0;i+1<q.length;i++){const a=q[i],b=q[i+1],n=M.max(1,M.ceil(M.hypot(b[0]-a[0],b[1]-a[1])/.22));for(let k=0;k<n;k++){const x=a[0]+(b[0]-a[0])*k/n,z=a[1]+(b[1]-a[1])*k/n;o.push([x,hAt(x,z)+.05,z])}}const e=q[q.length-1];o.push([e[0],hAt(...e)+.05,e[1]]);return o}
+function wire(p){const a=p[0].map(v=>v*U),b=p[1].map(v=>v*U),ya=hAt(...a)+.1,yb=hAt(...b)+.1,o=[];for(let k=0;k<=30;k++){const t=k/30,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;o.push([x,M.max(ya+(yb-ya)*t,hAt(x,z)+.1),z])}return o}
+async function tex(name,url){const r=await fetch(url);if(!r.ok)throw Error(url);const im=await createImageBitmap(await r.blob(),{premultiplyAlpha:'none',colorSpaceConversion:'none'});const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,8);if(TX[name])gl.deleteTexture(TX[name]);TX[name]=t;im.close?.();dirty=true}
+/* ---------- draw ---------- */
+const big=f=>f.t==='o'||f.t==='t';
+const shown=f=>f===sel||(tab==='o'?f.t==='o'?match(f):f.t==='p':tab==='t'?f.t==='t'?match(f):f.t==='p':tab==='p'?f.t==='p'?match(f):f.t==='l':tab==='l'||tab==='w'?!big(f):saved.has(f.id));
+function render(){
+ const r=cv.getBoundingClientRect();if(!r.height)return;dpr=M.min(2,devicePixelRatio||1);vw=r.width;vh=r.height;const W=M.round(vw*dpr),H=M.round(vh*dpr);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
+ matrix();gl.viewport(0,0,W,H);gl.clearColor(.812,.878,.937,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ const base=sat&&TX.sat?TX.sat:TX.win;if(!base)return;
+ gl.useProgram(T.p);gl.uniformMatrix4fv(T.u.m,false,VP);gl.uniform3fv(T.u.e,eye);gl.uniform1f(T.u.no,shady?1:0);gl.uniform4f(T.u.sn,altOf(50),altOf(80),altOf(120),snowOn?1:0);gl.uniform1i(T.u.t,0);gl.uniform1i(T.u.k,1);
+ const cl=cliffs&&!slope;gl.uniform1f(T.u.hz,cl?9*dpr:0);
+ for(const[g,tx,sl]of[[G2,sat&&TX.satw||TX.winw,cl?TX.clw:TX.slow],[G,base,cl?TX.cl:TX.slo]]){if(!tx)continue;gl.uniform2f(T.u.s,g.W,g.H);gl.uniform2f(T.u.of,g.x0,g.z0);gl.uniform3f(T.u.fg,M.max(90,cam.d*1.1),M.max(300,cam.d*3.4),g===G?1:0);gl.uniform1f(T.u.o,(slope||cl)&&sl?(cl?.8:.85):0);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,sl||tx);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tx);if(g===G2){gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,8)}else gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindVertexArray(g.m.o);gl.drawElements(gl.TRIANGLES,g.m.n,gl.UNSIGNED_INT,0)}
+ gl.useProgram(L.p);gl.bindVertexArray(lv);gl.uniformMatrix4fv(L.u.m,false,VP);gl.uniform2f(L.u.v,W/2,H/2);gl.depthMask(false);
+ const near=cam.d<45?1.25:1,ppu=M.min(vh,vw)/(2*cam.d*M.tan(.38)),per=2**M.round(M.log2(95/ppu)),ln=(d,c,a,w,dash,b,ar)=>{gl.uniform2f(L.u.ar,ar?per:0,w*near/2/ppu);gl.uniform4f(L.u.col,...c,a);gl.uniform1f(L.u.wd,w*dpr/2*near);gl.uniform1f(L.u.dash,dash||0);gl.uniform1f(L.u.bias,b);for(const x of d)gl.drawArrays(gl.TRIANGLES,...x)};
+ const vis=F.filter(shown),ord={l:0,p:1,o:2,t:2};vis.sort((a,b)=>(a===sel)-(b===sel)||ord[a.t]-ord[b.t]);
+ const foc=f=>f.t===tab||tab==='s'||tab==='w';
+ for(const f of vis){const s=f===sel,dim=(sel&&!s)||!foc(f)&&!s,c=COL[f.t==='p'?f.g:f.t],bz=.0009;
+  if(f.t==='l'){ln(f.draw,s?COL.o:c,dim?.45:.95,s?4:2,s?0:0,bz);continue}
+  if(big(f)&&f.t===tab&&sel&&!s){ln(f.draw,c,.5,2.5,f.fix?0:.55,bz);continue}
+  if(!dim)ln(f.draw,[1,1,1],.95,s?9:big(f)?6.5:5,0,bz);
+  ln(f.draw,c,dim?.42:1,s?5.5:big(f)?4:dim?1.8:3,big(f)&&!f.fix?.55:0,bz*1.1);
+  if(s&&f.seg){ln([[f.di,f.dn*6]],KC[0],1,6,f.fix?0:.55,bz*1.1);for(const q of f.seg)ln([[f.di+q.i*6,M.max(1,q.j-q.i)*6]],KC[q.c],1,7,0,bz*1.2);if(live&&live.i!=null){const u=live.up;ln([u?[f.di+live.i*6,(f.dn-live.i)*6]:[f.di,M.max(0,live.i)*6]],[.45,.5,.56],1,7,0,bz*1.25)}}
+  if(!dim&&cam.d<70)ln(f.draw,c,1,s?5.5:big(f)?4.6:4,0,bz*1.3,1);
+  if(s&&f.hd){ln([f.hd],[1,1,1],.9,7,0,bz);ln([f.hd],[.05,.13,.21],1,3.5,.45,bz*1.1)}}
+ gl.depthMask(true);labels()}
+let LB=[];
+function mkLabels(){const h=$('labels');h.textContent='';LB=lab.map(l=>{const e=document.createElement('span');if(!l.e)e.className='v';e.textContent=l.e?'▲ '+l.n+' '+l.e:l.n;h.append(e);return{e,x:l.p[0]*U,z:l.p[1]*U,pr:l.e?1:3}});
+ for(const f of F)if(big(f)){const e=document.createElement('span');e.className=f.t==='t'?'r t':'r';e.textContent=f.name;h.append(e);const p=f.pts[0][0];LB.push({e,x:p[0],z:p[2],f,pr:2})}
+ for(const f of F)if(!big(f)&&f.pts.length){const e=document.createElement('span');e.className='k';e.style.background=f.t==='p'?CSSC[f.g]:'#40526a';e.textContent=f.name;h.append(e);const q=f.pts.reduce((a,b)=>b.length>a.length?b:a),p=q[q.length*.42|0];LB.push({e,x:p[0],z:p[2],k:f,pr:f.t==='p'?1.5:1.4})}
+ const d=document.createElement('span');d.style.cssText='width:18px;height:18px;border-radius:50%;background:#d1006c;border:3px solid #fff;box-shadow:0 0 5px #0008';h.append(d);LB.push({e:d,dot:1,pr:9})}
+function labels(){const box=[];for(const l of[...LB].sort((a,b)=>(b.f===sel&&sel?8:b.pr)-(a.f===sel&&sel?8:a.pr))){let on=true;if(l.dot){if(!mark)on=false;else{l.x=mark[0];l.z=mark[2]}}else if(l.hz)on=l.hz===sel;else if(l.k)on=l.k===sel||(!sel&&cam.d<52&&(l.k.t===tab?match(l.k):tab==='w'&&l.k.t==='p'));else if(l.f)on=l.f===sel||(tab===l.f.t&&!sel&&cam.d<(tab==='t'?480:75)&&match(l.f));
+  if(!on){l.e.style.display='none';continue}const y=hAt(l.x,l.z)+(l.dot||l.k?.1:.35),p=proj(l.x,y,l.z);if(!p||p[0]<-40||p[0]>vw+20||p[1]<4||p[1]>vh||(!l.dot&&!l.pp&&!l.hz&&!seen(l.x,y,l.z))){l.e.style.display='none';continue}
+  l.e.style.display='';l.w=l.w||l.e.offsetWidth;const w=l.w,x=p[0]-w/2,yy=l.dot?p[1]-9:p[1]-(l.f||l.pp?34:l.hz?14:l.k?10:20),b=[x,yy,x+w,yy+22];if(!l.dot&&!l.pp&&!l.hz&&box.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])){l.e.style.display='none';continue}box.push(b);l.e.style.transform=`translate(${x.toFixed(1)}px,${yy.toFixed(1)}px)`}
+ $('td').textContent=goal.p>1.4?'3D':'2D';$('nd').style.transform=`rotate(${(180-cam.yaw*180/M.PI).toFixed(1)}deg)`}
+/* ---------- camera ---------- */
+const clampG=()=>{goal.x=M.max(G2.x0+4,M.min(G2.x0+G2.W-4,goal.x));goal.z=M.max(G2.z0+4,M.min(G2.z0+G2.H-4,goal.z));goal.d=M.max(5,M.min(520,goal.d));goal.p=M.max(.16,M.min(1.565,goal.p))};
+let last=0;function tick(t){const dt=M.min(.05,(t-last)/1000||.016);last=t;if(ready){if(flying)flight(dt);if(live?.sim?.on)simStep(dt);let mv=0;const k=calm?1:1-M.exp(-dt*(flying?3.2:9));for(const a of['x','z','d','yaw','p']){const g=goal[a]-cam[a];if(M.abs(g)>1e-4){cam[a]+=g*k;mv=1}}if(mv||dirty){dirty=false;render()}}requestAnimationFrame(tick)}
+function fit(f){const all=[...f.pts.flat(),...(f.hp||[])];if(!all.length)return;const X=all.map(p=>p[0]),Z=all.map(p=>p[2]),x0=M.min(...X),x1=M.max(...X),z0=M.min(...Z),z1=M.max(...Z);goal.x=(x0+x1)/2;goal.z=(z0+z1)/2;goal.d=M.max(14,M.hypot(x1-x0,z1-z0)*2.1);
+ if(f.t!=='l'){const m=f.pts.reduce((a,b)=>b.length>a.length?b:a),a=m[0],b=m[m.length-1];turn(M.atan2(b[0]-a[0],-(b[2]-a[2])));goal.p=.72}clampG();dirty=true}
+function turn(y){let d=(y-goal.yaw)%(2*M.PI);if(d>M.PI)d-=2*M.PI;if(d<-M.PI)d+=2*M.PI;goal.yaw+=d}
+const wide=()=>tab==='t';
+function home(){Object.assign(goal,wide()?{x:42,z:-8,d:vw<500?400:330,p:.85}:{x:62,z:52,d:120,p:.62});turn(wide()?M.PI:.62);clampG();dirty=true}
+function flyRun(f){const p=f.pts.reduce((a,b)=>b.length>a.length?b:a);flying={f,p,s:0,v:M.max(4.2,p.length/26)};$('fly').hidden=false;document.body.classList.add('big');$('grow').textContent='⤡'}
+function stopFly(){if(!flying)return;flying=null;mark=null;$('fly').hidden=true;document.body.classList.remove('big');$('grow').textContent='⤢';dirty=true;if(sel)fit(sel)}
+function flight(dt){const q=flying;q.s+=q.v*dt;const n=q.p.length-1;if(q.s>=n){stopFly();return}const i=q.s|0,a=q.p[i],b=q.p[M.min(n,i+22)],c=q.p[M.min(n,i+5)];mark=a;goal.x=c[0];goal.z=c[2];goal.d=8.5;goal.p=.5;const w=q.p[M.max(0,i-6)];turn(M.atan2(w[0]-b[0],-(w[2]-b[2])));dirty=true}
+/* ---------- gestures ---------- */
+const P=new Map();let g0=null,moved=0;
+function pan(dx,dy){const s=goal.d*2*M.tan(.38)/M.min(vh,vw),c=M.cos(goal.yaw),n=M.sin(goal.yaw),fy=dy*s/M.max(.35,M.sin(goal.p));goal.x+=dx*s*c+(-n*0)+n*-fy*1;goal.z+=dx*s*n+c*fy;clampG()}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1)moved=0;if(live?.sim?.on){live.sim.on=false;$('lsim').textContent='Continue'}g0=null;$('tip').hidden=true;if(flying)stopFly()});
+cv.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return e.pointerType==='mouse'&&!placing?hover(e):0;const n=[e.clientX,e.clientY],dx=n[0]-o[0],dy=n[1]-o[1];moved+=M.abs(dx)+M.abs(dy);
+ if(P.size===1){if(e.buttons&2||e.shiftKey||e.ctrlKey){goal.yaw+=dx*.006;goal.p+=dy*.005;clampG()}else pan(dx,dy);P.set(e.pointerId,n)}
+ else{P.set(e.pointerId,n);const[a,b]=[...P.values()],d=M.hypot(a[0]-b[0],a[1]-b[1]),an=M.atan2(b[1]-a[1],b[0]-a[0]),my=(a[1]+b[1])/2,mx=(a[0]+b[0])/2;if(g0){goal.d*=g0.d/d;let r=an-g0.an;if(r>M.PI)r-=2*M.PI;if(r<-M.PI)r+=2*M.PI;goal.yaw-=r;goal.p+=(my-g0.my)*.006;pan(mx-g0.mx,0);clampG()}g0={d,an,my,mx}}dirty=true});
+const up=e=>{const was=P.size;P.delete(e.pointerId);g0=null;if(was===1&&moved<8&&e.type==='pointerup'&&!live){if(placing){const b=cv.getBoundingClientRect(),q=cast(e.clientX-b.left,e.clientY-b.top);if(q)setMe(...toLL(q[0],q[2]));return}const f=pick(e);if(f)select(f)}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{e.preventDefault();if(flying)stopFly();goal.d*=M.exp(M.max(-60,M.min(60,e.deltaY))*.004);clampG()},{passive:false});
+cv.addEventListener('keydown',e=>{const k={ArrowLeft:()=>pan(60,0),ArrowRight:()=>pan(-60,0),ArrowUp:()=>pan(0,60),ArrowDown:()=>pan(0,-60),q:()=>goal.yaw-=.25,e:()=>goal.yaw+=.25,'+':()=>goal.d*=.75,'=':()=>goal.d*=.75,'-':()=>goal.d*=1.33}[e.key];if(k){e.preventDefault();k();clampG()}});
+function pick(e){if(!ready)return null;const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top,lim=e.pointerType==='mouse'?12:24;let best=null,bd=lim;for(const f of F){if(!shown(f))continue;const pr=f.t===tab||tab==='s'?0:5;for(const s of f.pts)for(let i=0;i+1<s.length;i+=2){const a=proj(...s[i]),b=proj(...s[M.min(i+2,s.length-1)]);if(!a||!b)continue;const vx=b[0]-a[0],vy=b[1]-a[1],t=M.max(0,M.min(1,((mx-a[0])*vx+(my-a[1])*vy)/(vx*vx+vy*vy||1))),d=M.hypot(mx-a[0]-vx*t,my-a[1]-vy*t)+pr;if(d<bd&&seen(s[i][0],s[i][1]+.2,s[i][2])){bd=d;best=f}}}return best}
+let hq=0;function hover(e){if(hq)return;hq=1;requestAnimationFrame(()=>{hq=0;const f=pick(e),t=$('tip'),r=cv.getBoundingClientRect();cv.style.cursor=f?'pointer':'grab';t.hidden=!f;if(f){t.textContent=f.name;t.style.transform=`translate(${M.min(vw-190,e.clientX-r.left+14)}px,${e.clientY-r.top-36}px)`}})}
+cv.addEventListener('pointerleave',()=>$('tip').hidden=true);
+/* ---------- danger along a route ---------- */
+let CO=null,cliffs=false,live=null;
+const KN=['Lower concern','Be careful','High concern','Very high concern'],KC=[[.2,.42,.62],[.95,.72,.02],[.93,.36,.02],[.72,0,.1]],KH=['#336b9e','#f2b805','#ed5c05','#b8001a'],KT=['#fff','#0d2136','#fff','#fff'],AI=Object.keys(ASP),SLT=['under 30°','30 to 35°','35 to 40°','40 to 45°','over 45°'];
+const TB=[[0,0,1,2],[0,0,1,2],[1,1,2,3],[2,3,3,3],[3,3,3,3],[3,3,3,3]],low=s=>s.toLowerCase();
+const dayKey=t=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Paris',year:'numeric',month:'2-digit',day:'2-digit'}).format(t);
+/* today's bulletin and weather; without a valid bulletin it assumes level 3 on every aspect */
+function cond(f){const n=Date.now(),ms=f.massif||(f.id==='vallons-meije'?'Oisans':'Pelvoux'),B=CO?.bulletin?.[ms],st=!B?0:n<=Date.parse(CO.until)?2:n<=Date.parse(CO.outlook)?1:0,b=st?B:{hi:3,lo:2,alt:2000,asp:AI,txt:''};
+ const w=CO?.days?.[dayKey(n)]||null;let g=null;for(let i=0;i<3;i++){const d=CO?.days?.[dayKey(n-i*864e5)];if(d&&(!g||d.gust>g.gust))g=d}return{...b,st,ms,w,g:g&&g.gust>=50?g:null}}
+const opp=d=>M.round(((d+180)%360)/45)%8;
+function judge(z,f,B){const why=[];let av=0,fall=0;const L=(a,h)=>{const u=B.asp.includes(a)&&h>=B.alt;return[h<B.alt?B.lo:u?B.hi:M.max(1,B.hi-1),u]},face=low(ASP[z.asp]);
+ if(z.k){const[l,u]=L(z.asp,z.hi);av=TB[l][z.k-1];if(z.k>=2)av=M.max(1,av);why.push(`${SLT[z.k][0].toUpperCase()+SLT[z.k].slice(1)}, facing ${face}.`);
+  if(u&&B.st)why.push(`Today’s bulletin warns about slopes like this one.`);
+  if(B.g&&z.hi>=2000){const k=opp(B.g.dir),i=AI.indexOf(z.asp),d=M.min((k-i+8)%8,(i-k+8)%8);if(d<=1){av=M.min(3,av+1);why.push(`Gusts of ${B.g.gust} km/h from the ${low(ASP[AI[(k+4)%8]])} have blown snow onto this side.`)}}
+  if(B.w){if(B.w.snow>=20){av=M.min(3,av+1);why.push(`${M.round(B.w.snow)} cm of new snow today.`)}if(B.w.iso>=2800&&/S|^[EW]$/.test(z.asp)){av=M.max(1,av);why.push('Warm and sunny side: wet slides from late morning.')}}}
+ if(z.run){const[l]=L(...z.run);av=M.max(av,l>=4?3:l>=3?2:l>=2?1:0);why.push(`Steep slopes above you, up to about ${nf(z.run[1])} m, can slide onto this part. Do not stop here.`)}
+ if(z.k===4){fall=2;why.push('Very steep, a fall here is serious.')}
+ if(z.cl!=null){fall=M.max(fall,z.k>=2&&z.cl<=25?2:1);why.push(z.cl<8?'The line touches ground over 45°, likely cliffs.':`Ground over 45°, likely cliffs, about ${M.max(10,M.round(z.cl/10)*10)} m away.`)}
+ return{c:M.max(av,fall),why,t:z.cl!=null&&fall>=av?'Cliffs close by':z.k&&(av||!z.run)?(z.k>=2?'Avalanche slope':'Slope that can slide'):'Slope above you'}}
+const mainPts=f=>f.pts.reduce((a,b)=>b.length>a.length?b:a);
+function danger(f){if(!f.hz)return null;const B=cond(f);let n=0;return{B,pts:f.hz.map(z=>{const j=judge(z,f,B);return{...z,...j,n:j.c?++n:0}})}}
+const worst=f=>f.hz?M.max(0,...danger(f).pts.map(p=>p.c)):-1;
+function ready4(f){const p=mainPts(f);f.p=p;f.di=f.draw[f.pts.indexOf(p)][0];f.dn=p.length-1;f.cum=[0];for(let i=1;i<p.length;i++)f.cum.push(f.cum[i-1]+M.hypot(p[i][0]-p[i-1][0],p[i][2]-p[i-1][2]));
+ const T=f.cum[f.dn],ix=q=>{let i=0;while(i<f.dn&&f.cum[i]<q*T)i++;return i};f.D=danger(f);f.seg=f.D.pts.map(z=>({i:ix(z.a),j:ix(z.b),m:ix(z.m),c:z.c,z}));f.day=dayKey(Date.now())+f.D.B.st}
+function marks(f){for(const l of LB)if(l.hz)l.e.remove();LB=LB.filter(l=>!l.hz);if(!f?.seg)return;const h=$('labels');for(const q of f.seg)if(q.c){const e=document.createElement('span');e.className='n';e.textContent=q.z.n;e.style.background=KH[q.c];e.style.color=KT[q.c];h.append(e);const p=f.p[q.m];LB.push({e,x:p[0],z:p[2],hz:f,pr:7+q.c*.1})}}
+function dangerBox(f){const P=f.D.pts.filter(p=>p.c),B=f.D.B,w=M.max(0,...P.map(p=>p.c)),W=B.w,hi=P.filter(p=>p.c>=2).length;
+ const src=B.st===2?`Avalanche level ${B.hi} of 5 above ${nf(B.alt)} m today (${esc(B.ms)}).`:B.st===1?`Uses yesterday’s outlook, level ${B.hi} of 5. Read today’s real bulletin.`:'<b>No bulletin for today is loaded, so this assumes level 3 everywhere.</b>';
+ return`<div class="dz"><h3>${P.length?`${P.length} point${P.length>1?'s':''} to watch${hi?`, ${hi} of high concern`:''}`:'No steep point found on this line'}</h3><p>${src}${W?` At 2,700 m: gusts ${W.gust} km/h, ${W.snow?W.snow+' cm of new snow':'no new snow'}, up to ${M.round(W.tmax)} °C.`:' No weather for today is loaded.'}</p>${P.map(p=>`<button data-m="${p.n}"><i style="background:${KH[p.c]};color:${KT[p.c]}">${p.n}</i><span><b>${p.t}, ${p.hi-p.lo<15?`${nf(p.hi)} m`:`${nf(p.hi)} to ${nf(p.lo)} m`}</b><em>${KN[p.c]}.</em> ${p.why.join(' ')}</span></button>`).join('')}<p style="padding-top:11px;border-top:1px solid var(--line)">Worked out from slope maps, the bulletin and weather. It is not a forecast and it can miss a dangerous slope. Blue parts are not proven safe. The slope in front of you decides.</p></div>`}
+const DW=[['Steepness',['Gentle','Moderate','Steep','Very steep']],['Cliffs',['None close','Some close','Many close','All along']],['Distance from help',['By the lifts','Close','Far','Remote']],['Finding the way',['Obvious','Easy','Tricky','Needs a guide']]];
+const difBox=f=>f.diff?`<div class="dif">${DW.map(([n,w],i)=>`<span>${n}</span><span><u aria-hidden="true">${[1,2,3].map(k=>`<i class="${f.diff[i]>=k?'on':''}"></i>`).join('')}</u>${w[f.diff[i]]}</span>`).join('')}</div>`:'';
+/* ---------- follow me ---------- */
+const canGPS=()=>{if(!navigator.geolocation||!isSecureContext)return false;try{const p=document.permissionsPolicy||document.featurePolicy;return p?p.allowsFeature('geolocation'):!window.claude}catch{return!window.claude}};
+let saver=null;
+function startLive(f){if(flying)stopFly();live={f,up:f.t==='t',i:null,sim:null,watch:null,lock:null,lvl:''};$('live').hidden=false;$('map').classList.add('on');document.body.classList.add('big');$('grow').textContent='⤡';$('ln').textContent=f.name;$('lgps').hidden=!canGPS();$('lgps').textContent='Start GPS';$('lpos').hidden=true;$('lsim').textContent='Preview';$('lgx').hidden=!!window.claude&&!saver;
+ const T=f.cum[f.dn];$('lp').innerHTML=f.seg.map(q=>{const a=f.cum[q.i]/T*100,b=M.max(1,(f.cum[q.j]-f.cum[q.i])/T*100);return`<i style="left:${live.up?100-a-b:a}%;width:${b}%;background:${KH[q.c]}"></i>`}).join('')+'<u id="lu"></u>';
+ const n=f.seg.filter(q=>q.c).length;$('lb').style.cssText='';$('lb').innerHTML=`<b>${live.up?'Ready to climb':'Ready to drop in'}</b>${n} point${n===1?'':'s'} to watch. Transceiver on, partner in sight, one at a time on every coloured part.`;
+ $('s1').textContent=km(M.round(T*100/50)*50);$('s2t').textContent=live.up?'climb left':'drop left';$('s2').textContent=nf(live.up?f.climb:f.top-f.bot)+' m';$('s3').textContent=nf(live.up?f.bot:f.top)+' m';$('s4').textContent='–';$('lu').style.left='0%';
+ $('lm').innerHTML=canGPS()?'Tap Start GPS and keep the screen on. GPS can be 10 m wrong, more under trees and cliffs.':'<b>Claude blocks live GPS on this page.</b> To be followed for real, tap GPX file and open it in a ski touring app or watch. Here you can preview the run or paste your position.';
+ const a=f.p[live.up?f.dn:0];goal.x=a[0];goal.z=a[2];goal.d=22;goal.p=.6;clampG();dirty=true}
+function endLive(){if(!live)return;const f=live.f;if(live.watch!=null)navigator.geolocation.clearWatch(live.watch);live.lock?.release?.().catch(()=>{});live=null;mark=null;$('live').hidden=true;$('map').classList.remove('on');document.body.classList.remove('big');$('grow').textContent='⤢';fit(f);dirty=true}
+function snap(f,x,z){let b=1e9,bi=0,bt=0;for(let i=0;i<f.dn;i++){const a=f.p[i],c=f.p[i+1],vx=c[0]-a[0],vz=c[2]-a[2],t=M.max(0,M.min(1,((x-a[0])*vx+(z-a[2])*vz)/(vx*vx+vz*vz||1))),d=M.hypot(x-a[0]-vx*t,z-a[2]-vz*t);if(d<b){b=d;bi=i;bt=t}}return{d:b*100,i:bi,s:f.cum[bi]+(f.cum[bi+1]-f.cum[bi])*bt}}
+function follow(x,z,acc){const L=live;if(!L)return;const f=L.f,q=snap(f,x,z),T=f.cum[f.dn],up=L.up,done=up?T-q.s:q.s,h=hAt(x,z)*100,off=q.d>M.max(40,(acc||0)*1.5);L.i=q.i;mark=[x,hAt(x,z)+.05,z];
+ const end=f.p[up?0:f.dn],bar=(c,a,b)=>{$('lb').style.background=c==null?'#fff':KH[c];$('lb').style.color=c==null?'#0d2136':KT[c];const t=`<b>${a}</b>${b}`;if($('lb').innerHTML!==t)$('lb').innerHTML=t;const k=a.replace(/[\d.,]+ ?k?m/,'')+c;if(k!==L.lvl){L.lvl=k;if(c>=2)try{navigator.vibrate?.([300,120,300])}catch{}}};
+ const D=v=>km(M.round(v*100/10)*10);let now=null,nx=null,nd=1e9;for(const g of f.seg){if(!g.c)continue;const a=up?T-f.cum[g.j]:f.cum[g.i],b=up?T-f.cum[g.i]:f.cum[g.j];if(done>=a-.05&&done<=b+.05){if(!now||g.c>now.c)now=g}else if(a>done&&a-done<nd){nd=a-done;nx=g}}
+ if(q.d>1500)bar(null,`${km(M.round(q.d/100)*100)} from the route`,'You are not on this run yet.');else if(off)bar(3,`${M.round(q.d/10)*10} m off the line`,'Stop where it is safe and look at the map. The warnings below do not cover this ground.');
+ else if(now)bar(now.c,`Now: ${low(KN[now.c])}`,`${now.z.t}. ${now.z.why.join(' ')}`);else if(nx&&nd<2.5)bar(nx.c,`In ${D(nd)}: ${low(nx.z.t)}`,`Stop before it and regroup. ${nx.z.why[0]}`);else if(T-done<.3)bar(null,up?'You are at the top':'End of the route',up?'Check the slope again before you ski down.':'Well skied.');else bar(null,nx?`Next point in ${D(nd)}`:'No more marked points',nx?`${nx.z.t}. ${nx.z.why[0]}`:'Stay alert to the way out.');
+ $('s1').textContent=D(T-done);$('s2').textContent=nf(M.max(0,M.round((up?f.top-h:h-end[1]*100)/10)*10))+' m';$('s3').textContent=nf(M.round(h/10)*10)+' m';$('s4').textContent=q.d>1500?km(M.round(q.d/100)*100):M.round(q.d/5)*5+' m';$('lu').style.left=`calc(${done/T*100}% - 2px)`;
+ const a=f.p[q.i],b=f.p[M.max(0,M.min(f.dn,q.i+(up?-14:14)))];goal.x=x;goal.z=z;goal.d=9;goal.p=.62;if(M.hypot(b[0]-a[0],b[2]-a[2])>.1)turn(M.atan2(a[0]-b[0],-(a[2]-b[2])));clampG();dirty=true}
+function simStep(dt){const L=live,q=L.sim,f=L.f,T=f.cum[f.dn];q.s+=dt*T/75;if(q.s>=T){q.s=T;q.on=false;$('lsim').textContent='Preview again'}const s=L.up?T-q.s:q.s;let i=0;while(i<f.dn-1&&f.cum[i+1]<s)i++;const t=(s-f.cum[i])/(f.cum[i+1]-f.cum[i]||1),a=f.p[i],b=f.p[i+1];q.t=(q.t||0)+dt;follow(a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t)}
+function gpx(f){const X=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),pt=p=>{const[a,b]=toLL(p[0],p[2]);return`lat="${a.toFixed(6)}" lon="${b.toFixed(6)}"><ele>${M.round(p[1]*100)}</ele>`},P=f.t==='t'?[...f.p].reverse():f.p;
+ return`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Serre Chevalier ski map" xmlns="http://www.topografix.com/GPX/1/1">\n<metadata><name>${X(f.name)}</name><desc>${X(f.gps?'Recorded GPS track from Camptocamp, CC BY-SA 3.0.':'Planning line, not a recorded GPS track. Can be tens of metres off.')} Map data OpenStreetMap contributors, IGN.</desc></metadata>\n${f.seg.filter(q=>q.c).map(q=>`<wpt ${pt(f.p[q.m])}<name>${q.z.n} ${X(KN[q.c])}: ${X(q.z.t)}</name><desc>${X(q.z.why.join(' '))}</desc></wpt>`).join('\n')}\n<trk><name>${X(f.name)}</name><trkseg>\n${P.map(p=>`<trkpt ${pt(p)}</trkpt>`).join('\n')}\n</trkseg></trk></gpx>`}
+async function saveGpx(f){const n=norm(f.name).replace(/[^a-z0-9]+/g,'-')+'.gpx',d=gpx(f);try{if(saver)await saver.save({filename:n,data:d});else if(!window.claude){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/gpx+xml'}));a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}else throw 0;$('lm').textContent='GPX file ready. Open it in your touring app: the numbered warnings are in it too.'}catch(e){console.warn(e);$('lm').textContent='The file was not saved. Try again, or open the map in a browser.'}}
+/* ---------- panel ---------- */
+const SC=['#9c5a1c','#8fd0f5','#2f7fd6','#1b2f8f'];
+function depth(m){const p=SN.points;let i=0;while(i<p.length-2&&m>p[i+1][0])i++;const[a,b]=[p[i],p[i+1]];return M.max(15,M.min(p[p.length-1][1],a[1]+(m-a[0])*(b[1]-a[1])/(b[0]-a[0])))}
+function altOf(d){if(!SN)return 0;for(let m=900;m<3600;m+=10)if(depth(m)>=d)return m*U;return 99}
+const r5=d=>M.round(d/5)*5,sk=d=>d<50?0:d<80?1:d<120?2:3;
+/* 0 thin all the way, 1 thin lower down, 2 covered, 3 deep all the way */
+function snowOf(f){if(!SN||!f.prof)return null;const d=f.prof.map(depth),lo=M.min(...d),thin=d.filter(v=>v<50).length/d.length,cut=f.prof.find((m,i)=>d[i]<50);return{d,thin,cut,k:thin>.85?0:thin>.03?1:lo>=80?3:2}}
+const SL=['Thin snow','Thin low down','Covered','Deep cover'],old=()=>Date.now()-new Date(SN.date+'T08:00:00+01:00')>3*864e5;
+function snowBox(f){const q=snowOf(f);if(!q)return'';const n=q.d.length,o=big(f),T=f.t==='t',a=r5(q.d[0]),z=r5(q.d[n-1]);
+ const t=q.k===3?'Deep cover from top to bottom':q.k===2?'Snow all the way':q.k===1?`Good higher up, thin below ${nf(M.round(q.cut/50)*50)} m`:'Thin snow all the way';
+ const adv=o?(q.k===0?'I would not ski this off-piste with so little cover.':q.k===1?'Off-piste, expect rocks and stumps in the thin part. '+(T?'You may have to carry your skis at the bottom.':'Ask a guide or the ski patrol whether the exit is skiable.'):q.k===2?'Enough to ski, but rocks can still be close to the surface.':'Wind can still strip ridges down to rock.'):(q.k<2?'This is natural snow. Groomed runs may also have machine-made snow, so check whether the piste is open.':'Check that the piste is open before you head there.');
+ return`<div class="snow"><b>${t}</b><div class="bar" role="img" aria-label="Estimated snow from about ${a} cm at the start to ${z} cm at the finish">${q.d.map(d=>`<i style="background:${SC[sk(d)]}"></i>`).join('')}</div><div class="ends"><span>${T?'Top':'Start'}: about ${a} cm</span><span>${T?'Car park':'Finish'}: about ${z} cm</span></div><p>${adv}${o?' Enough snow does not mean safe: check the avalanche bulletin.':''}</p><p>${old()?'<b>These figures are out of date.</b> ':''}Estimated from altitude, using ${f.ext?'Serre Chevalier’s depths, because this area has no report here,':'resort depths'} for ${esc(SN.label)}. ${f.ext?'Treat it as a rough guess. ':''}Nobody measured this run, and sun and wind change it a lot.</p></div>`}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/œ/g,'oe').toLowerCase();
+function match(f){const q=norm($('q').value.trim());return(!q||norm(f.name).includes(q))&&(!fs||f.sec===fs||!f.sec)&&(!fg||(big(f)?String(f.grade):f.g)===fg)&&(!goodOnly||f.t==='l'||(snowOf(f)?.k??0)>=2)}
+const km=m=>m<1000?m+' m':(m/1000).toFixed(1)+' km',nf=n=>n.toLocaleString('en-GB');
+function dotc(f){return f.t==='p'?CSSC[f.g]:big(f)?GC[f.grade]:'#40526a'}
+let calmer=false;const dsum=f=>f.diff?f.diff.reduce((a,b)=>a+b):0;
+function drawList(){const on=(a,b)=>` aria-pressed="${a===b}"`;
+ const secs=tab==='t'?['Clarée','Guisane & Briançon','Lautaret & La Grave','Cervières & Izoard']:['Monêtier','Villeneuve','Chantemerle','Briançon',...(tab==='p'?['Montgenèvre','Puy-Saint-Vincent']:[]),'La Grave'],gs=tab==='t'?[['0','Easy'],['1','Moderate'],['2','Difficult'],['3','Severe']]:tab==='o'?[['1','Moderate'],['2','Difficult'],['3','Severe']]:tab==='p'?Object.entries(PN):tab==='l'?Object.entries(LN):[];
+ $('fil').innerHTML=(big({t:tab})?`<button data-c="1"${on(calmer,true)}>Lowest concern first</button>`:'')+(SN&&(big({t:tab})||tab==='p')?`<button data-n="1"${on(goodOnly,true)}>Snow all the way</button>`:'')+gs.map(([k,n])=>`<button data-g="${k}"${on(fg,k)}>${n}</button>`).join('')+(big({t:tab})||tab==='p'?secs.map(s=>`<button data-s="${s}"${on(fs,s)}>${s}</button>`).join(''):'');$('fil').hidden=tab==='s'||tab==='w';$('q').hidden=tab==='w';$('loc').hidden=tab!=='w';if(tab!=='w'&&placing)place(false);
+ if(tab==='w'){for(const[i,k]of TABS)$(i).setAttribute('aria-selected',tab===k);drawPeople();dirty=true;return}
+ let a=F.filter(f=>(tab==='s'?saved.has(f.id):f.t===tab)&&match(f));const go={g:0,b:1,r:2,n:3,'cable car':0,gondola:1,chair:2,drag:3};a.sort((x,y)=>x.t===y.t?big(x)?(calmer?worst(x)-worst(y):0)||x.grade-y.grade||dsum(x)-dsum(y)||x.top-x.bot-y.top+y.bot:go[x.g]-go[y.g]||x.name.localeCompare(y.name,'fr'):x.t<y.t?-1:1);
+ $('list').innerHTML=a.map(f=>`<li><button data-id="${esc(f.id)}" class="${f.t}"><i style="background:${dotc(f)}"></i><span><b>${esc(f.name)}</b><small>${big(f)?GR[f.grade]+', '+esc(f.sec)+(f.hike?', walk-in':''):f.t==='p'?PN[f.g]+', '+esc(f.sec):LN[f.g]}</small>${f.hz?(k=>`<small class="c" style="--k:${KH[k]}">${KN[k]} today</small>`)(worst(f)):''}</span><em>${f.prof?f.t==='t'?nf(f.climb)+' m climb':nf(f.top-f.bot)+' m drop':''}${snowOf(f)?`<small style="color:${snowOf(f).k<2?'light-dark(#8a4a10,#f0b070)':'light-dark(#1559a8,#8fd0f5)'}">${SL[snowOf(f).k]}</small>`:''}</em></button></li>`).join('')||`<li class="note">${tab==='s'?'Nothing saved yet. Open a route and tap Save.':'No match. Try another name or clear a filter.'}</li>`;
+ for(const[i,k]of[['to','o'],['tt','t'],['tp','p'],['tl','l'],['ts','s'],['tw','w']])$(i).setAttribute('aria-selected',tab===k);
+ $('note').innerHTML=tab==='t'?`<p><b>Only two tours are real tracks:</b> Tête du Grand Pré, recorded by a Camptocamp member in January 2021, and the mapped Monêtier trail. I worked out the others from published descriptions and the terrain, steering around steep slopes where possible. Before you go, get the real track from the source linked in each tour, or use a guide.</p><p><b>There is no patrol out here.</b> Carry a transceiver, shovel and probe, go with someone who knows how to use them, and check the bulletin for the right massif.</p><p>The grades are my reading of Camptocamp and tourist office ratings. Climbs and distances are measured on the computed line.</p>`:tab==='o'?`<p><b>These lines are for planning, not navigation.</b> I searched Camptocamp, Skitour, VisuGPX, FATMAP and OpenStreetMap for GPS tracks. None of these 19 runs has a full ski track that is free to use: FATMAP’s are now behind a Strava login. So the lines come from published descriptions, mapped paths and the national slope map. Solid lines follow a published description. Dashed lines show only the general corridor.</p><p><b>Also skied here, but not drawn:</b> Croix de la Nore, Pointe des Neyzets, Couloir de la Balme, Couloir des Filles, Jackson and Bosse à Jules. The sources name them without saying where they start.</p><p><b>How I grade:</b> four things from 0 to 3, which are steepness, cliffs, distance from help and finding the way. Up to 3 points is Moderate, 4 to 8 Difficult, 9 or more Severe. Published ratings are shown where I found them.</p>`:tab==='p'?`<p>All 82 pistes in Serre Chevalier’s 2026–27 list, plus the main ones at Montgenèvre, Puy-Saint-Vincent and La Grave, which have no open or closed status here. Lines come from OpenStreetMap and are simplified. Lengths and heights are approximate.</p><p><a href="https://www.serre-chevalier.com/en/ski-area/ski-area-map">See what is open today</a></p>`:tab==='l'?`<p>The main Serre Chevalier lifts. Lifts at the neighbouring resorts are not drawn. Beginner carpets and rope tows are left out.</p><p><a href="https://www.serre-chevalier.com/en/ski-area/ski-area-map">See what is running today</a></p>`:`<p>Saved routes stay in this browser only.</p>`;dirty=true}
+function prof(f){const n=f.prof.length,W=340,H=112,lo=f.bot-30,hi=f.top+30,x=i=>i/(n-1)*W,y=v=>8+(hi-v)/(hi-lo)*(H-8);let s='';for(let i=0;i+1<n;i++){s+=`<path d="M${x(i).toFixed(1)} ${H+16}V${y(f.prof[i]).toFixed(1)}L${(x(i+1)+.4).toFixed(1)} ${y(f.prof[i+1]).toFixed(1)}V${H+16}Z" fill="${CC[M.max(f.cls[i],0)]}"/>`}
+ return`<svg id="prof" viewBox="0 0 ${W} ${H+16}" preserveAspectRatio="none" role="img" aria-label="Elevation profile from ${f.top} to ${f.bot} metres, coloured by slope angle">${s}<path id="pl" d="M0 0V${H+16}" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" visibility="hidden"/></svg><p id="read">Slide along the profile to see height and steepness.</p>`}
+const AV={Pelvoux:'16-pelvoux',Thabor:'13-thabor',Oisans:'15-oisans',Queyras:'17-queyras'},hm=h=>{const m=M.round(h*4)*15;return(m>=60?(m/60|0)+' h ':'')+(m%60?m%60+' min':'')};
+function detail(f){const o=big(f),T=f.t==='t',st=f.steep;
+ $('det').innerHTML=`<button id="back">← All ${tab==='o'?'off-piste':tab==='t'?'ski tours':tab==='p'?'pistes':tab==='l'?'lifts':'saved'}</button><div class="badge"><i style="background:${dotc(f)}"></i>${T?GR[f.grade]+' ski tour':o?GR[f.grade]+' off-piste':f.t==='p'?PN[f.g]+' piste':LN[f.g]}${f.sec?', '+esc(f.sec):''}</div><h2>${esc(f.name)}</h2>${o?`<p>${esc(f.text)}</p>${difBox(f)}${f.pub?`<p class="src">Published: ${esc(f.pub)}</p>`:''}<button id="go1">Go</button><div class="go" style="margin-top:8px"><button class="sv" id="ski">Fly down it</button><button class="sv" id="sv">${saved.has(f.id)?'Saved ✓':'Save'}</button></div>${dangerBox(f)}`:''}
+ ${f.prof?`<div class="facts"><div><b>${nf(T?f.climb:f.top-f.bot)} m</b><span>${T?'climb':'drop'}</span></div><div><b>${km(f.len)}</b><span>${T?'one way':'length'}</span></div><div><b>${ASP[f.asp]}</b><span>mostly faces</span></div><div><b>${nf(f.top)} m</b><span>${T?'highest point':'start'}</span></div>${T?`<div><b>${hm((f.len/1000+f.climb/100)/4)}</b><span>up, roughly</span></div>`:`<div><b>${nf(f.bot)} m</b><span>finish</span></div>`}<div><b>${o?st[1]+'%':CL[M.max(...f.cls)].replace('under ','<').replace('over ','>')}</b><span>${o?'is 35° or more':'steepest part'}</span></div></div>${prof(f)}${snowBox(f)}`:f.path.length?'':'<p>OpenStreetMap has no line for this piste, so it is listed but not drawn.</p>'}
+ ${f.path.length&&!o?`<div class="go">${f.prof?'<button id="ski">Fly down it</button>':''}<button class="sv" id="sv">${saved.has(f.id)?'Saved ✓':'Save'}</button></div>`:''}
+ ${o?`<h3>${T?'The route':'Getting there'}</h3><p>${T?'<b>Start:</b> ':''}${esc(f.lift)}. ${esc(f.how)}${f.hike?` The mapped walk is about ${km(f.hlen)} with ${f.climb} m of climbing.`:''}</p><h3>What can go wrong</h3><p>${esc(f.risk)}</p>${T?`<h3>Rating and avalanche bulletin</h3><p>${f.rating?`Camptocamp ski rating: ${esc(f.rating)}. `:'No ski rating in the source. '}Closest bulletin: <a href="https://www.bivouak.net/topos/avalanche-${AV[f.massif]}.html">${esc(f.massif)}</a>. Check which massif your exact route is in.</p>`:''}<div class="warn">${f.gps?'<b>Recorded GPS track</b> of one party on 4 January 2021, from Camptocamp contributors (CC BY-SA 3.0), simplified. Their snow was not your snow.':f.line?esc(f.line):T&&!f.fix?'<b>Computed line, not a GPS track.</b> Do not follow it on the ground. Get the real track from the source below.':T||f.ext?'The line comes from OpenStreetMap and is simplified.':f.fix?'The line follows a published description but was drawn by hand. Expect it to be tens of metres off.':'<b>Corridor only.</b> No source gives the exact entrance. Do not follow this line. Go with a guide who knows it.'}</div><p class="src" style="margin-top:14px">Described by ${f.src.map(([n,u])=>`<a href="${esc(u)}">${esc(n)}</a>`).join(' and ')}</p>`:''}
+ ${f.closed?`<div class="warn">The resort listed this run as closed on the morning of 27 December 2026. <a href="https://www.serre-chevalier.com/en/ski-area/ski-area-map">Check today’s status</a></div>`:''}`;
+ $('home').hidden=true;$('det').hidden=false;$('panel').scrollTop=0;
+ $('back').onclick=()=>select(null);if($('go1'))$('go1').onclick=()=>startLive(f);for(const b of $('det').querySelectorAll('.dz button'))b.onclick=()=>{const q=f.seg.find(q=>q.z.n==b.dataset.m),p=f.p[q.m];mark=p;goal.x=p[0];goal.z=p[2];goal.d=11;clampG();dirty=true};if($('ski'))$('ski').onclick=()=>flyRun(f);if($('sv'))$('sv').onclick=()=>{saved.has(f.id)?saved.delete(f.id):saved.add(f.id);try{localStorage.setItem('sc-saved',JSON.stringify([...saved]))}catch{}$('sv').textContent=saved.has(f.id)?'Saved ✓':'Save'};
+ const s=$('prof');if(s){const h=e=>{const r=s.getBoundingClientRect(),t=M.max(0,M.min(1,(e.clientX-r.left)/r.width)),i=M.round(t*(f.prof.length-1)),p=f.pts.reduce((a,b)=>b.length>a.length?b:a);mark=p[M.round(t*(p.length-1))];$('pl').setAttribute('transform',`translate(${t*340} 0)`);$('pl').setAttribute('visibility','visible');$('read').textContent=`${nf(f.prof[i])} m, slope ${CL[f.cls[i]]}${SN?`, about ${r5(depth(f.prof[i]))} cm of snow`:''}`;dirty=true};s.addEventListener('pointermove',h);s.addEventListener('pointerdown',h);s.addEventListener('pointerleave',()=>{mark=null;dirty=true})}}
+const TABS=[['to','o'],['tt','t'],['tp','p'],['tl','l'],['ts','s'],['tw','w']];
+let keepY=0,autoC=false;const loadC=()=>TX.cl?0:Promise.all([tex('clw','cliffs-wide.png'),tex('cl','cliffs.png')]).catch(()=>{cliffs=autoC=false;pr('bC',false)});
+function select(f,quiet){if(live)endLive();if(f&&big(f))ready4(f);marks(f&&big(f)?f:null);if(f&&big(f)&&!cliffs&&!slope){cliffs=true;autoC=true;pr('bC',true);loadC()}else if(!f&&autoC){cliffs=autoC=false;pr('bC',false)}if(flying&&f!==sel){flying=null;$('fly').hidden=true}mark=null;if(!sel)keepY=$('panel').scrollTop;sel=f;if(f){if(placing)place(false);if(tab!=='s'&&f.t!==tab){tab=f.t;fs=fg='';$('q').value='';drawList()}detail(f);fit(f)}else{$('home').hidden=false;$('det').hidden=true;$('panel').scrollTop=keepY}
+ document.body.classList.remove('big');if(!quiet)location.hash=f?f.id:'map';dirty=true}
+function setTab(t){const w=wide();tab=t;fs=fg='';$('q').value='';drawList();if(w!==wide())home()}
+for(const[i,k]of[['to','o'],['tt','t'],['tp','p'],['tl','l'],['ts','s'],['tw','w']])$(i).onclick=()=>setTab(k);
+$('fil').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('fil').scrollLeft;if(b.dataset.c)calmer=!calmer;else if(b.dataset.n)goodOnly=!goodOnly;else if(b.dataset.s)fs=fs===b.dataset.s?'':b.dataset.s;else fg=fg===b.dataset.g?'':b.dataset.g;drawList();$('fil').scrollLeft=x};
+$('q').oninput=drawList;$('list').onclick=e=>{const b=e.target.closest('button[data-id]');if(b)select(F.find(f=>f.id===b.dataset.id))};
+function pr(b,v){$(b).setAttribute('aria-pressed',v)}
+$('bW').onclick=()=>{sat=false;pr('bW',true);pr('bS',false);dirty=true};
+$('bC').onclick=()=>{cliffs=!cliffs;autoC=false;if(cliffs&&slope)$('bA').click();pr('bC',cliffs);dirty=true;if(cliffs)loadC()};
+$('bS').onclick=async()=>{if(sat)return $('bW').click();sat=true;pr('bW',false);pr('bS',true);dirty=true;if(!TX.sat)await Promise.all([tex('satw','satellite-wide.jpg'),tex('sat','satellite-hi.jpg')]).catch(()=>{$('bW').click()})};
+$('bD').onclick=()=>{if(!SN)return;snowOn=!snowOn;pr('bD',snowOn);$('ks').hidden=!snowOn;if(snowOn&&slope)$('bA').click();dirty=true};
+$('bA').onclick=async()=>{slope=!slope;if(slope&&cliffs){cliffs=autoC=false;pr('bC',false)}if(slope&&snowOn)$('bD').click();pr('bA',slope);$('k2').hidden=!slope;dirty=true;if(!TX.slo)await Promise.all([tex('slow','slope-wide.png'),tex('slo','slope.png')]).catch(()=>{slope=false;pr('bA',false);$('k2').hidden=true})};
+$('zi').onclick=()=>{goal.d*=.65;clampG()};$('zo').onclick=()=>{goal.d*=1.5;clampG()};$('rl').onclick=()=>goal.yaw-=.5;$('rr').onclick=()=>goal.yaw+=.5;$('hm').onclick=home;
+$('td').onclick=()=>{const f=goal.p>1.4;goal.p=f?.62:1.565;if(!f)turn(M.PI);$('td').textContent=f?'2D':'3D';dirty=true};
+$('bN').onclick=()=>{shady=!shady;pr('bN',shady);dirty=true};$('wh').onclick=()=>{if(sel)select(null);setTab('w');$('panel').scrollTop=0;document.body.classList.remove('big');$('grow').textContent='⤢';if(me)go(me);};
+$('lx').onclick=endLive;$('lgx').onclick=()=>saveGpx(live.f);$('lpp').onclick=()=>{$('lpos').hidden=!$('lpos').hidden};
+$('lsim').onclick=()=>{const L=live,T=L.f.cum[L.f.dn];if(L.sim?.on){L.sim.on=false;$('lsim').textContent='Continue';return}if(!L.sim||L.sim.s>=T)L.sim={s:0};L.sim.on=true;$('lsim').textContent='Pause';$('lm').textContent='This is a preview, not your position.'};
+$('lqg').onclick=()=>{const c=parse($('lq').value);if(!c)return $('lm').textContent='I can’t read those coordinates. Try a format like 44.9349, 6.4915.';if(!inside(...c))return $('lm').textContent='That spot is outside this map.';if(live.sim)live.sim.on=false;$('lsim').textContent='Preview';$('lm').textContent='Showing the position you pasted. It does not move by itself.';follow(...toXZ(...c))};
+$('lgps').onclick=async()=>{const L=live;if(L.watch!=null){navigator.geolocation.clearWatch(L.watch);L.watch=null;$('lgps').textContent='Start GPS';$('lm').textContent='GPS paused.';return}if(L.sim)L.sim.on=false;$('lsim').textContent='Preview';$('lm').textContent='Finding you…';$('lgps').textContent='Stop GPS';L.seenAt=Date.now();
+ L.watch=navigator.geolocation.watchPosition(p=>{if(live!==L)return;L.seenAt=Date.now();const c=p.coords;if(!inside(c.latitude,c.longitude)){$('lm').textContent='You are outside this map.';return}$('lm').textContent=`Live, accurate to about ${M.round(c.accuracy)} m.`;follow(...toXZ(c.latitude,c.longitude),c.accuracy)},e=>{if(live===L)$('lm').textContent=e.code===1?'GPS is blocked. Allow location for this page in your browser settings.':'No GPS signal. The position shown may be old.'},{enableHighAccuracy:true,maximumAge:2000,timeout:20000});
+ try{L.lock=await navigator.wakeLock?.request('screen')}catch{}};
+setInterval(()=>{if(live?.watch!=null&&Date.now()-live.seenAt>30000)$('lm').innerHTML='<b>No GPS fix for more than 30 seconds.</b> The position shown is old.'},5000);
+document.addEventListener('visibilitychange',async()=>{if(live?.watch!=null&&document.visibilityState==='visible')try{live.lock=await navigator.wakeLock?.request('screen')}catch{}});
+$('fly').onclick=stopFly;$('grow').onclick=()=>{const b=document.body.classList.toggle('big');$('grow').textContent=b?'⤡':'⤢'};
+function riskBox(){const B=cond({}),l='<a href="https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche">Météo-France</a> or <a href="https://www.bivouak.net/topos/avalanche-16-pelvoux.html">Bivouak</a>';
+ $('risk').innerHTML=B.st===2?`<b>Avalanche risk ${B.hi} of 5 today</b> above ${nf(B.alt)} m in Pelvoux, ${B.lo} below. ${esc(B.txt)} Bulletin issued ${esc(CO.issued)}. Read it on ${l}.`:B.st===1?`<b>Read today’s avalanche bulletin</b> on ${l}. This map only has yesterday’s outlook: level ${B.hi} of 5 above ${nf(B.alt)} m.`:`<b>Read today’s avalanche bulletin</b> on ${l}. The one loaded here has expired, so every route is judged as if the level were 3 of 5.`}
+new ResizeObserver(()=>{dirty=true;}).observe(cv);addEventListener('hashchange',()=>{const f=F.find(f=>'#'+f.id===location.hash);if((f||null)!==sel&&(f||location.hash==='#map'||!location.hash))select(f||null,true)});
+/* ---------- people ---------- */
+const BX0=718332.5,BY1=5618916.5,CK=M.cos(44.932*M.PI/180)*U,RE=6378137,MAXAGE=12*36e5;
+const toLL=(x,z)=>[(2*M.atan(M.exp((BY1-z/CK)/RE))-M.PI/2)*180/M.PI,(x/CK+BX0)/RE*180/M.PI];
+const toXZ=(la,lo)=>[(lo*M.PI/180*RE-BX0)*CK,(BY1-M.log(M.tan(M.PI/4+la*M.PI/360))*RE)*CK];
+const inside=(la,lo)=>{const[x,z]=toXZ(la,lo);return inB(x,z,1)};
+let db=null,usr=null,uid=null,rows=[],names={},shared=false;
+try{const m=JSON.parse(localStorage.getItem('sc-me'));if(m&&isFinite(m.la)&&isFinite(m.lo)&&Date.now()-m.at<MAXAGE)me=m}catch{}
+const keep=()=>{try{me?localStorage.setItem('sc-me',JSON.stringify(me)):localStorage.removeItem('sc-me')}catch{}};
+const ago=t=>{const m=M.max(0,M.round((Date.now()-t)/6e4));return m<1?'just now':m<60?m+' min ago':M.floor(m/60)+' h '+(m%60)+' min ago'};
+function near(la,lo){const[x,z]=toXZ(la,lo);let b=null,bd=1e9;for(const f of F)if(!big(f))for(const s of f.pts)for(const p of s){const d=M.hypot(p[0]-x,p[2]-z);if(d<bd){bd=d;b=f}}const m=M.round(bd*100/10)*10;return`${nf(M.round(hAt(x,z)*10)*10)} m, `+(m<=30?'on ':m<1000?m+' m from ':(m/1000).toFixed(1)+' km from ')+b.name}
+function parse(t){t=t.trim().replace(/[′’]/g,"'").replace(/[″”]/g,'"');const n=(d,m,s,h)=>(+d+(+m||0)/60+(+(s||'0').replace(',','.')||0)/3600)*(/[SWO]/i.test(h)?-1:1);
+ const q=[...t.matchAll(/(\d{1,3})\s*°\s*(?:(\d{1,2})\s*'\s*)?(?:(\d{1,2}(?:[.,]\d+)?)\s*(?:"|'')\s*)?([NSEWO])/gi)];if(q.length>=2)return[n(...q[0].slice(1)),n(...q[1].slice(1))];
+ const m=t.match(/(-?\d{1,2}\.\d{2,})\s*°?\s*N?\s*(?:,|;|%2C|\s)\s*(-?\d{1,3}\.\d{2,})/i)||t.match(/(-?\d{1,2},\d{2,})\s*[;\s]\s*(-?\d{1,3},\d{2,})/);return m?[+m[1].replace(',','.'),+m[2].replace(',','.')]:null}
+const say=t=>$('say').textContent=t||'';
+function place(on){placing=on;$('ask').hidden=!on;cv.style.cursor=on?'crosshair':'grab'}
+function go(p){const[x,z]=toXZ(p.la,p.lo);goal.x=x;goal.z=z;goal.d=M.min(goal.d,30);clampG();dirty=true}
+function setMe(la,lo){place(false);if(!inside(la,lo)){say('That spot is outside this map, so I can’t place it.');return}me={la:+la.toFixed(5),lo:+lo.toFixed(5),at:Date.now(),msg:$('ms').value.trim()};keep();say('');if(shared)send();refresh();go(me);if(sel)select(null);if(tab!=='w')setTab('w')}
+async function send(){if(!me||!db||!uid)return false;try{await db.doc('people/'+uid).set({la:me.la,lo:me.lo,at:me.at,msg:me.msg||''});return true}catch(e){console.warn(e);say('Your spot was not shared. Ask the map’s owner to invite you as an editor.');return false}}
+async function unsend(){try{await db.doc('people/'+uid).delete();return true}catch(e){console.warn(e);say('Your shared spot was not removed. Check your connection and try again.');return false}}
+function refresh(){const h=$('labels');for(const l of LB)if(l.pp)l.e.remove();LB=LB.filter(l=>!l.pp);
+ const add=(p,n,c)=>{const e=document.createElement('span');e.className='w '+c;e.textContent=n;h.append(e);const[x,z]=toXZ(p.la,p.lo);LB.push({e,x,z,pp:1,pr:c?8.5:8})};
+ people=rows.filter(p=>p.id!==uid&&Date.now()-p.at<MAXAGE).sort((a,b)=>b.at-a.at);for(const p of people)add(p,names[p.id]||'Someone','');if(me)add(me,'You','me');drawPeople();dirty=true}
+function drawPeople(){if(tab!=='w')return;const L=$('list');$('lt').textContent=me?'You are on the map':'Where are you?';
+ $('ls').textContent=me?`${near(me.la,me.lo)}. Set ${ago(me.at)}. Your coordinates: ${me.la.toFixed(5)}, ${me.lo.toFixed(5)}`:'Put yourself on the map, then share your spot with your group.';
+ $('tap').textContent=me?'Move my pin':'Tap my spot on the map';$('mine').hidden=!me;$('sh').hidden=!db||!uid;$('sh').textContent=shared?'Stop sharing':'Share my spot';$('sh').className=shared?'wide alt':'wide';
+ $('shn').textContent=db&&uid?(shared?'Shared. Everyone invited to edit this map sees your name, spot and note. It disappears after 12 hours.':'Only you see your pin until you share it.'):'Only you see your pin. Group sharing works for people signed in to Claude and invited to edit this map.';
+ L.textContent='';for(const p of people){const li=document.createElement('li'),b=document.createElement('button'),i=document.createElement('i'),s=document.createElement('span'),n=document.createElement('b'),m=document.createElement('small'),t=document.createElement('em');i.className='w';n.textContent=names[p.id]||'Someone';m.textContent=(p.msg?p.msg+'. ':'')+near(p.la,p.lo);t.textContent=ago(p.at);s.append(n,m);b.append(i,s,t);b.onclick=e=>{e.stopPropagation();go(p)};li.append(b);L.append(li)}
+ $('note').innerHTML=`<p><b>Pins do not move by themselves.</b> Claude blocks live GPS in shared pages, so each person updates their own pin. Check the time next to a name before you rely on it.</p><p><b>In an accident, call 112</b> and read out the coordinates above. Never wait for someone to look at this map.</p>`}
+async function startPeople(){refresh();$('ms').value=me?.msg||'';
+ try{const pp=document.permissionsPolicy||document.featurePolicy;if(navigator.geolocation&&pp?.allowsFeature('geolocation'))$('gps').hidden=false}catch{}
+ const use=async n=>{try{return await window.claude?.use?.(n)||null}catch{return null}};[db,usr]=await Promise.all([use('db'),use('user')]);if(!db||!usr){drawPeople();return}
+ try{uid=await usr.id()}catch{}drawPeople();if(!uid)return;
+ try{db.collection('people').onSnapshot(async s=>{rows=s.docs.map(d=>{const v=d.data()||{};return{id:d.id,la:+v.la,lo:+v.lo,at:+v.at||0,msg:String(v.msg||'').slice(0,60)}}).filter(p=>isFinite(p.la)&&isFinite(p.lo)&&inside(p.la,p.lo));
+  const mine=rows.find(p=>p.id===uid);shared=!!mine&&Date.now()-mine.at<MAXAGE;if(mine&&!shared&&!s.metadata?.fromCache)db.doc('people/'+uid).delete().catch(()=>{});if(shared&&!me){me={la:mine.la,lo:mine.lo,at:mine.at,msg:mine.msg};$('ms').value=me.msg;keep()}
+  refresh();try{const ps=await usr.profiles(rows.map(p=>p.id));for(const p of rows)names[p.id]=ps[p.id]?.name||'';refresh()}catch{}},e=>{console.warn(e);db=null;drawPeople()})}catch(e){console.warn(e);db=null;drawPeople()}}
+$('tap').onclick=()=>place(true);$('askx').onclick=()=>place(false);
+$('cog').onclick=()=>{const c=parse($('co').value);if(!c)return say('I can’t read those coordinates. Try a format like 44.9349, 6.4915.');$('co').value='';setMe(...c)};
+$('co').onkeydown=e=>{if(e.key==='Enter')$('cog').click()};
+$('gps').onclick=()=>{say('Finding you…');navigator.geolocation.getCurrentPosition(p=>setMe(p.coords.latitude,p.coords.longitude),()=>say('GPS is not available here. Paste your coordinates or tap the map.'),{enableHighAccuracy:true,timeout:15000})};
+$('ms').onchange=()=>{if(!me)return;me.msg=$('ms').value.trim();keep();if(shared)send()};
+$('sh').onclick=async()=>{const b=$('sh');b.disabled=true;say('');me.msg=$('ms').value.trim();keep();if(shared){if(await unsend())shared=false}else if(await send())shared=true;b.disabled=false;drawPeople()};
+$('rm').onclick=async()=>{if(shared&&!await unsend())return;shared=false;me=null;keep();say('');refresh()};
+setInterval(()=>{if(document.visibilityState==='visible'&&(me||rows.length)&&document.activeElement?.closest?.('#list')==null)refresh()},6e4);
+setInterval(()=>{if(!CO||live)return;riskBox();if(sel?.D&&sel.day!==dayKey(Date.now())+cond(sel).st){ready4(sel);marks(sel);detail(sel);dirty=true}},3e5);
+/* outside Claude: live weather and offline use */
+async function outside(){if(window.claude){try{saver=await window.claude.use?.('downloads')||null}catch{}return}
+ if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=44.937&longitude=6.5&elevation=2700&daily=snowfall_sum,wind_gusts_10m_max,wind_direction_10m_dominant,temperature_2m_max&hourly=freezing_level_height&past_days=3&forecast_days=3&timezone=Europe%2FParis');if(!r.ok)return;const w=await r.json(),d=w.daily;CO=CO||{bulletin:{}};CO.days=CO.days||{};d.time.forEach((t,i)=>{CO.days[t]={snow:d.snowfall_sum[i]||0,gust:M.round(d.wind_gusts_10m_max[i]),dir:d.wind_direction_10m_dominant[i],tmax:d.temperature_2m_max[i],iso:M.max(...w.hourly.freezing_level_height.slice(i*24+9,i*24+17))}});drawList();if(sel?.D&&!live){ready4(sel);marks(sel);detail(sel)}}catch{}}
+/* ---------- start ---------- */
+(async()=>{try{if(!gl)throw Error('webgl');const J=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u);return r.json()};
+ const[d,g,inf,d2,g2]=await Promise.all([J('dem.json'),J('geo.json'),J('info.json'),J('dem-wide.json'),J('geo-wide.json'),J('conditions.json').then(v=>CO=v).catch(()=>{}),J('snow.json').then(v=>SN=v).catch(()=>{$('bD').hidden=true})]);const gr=d=>{const b=Uint8Array.from(atob(d.z),c=>c.charCodeAt(0)),u=new Uint16Array(b.buffer);return{nx:d.nx,ny:d.ny,x0:(d.x0||0)*U,z0:(d.z0||0)*U,W:d.w*U,H:d.h*U,h:Float32Array.from(u,v=>(v*d.step+d.base)*U)}};G=gr(d);G2=gr(d2);
+ F=[...g.f,...g2.f];lab=[...g.lab,...g2.lab];for(const i of inf)Object.assign(F.find(f=>f.id===i.id),i);
+ setup();riskBox();if(SN){const q=SN.points.map(p=>`${p[1]} cm at ${nf(p[0])} m`).reverse().join(', '),e=document.createElement('p');e.style.marginTop='6px';e.innerHTML=`<b>Serre Chevalier snow on ${esc(SN.label)}:</b> ${q}. Last snowfall ${esc(SN.last)}.${old()?' These figures are out of date.':''}`;$('risk').append(e)}drawList();$('msg').textContent='Adding the snow…';await Promise.all([tex('win','winter.jpg'),tex('winw','winter-wide.jpg')]);mkLabels();ready=true;$('msg').hidden=true;if(gl.getParameter(gl.MAX_TEXTURE_SIZE)>=4096)setTimeout(()=>tex('win','winter-hi.jpg').catch(()=>{}),300);startPeople();outside();document.fonts?.ready.then(()=>{for(const l of LB)l.w=0;dirty=true});
+ const f=F.find(f=>'#'+f.id===location.hash);if(f)select(f,true)}catch(e){console.error(e);$('msg').textContent=e.message==='webgl'?'This browser can’t draw 3D maps. The route list still works in a newer one.':'The map data didn’t load. Reload the page to try again.'}})();
+requestAnimationFrame(tick);
+}
+</script></body></html>
