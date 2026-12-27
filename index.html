@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ski map: plan your day</title>
-<script>if(/^#./.test(location.hash)||/[?&]area=/.test(location.search))location.replace('map.html'+location.search+location.hash)</script>
+<title>Ski map</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
@@ -15,15 +14,20 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101d2b);--ink:light-dark(#0d2136,#eaf2fa);--soft:light-dark(#e9f0f7,#1b2d40);--mute:light-dark(#4b6076,#a5b9cc);--line:light-dark(#cbd8e5,#30475d);--off:light-dark(#d1006c,#ff5cab);--act:#d1006c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
-main{max-width:680px;margin:auto;padding:20px 16px 40px}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;height:100dvh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
+#pages{position:relative}.pg{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}.pg.off{visibility:hidden}
+.in{max-width:680px;margin:auto;padding:20px 16px 40px}#map iframe{display:block;width:100%;height:100%;border:0}#map{overflow:hidden}
+nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--bg)}body.full nav{display:none}
+nav a{display:grid;justify-items:center;gap:1px;padding:7px 4px 5px;min-height:56px;text-decoration:none;color:var(--mute);font-size:14px;font-weight:600;line-height:1.2}nav a[aria-current]{color:var(--off)}
+nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;gap:8px;margin-top:5px}.row input{flex:1}.row button{min-height:48px;border:0;border-radius:8px;background:var(--soft);font-weight:800;padding:3px 16px 0}
+.fr{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px}.fr .f{color:var(--mute);font-size:15px}.fr .bt{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.fr button{min-height:44px;border:0;border-radius:8px;background:var(--soft);font-weight:600;padding:3px 13px 0;text-align:start}
+select,input[type=date],.tx{width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:4px 12px 0;margin-top:5px}.lb{display:block;font-weight:800;margin-top:14px}
 h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.15;font-weight:800}h2{font-size:21px;line-height:1.2;font-weight:800;margin-top:30px}h3{font-size:19px;line-height:1.2}
 a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--off);outline-offset:2px}
 .sub{color:var(--mute);margin-top:4px}
-.areas{display:grid;gap:8px;margin-top:14px}
-.areas a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:60px;padding:10px 14px 8px;border-radius:10px;background:var(--soft);text-decoration:none;font-weight:800}
-.areas small{display:block;font-weight:400;color:var(--mute);font-size:14px;line-height:1.35}.areas em{font-style:normal;color:var(--off);white-space:nowrap}
 fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;margin-bottom:6px}
 .ch{display:flex;flex-wrap:wrap;gap:6px}.ch label{position:relative}
 .ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
@@ -36,17 +40,14 @@ fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;mar
 .wx{background:var(--soft);border-radius:10px;padding:13px 14px 11px;margin-top:14px;font-size:15px}
 .r{border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin-top:12px}.r .f{font-weight:600;margin-top:4px}.r p{font-size:15px;line-height:1.45;margin-top:6px}
 .r ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.45}.r a{display:block;text-align:center;border-radius:8px;border:2px solid var(--off);color:var(--off);font-weight:800;text-decoration:none;padding:10px 10px 6px;margin-top:12px}
-#name{width:100%;min-height:48px;border:1px solid var(--line);border-radius:8px;background:none;padding:4px 12px 0;margin-top:5px}
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:32px}
-</style></head><body><main>
-<h1>Where are you skiing?</h1>
-<p class="sub" id="here" role="status">Open a map, or get a route suggestion below.</p>
-<div class="areas" id="areas"></div>
-<button class="alt" id="loc">Find where I am</button>
-
-<h2>Plan my day</h2>
+</style></head><body><div id="pages">
+<main class="pg off" id="map" aria-label="Map"></main>
+<main class="pg" id="plan-pg"><div class="in">
+<h1>Plan my day</h1>
+<p class="sub" id="here" role="status">Answer a few questions and get routes that fit.</p>
 <form id="plan">
-<fieldset><legend>Ski area</legend><div class="ch" id="fa"></div></fieldset>
+<fieldset><legend>Ski area</legend><div class="ch" id="fa"></div><button type="button" class="alt" id="loc">Find where I am</button></fieldset>
 <fieldset><legend>What do you want to do?</legend><div class="ch"><label><input type="radio" name="t" value="t" checked><span>Ski tour</span></label><label><input type="radio" name="t" value="o"><span>Off-piste</span></label><label><input type="radio" name="t" value="p"><span>Pistes</span></label></div></fieldset>
 <fieldset><legend>Which day?</legend><div class="ch" id="fd"></div></fieldset>
 <fieldset><legend>Your ski level</legend><div class="ch"><label><input type="radio" name="g" value="0"><span>Easy</span></label><label><input type="radio" name="g" value="1" checked><span>Moderate</span></label><label><input type="radio" name="g" value="2"><span>Difficult</span></label><label><input type="radio" name="g" value="3"><span>Severe</span></label></div><p class="help" id="gh"></p></fieldset>
@@ -59,13 +60,22 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 <button class="big">Suggest a route</button></form>
 <div id="out" aria-live="polite"></div>
 
-<h2>Show friends where you are</h2>
-<p class="sub">Send a link to your group. It opens the map with your pin and the time. The pin does not move, so send a new link when you do.</p>
-<label for="name" style="display:block;margin-top:12px;font-weight:800">Your name</label><input id="name" maxlength="20" autocomplete="given-name">
-<button class="big" id="send" style="margin-top:12px">Send my spot</button>
-<p class="help" id="ss" role="status">Anyone who gets the link can see that spot. In an accident, call 112.</p>
 <p class="help" style="margin-top:30px">Personal planning tool, not a safety forecast. Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. Map data credits are on each map.</p>
-</main>
+</div></main>
+<main class="pg off" id="friends"><div class="in">
+<h1>Friends</h1>
+<p class="sub">See where they are and what they did. Nothing is shared until you send it.</p>
+<label class="lb" for="name">Your name</label><input class="tx" id="name" maxlength="20" autocomplete="given-name">
+<button class="big" id="send" style="margin-top:12px">Send my spot</button>
+<p class="help" id="ss" role="status">Your friends get a link with your spot and the time. The pin does not move. Anyone who gets the link can see it. In an accident, call 112.</p>
+<h2>My friends</h2><div id="fl"></div>
+<label class="lb" for="paste">Add from a link</label><div class="row"><input class="tx" id="paste" style="margin:0" placeholder="Paste a friend’s link"><button id="add">Add</button></div>
+<p class="help" id="ps" role="status">Links open in Safari. To see a friend in the app on your Home Screen, copy their link and paste it here.</p>
+<h2>What I did</h2><div id="ml"></div>
+<form id="did"><label class="lb" for="da">Ski area</label><select id="da"></select><label class="lb" for="dr">Route</label><select id="dr"></select><label class="lb" for="dd">Day</label><input type="date" id="dd" required>
+<button class="alt">Add to my list</button></form><p class="help" id="ds" role="status">Your list stays on this phone. Send a route to a friend if you want them to see it.</p>
+</div></main></div>
+<nav aria-label="Pages"><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2"/></svg>Plan</a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 2-3 7 10ZM7 10l2 2 2-2"/></svg>Map</a><a href="#friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.6 3.5 5.5"/></svg>Friends</a></nav>
 <script>
 const $=i=>document.getElementById(i),M=Math,nf=n=>n.toLocaleString('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -120,7 +130,7 @@ function notes(r,q){const w=q.w[r.a],h=hours(r,q.v),n=[];
  if(w&&w.frz>r.top-300&&/S/.test(r.asp))n.push('Mild and sunny side: the snow softens early, so finish by midday.');
  return n}
 function suggest(){const t=val('t'),d=+val('d'),day=iso(dayAt(d)),A=val('a')==='any'?Object.keys(C.areas):[val('a')],w={};for(const a of A)w[a]=wx(a,day);
- const g=+val('g'),l=+val('l')||0,box=A.map(a=>wxBox(a,w[a])).join(''),head=`<h2>${t==='p'?'Pistes to try':'Suggestions'} for ${d?dayAt(d).toLocaleDateString('en-GB',{weekday:'long'}):'today'}</h2>`,link=r=>`map.html?area=${r.a}#${encodeURIComponent(r.id)}`,many=A.length>1;
+ const g=+val('g'),l=+val('l')||0,box=A.map(a=>wxBox(a,w[a])).join(''),head=`<h2>${t==='p'?'Pistes to try':'Suggestions'} for ${d?dayAt(d).toLocaleDateString('en-GB',{weekday:'long'}):'today'}</h2>`,link=r=>`./?area=${r.a}#${encodeURIComponent(r.id)}`,many=A.length>1;
  if(t==='p'){const col=[['g','b'],['r'],['n'],['n']][g],CN={g:'Green',b:'Blue',r:'Red',n:'Black'};
   return head+box+A.map(a=>{const L=C.routes.filter(r=>r.a===a&&r.t==='p'&&col.includes(r.g)).sort((x,y)=>(y.top-y.bot)-(x.top-x.bot)).slice(0,many?2:5);return`<p class="help">Check what is open on <a href="${OPEN[a][1]}">${OPEN[a][0]}</a>. This map does not know.</p>`+L.map(r=>`<div class="r"><h3>${esc(r.n)}</h3><p class="f">${CN[r.g]} piste${many?', '+esc(C.areas[a].name):''}. ${nf(r.top-r.bot)} m drop, ${(r.len/1000).toFixed(1)} km.</p><a href="${link(r)}">Open on the map</a></div>`).join('')}).join('')}
  const stop=m=>head+`<div class="warn">${m}</div>`+box;
@@ -141,20 +151,60 @@ const fix=()=>new Promise((y,n)=>navigator.geolocation?navigator.geolocation.get
 const bad=e=>e?.code===1?'Location is blocked. On iPhone, open Settings, Privacy & Security, Location Services, Safari Websites and choose While Using the App.':'No GPS signal. Try again with a clear view of the sky.';
 function where(la,lo){let b=null;for(const[k,a]of Object.entries(C.areas)){const[s,w,n,e]=a.box,inn=la>=s&&la<=n&&lo>=w&&lo<=e,y=(s+n)/2,x=(w+e)/2,km=M.hypot((la-y)*111.2,(lo-x)*111.2*M.cos(y*M.PI/180));if(!b||inn&&!b.inn||(inn===b.inn&&km<b.km))b={k,km,inn,name:a.name}}return b}
 $('loc').onclick=async()=>{$('here').textContent='Finding you…';try{const p=await fix(),b=where(p.latitude,p.longitude);$('here').textContent=b.inn?`You are in ${b.name}.`:`You are not in one of these areas. The closest is ${b.name}, about ${nf(M.round(b.km/5)*5)} km away in a straight line.`;pickArea(b.k)}catch(e){$('here').textContent=bad(e)}};
-$('send').onclick=async()=>{const s=$('ss'),n=$('name').value.trim();if(!n){s.textContent='Add your name first, so your friends know who it is.';$('name').focus();return}set('sc-name',n);s.textContent='Finding you…';
- try{const p=await fix(),la=p.latitude.toFixed(5),lo=p.longitude.toFixed(5),b=where(+la,+lo),u=b.inn?new URL(`map.html?area=${b.k}#at=${la},${lo},${Date.now()},${encodeURIComponent(n)}`,location.href).href:`https://www.google.com/maps?q=${la},${lo}`;
-  if(navigator.share){await navigator.share({text:`${n} is here:`,url:u});s.textContent='Done. Send a new link when you move.'}else{await navigator.clipboard.writeText(u);s.textContent='Link copied. Paste it in your group chat.'}}catch(e){s.textContent=e?.name==='AbortError'?'Not sent.':e?.code?bad(e):'The link could not be shared. Tap the button again.'}};
+$('send').onclick=async()=>{const s=$('ss'),n=needName(s);if(!n)return;s.textContent='Finding you…';
+ try{const p=await fix(),la=p.latitude.toFixed(5),lo=p.longitude.toFixed(5),b=where(+la,+lo),u=b.inn?new URL(`./?area=${b.k}#at=${la},${lo},${Date.now()},${encodeURIComponent(n)}`,location.href).href:`https://www.google.com/maps?q=${la},${lo}`;
+  await shareLink(`${n} is here:`,u,s,'Done. Send a new link when you move.')}catch(e){s.textContent=e?.name==='AbortError'?'Not sent.':e?.code?bad(e):'The link could not be shared. Tap the button again.'}};
+
+/* ---------- pages: the map stays loaded in a frame, so switching keeps its place ---------- */
+const PG={plan:'plan-pg',map:'map',friends:'friends'},own=k=>Object.hasOwn(C?.areas||{},k||'');
+function show(p){for(const[k,i]of Object.entries(PG))$(i).classList.toggle('off',k!==p);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(p!=='map')document.body.classList.remove('full');if(p==='map'&&!$('map').firstChild)openMap(own(get('sc-area'))?get('sc-area'):'serre','');if(p==='plan'&&C&&val('a')!=='any'&&own(get('sc-area')))pickArea(get('sc-area'));if(p==='friends'&&C)people()}
+function openMap(a,h){let f=$('map').firstChild;const u=`map.html?area=${a}${h?'#'+h:''}`;if(!f){f=document.createElement('iframe');f.title='3D ski map';f.allow='geolocation; fullscreen; web-share; clipboard-write; screen-wake-lock';f.src=u;$('map').append(f)}
+ else{const L=f.contentWindow.location;if(new URLSearchParams(L.search).get('area')===a){if(h)L.hash='#'+h}else L.replace(u)}}
+function route(first){const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('area'),a=own(q)?q:null;
+ if(PG[h]||!h&&!a){if(h==='map'&&a)openMap(a,'');show(h||'plan')}
+ else if(h.startsWith('did=')){took(h);show('friends')}
+ else{if(h.startsWith('at='))took(h);const k=a||'serre';set('sc-area',k);openMap(k,h);show('map')}
+ if(a||h&&!PG[h])history.replaceState(null,'','./#'+(h.startsWith('did=')?'friends':'map'))}
+addEventListener('hashchange',()=>route());
+document.addEventListener('click',e=>{const l=e.target.closest?.('a[href^="./?area="]');if(!l)return;e.preventDefault();const u=new URL(l.href);goTo(u.searchParams.get('area'),u.hash.slice(1))});
+function goTo(a,h){set('sc-area',a);openMap(a,h);if(location.hash==='#map')show('map');else location.hash='#map'}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('map').firstChild?.contentWindow&&'big'in(e.data||{}))document.body.classList.toggle('full',!!e.data.big&&!$('map').classList.contains('off'))});
+
+/* ---------- friends: kept on this phone, filled from links ---------- */
+const AGE=12*36e5,load=(k,d)=>{try{return JSON.parse(get(k))||d}catch{return d}},ago=t=>{const m=M.max(0,M.round((Date.now()-t)/6e4));return m<1?'just now':m<60?m+' min ago':(m/60|0)+' h '+m%60+' min ago'},date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const byId=(a,id)=>C.routes.find(r=>r.a===a&&r.id===id),clean=t=>{try{t=decodeURIComponent(t)}catch{}return t.trim().slice(0,20)||'A friend'};
+function took(h){let m=h.match(/^at=(-?[\d.]+),(-?[\d.]+),(\d+),(.*)$/);const pal=n=>{const L=load('sc-pals',[]);if(!L.includes(n))set('sc-pals',JSON.stringify([...L,n]))};
+ if(m){const p={la:+m[1],lo:+m[2],at:M.min(+m[3],Date.now()),name:clean(m[4])};if(!isFinite(p.la)||!isFinite(p.lo))return null;pal(p.name);if(Date.now()-p.at>=AGE)return p.name+' is on your list, but this spot is more than 12 hours old.';const L=load('sc-friends',[]),o=L.find(f=>f.name===p.name);if(!o||o.at<=p.at)set('sc-friends',JSON.stringify([...L.filter(f=>f!==o&&Date.now()-f.at<AGE),{...p,id:'f-'+p.name}]));return p.name+'’s spot is added.'}
+ m=h.match(/^did=([a-z]+),([^,]+),(\d+),(.*)$/);if(m){let id=m[2];try{id=decodeURIComponent(id)}catch{}const r=byId(m[1],id),n=clean(m[4]);if(!r)return null;pal(n);const L=load('sc-done',[]),at=M.min(+m[3],Date.now());if(!L.some(d=>d.n===n&&d.a===r.a&&d.id===id&&date(d.at)===date(at)))set('sc-done',JSON.stringify([...L,{n,a:r.a,id,at}]));return`${n} did ${r.n}.`}
+ return null}
+function people(){const pins=load('sc-friends',[]).filter(p=>Date.now()-p.at<AGE),done=load('sc-done',[]).filter(d=>own(d.a)&&byId(d.a,d.id)).sort((x,y)=>y.at-x.at),L=[...new Set([...load('sc-pals',[]),...pins.map(p=>p.name)])];
+ const trip=d=>`<button data-r="${d.a}|${esc(d.id)}">${esc(byId(d.a,d.id).n)}, ${date(d.at)}</button>`;
+ $('fl').innerHTML=L.map(n=>{const p=pins.find(p=>p.name===n),b=p&&where(p.la,p.lo),D=done.filter(d=>d.n===n).slice(0,5);return`<div class="fr"><h3>${esc(n)}</h3><p class="f">${p?`${b.inn?'In '+esc(b.name):'Outside the maps'}, ${ago(p.at)}`:'No spot in the last 12 hours'}</p>${D.length?'<p class="f" style="margin-top:6px">Did:</p>':''}<div class="bt">${D.map(trip).join('')}${p&&b.inn?`<button data-p="${esc(n)}">Show on the map</button>`:''}<button data-x="${esc(n)}">Remove</button></div></div>`}).join('')||'<p class="help">No friends yet. Ask them to open this app and tap Send my spot. They appear here when you open their link.</p>';
+ const me=load('sc-mine',[]).filter(d=>own(d.a)&&byId(d.a,d.id)).sort((x,y)=>y.at-x.at);$('ml').innerHTML=me.map(d=>`<div class="fr"><h3>${esc(byId(d.a,d.id).n)}</h3><p class="f">${esc(C.areas[d.a].name)}, ${date(d.at)}</p><div class="bt"><button data-r="${d.a}|${esc(d.id)}">Show on the map</button><button data-s="${d.k}">Send to a friend</button><button data-d="${d.k}">Remove</button></div></div>`).join('')||'<p class="help">Nothing here yet. Add a route you skied below.</p>'}
+const needName=o=>{const n=$('name').value.trim();if(!n){o.textContent='Add your name at the top first, so your friends know who it is.';$('name').focus();return null}set('sc-name',n);return n};
+async function shareLink(text,u,o,done){if(navigator.share){await navigator.share({text,url:u});o.textContent=done}else{await navigator.clipboard.writeText(u);o.textContent='Link copied. Paste it in your group chat.'}}
+$('friends').onclick=async e=>{const b=e.target.closest('button[data-r],button[data-p],button[data-x],button[data-s],button[data-d]');if(!b)return;const D=b.dataset;
+ if(D.r){const[a,id]=D.r.split('|');goTo(a,encodeURIComponent(id))}
+ else if(D.p){const p=load('sc-friends',[]).find(p=>p.name===D.p);if(p)goTo(where(p.la,p.lo).k,`at=${p.la},${p.lo},${p.at},${encodeURIComponent(p.name)}`)}
+ else if(D.x){if(!confirm(`Remove ${D.x} from your list?`))return;set('sc-pals',JSON.stringify(load('sc-pals',[]).filter(n=>n!==D.x)));set('sc-friends',JSON.stringify(load('sc-friends',[]).filter(p=>p.name!==D.x)));set('sc-done',JSON.stringify(load('sc-done',[]).filter(d=>d.n!==D.x)));people()}
+ else if(D.d){if(!confirm('Remove this route from your list?'))return;set('sc-mine',JSON.stringify(load('sc-mine',[]).filter(d=>String(d.k)!==D.d)));people()}
+ else if(D.s){const o=$('ds'),n=needName(o),d=load('sc-mine',[]).find(d=>String(d.k)===D.s);if(!n||!d)return;try{await shareLink(`${n} did ${byId(d.a,d.id).n}:`,new URL(`./#did=${d.a},${encodeURIComponent(d.id)},${d.at},${encodeURIComponent(n)}`,location.href).href,o,'Sent.')}catch(e){o.textContent=e?.name==='AbortError'?'Not sent.':'The link could not be shared. Tap the button again.'}}};
+$('add').onclick=()=>{const t=$('paste').value.trim(),i=t.search(/#(at|did)=/),m=i<0?null:took(t.slice(i+1).split(/\s/)[0]);$('ps').textContent=m||'I can’t read that link. Copy the whole link from the message and try again.';if(m){$('paste').value='';people()}};
+function routes(){const a=$('da').value,G={t:'Ski tours',o:'Off-piste',p:'Pistes'};$('dr').innerHTML=Object.entries(G).map(([t,n])=>`<optgroup label="${n}">${C.routes.filter(r=>r.a===a&&r.t===t).sort((x,y)=>x.n.localeCompare(y.n,'en',{numeric:true})).map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join('')}</optgroup>`).join('')}
+$('da').onchange=routes;
+$('did').onsubmit=e=>{e.preventDefault();const at=new Date($('dd').value+'T12:00').getTime();if(!isFinite(at)||$('dd').value>iso(new Date())){$('ds').textContent='Choose today or an earlier day.';return}set('sc-mine',JSON.stringify([...load('sc-mine',[]),{k:Date.now(),a:$('da').value,id:$('dr').value,at}]));$('ds').textContent='Added to your list.';people()};
 function pickArea(k){area=k;const i=document.querySelector(`#fa [value=${k}]`);if(i)i.checked=true;set('sc-area',k);form()}
 
 /* ---------- start ---------- */
 (async()=>{$('name').value=get('sc-name')||'';
  $('fd').innerHTML=[0,1,2].map(i=>`<label><input type="radio" name="d" value="${i}"${i?'':' checked'}><span>${i===0?'Today':i===1?'Tomorrow':dayAt(2).toLocaleDateString('en-GB',{weekday:'long'})}</span></label>`).join('');
- try{const r=await fetch('catalog.json');if(!r.ok)throw 0;C=await r.json()}catch{$('here').textContent='The route list did not load. Reload the page to try again.';return}
- const cnt=(k,t)=>C.routes.filter(r=>r.a===k&&r.t===t).length;
- $('areas').innerHTML=Object.entries(C.areas).map(([k,a])=>`<a href="map.html?area=${k}"><span>${esc(a.name)}<small>${cnt(k,'t')} ski tours, ${cnt(k,'o')} off-piste, ${cnt(k,'p')} pistes</small></span><em>Open map</em></a>`).join('');
+ try{const r=await fetch('catalog.json');if(!r.ok)throw 0;C=await r.json()}catch{$('here').textContent='The route list did not load. Reload the page to try again.';show(location.hash==='#map'?'map':'plan');return}
  $('fa').innerHTML=Object.entries(C.areas).map(([k,a])=>`<label><input type="radio" name="a" value="${k}"><span>${esc(a.name)}</span></label>`).join('')+'<label><input type="radio" name="a" value="any"><span>Any of these</span></label>';
  const s=get('sc-area');pickArea(Object.hasOwn(C.areas,s||'')?s:'serre');
  $('plan').onchange=e=>{if(e.target.name==='a'&&e.target.value!=='any')area=e.target.value;$('out').innerHTML='';form()};
+ $('da').innerHTML=Object.entries(C.areas).map(([k,a])=>`<option value="${k}">${esc(a.name)}</option>`).join('');$('da').value=area;routes();$('dd').value=$('dd').max=iso(new Date());
+ route();setInterval(()=>{if(!$('friends').classList.contains('off')&&!$('friends').querySelector('.fr button:focus'))people()},6e4);
  let wait=weather();$('plan').onsubmit=async e=>{e.preventDefault();$('out').innerHTML='<p class="help">Checking the weather…</p>';if(!W)await wait;if(!W)await(wait=weather());$('out').innerHTML=suggest();$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
  if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
 </script></body></html>

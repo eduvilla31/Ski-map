@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Serre Chevalier ski map</title>
+<script>if(top===self)location.replace('./'+location.search+(location.hash||'#map'))</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
@@ -120,7 +121,7 @@ ul{list-style:none;margin:0;padding:0}
 <div class="lr"><button class="f" id="lgps" hidden>Start GPS</button><button id="lsim">Preview</button><button id="lpp">Paste position</button><button id="lgx">GPX file</button><button id="lx">End</button></div></div></div>
 <div id="att">© OpenStreetMap contributors, IGN, Mapzen terrain, Camptocamp</div></main>
 <section id="panel" aria-label="Routes">
-<div id="home"><div class="pad"><a href="./" style="display:inline-block;padding:4px 0 8px;color:var(--off);font-weight:600;text-decoration:none">← Plan my day</a><h1 id="hh">Serre Chevalier</h1><label id="al">Ski area <select id="area"></select></label><small id="off" role="status"></small></div>
+<div id="home"><div class="pad"><h1 id="hh">Serre Chevalier</h1><label id="al">Ski area <select id="area"></select></label><small id="off" role="status"></small></div>
 <div id="risk"></div>
 <div class="tabs" role="tablist"><button role="tab" id="to" aria-selected="true">Off-piste</button><button role="tab" id="tt" aria-selected="false">Ski tours</button><button role="tab" id="tp" aria-selected="false">Pistes</button><button role="tab" id="tl" aria-selected="false">Lifts</button><button role="tab" id="ts" aria-selected="false">Saved</button><button role="tab" id="tw" aria-selected="false">People</button></div>
 <div id="loc" hidden><h2 id="lt">Where are you?</h2><p id="ls">Put yourself on the map, then share your spot with your group.</p>
@@ -235,7 +236,8 @@ function fit(f){const E=f.nl?f.ends.map(([x,z])=>[x*U,0,z*U]):null,all=[...(E||f
 function turn(y){let d=(y-goal.yaw)%(2*M.PI);if(d>M.PI)d-=2*M.PI;if(d<-M.PI)d+=2*M.PI;goal.yaw+=d}
 const wide=()=>tab==='t';
 function home(){if(XA){Object.assign(goal,AR.home);turn(AR.yaw);clampG();dirty=true;return}Object.assign(goal,wide()?{x:42,z:-8,d:vw<500?400:330,p:.85}:{x:62,z:52,d:120,p:.62});turn(wide()?M.PI:.62);clampG();dirty=true}
-function setBig(b,full){const c=document.body.classList;c.toggle('big',!!b);c.toggle('full',!!(b&&full));$('grow').textContent=b?'⤡':'⤢';$('grow').setAttribute('aria-label',b?'Leave full screen':'Show the map full screen');dirty=true}
+function setBig(b,full){const c=document.body.classList;c.toggle('big',!!b);c.toggle('full',!!(b&&full));if(parent!==self)parent.postMessage({big:!!b&&(full||innerWidth<=760)},location.origin);$('grow').textContent=b?'⤡':'⤢';$('grow').setAttribute('aria-label',b?'Leave full screen':'Show the map full screen');dirty=true}
+document.addEventListener('click',e=>{const a=e.target.closest?.('a[href^="http"]');if(a){a.target='_blank';a.rel='noopener'}},true);
 const toggleBig=()=>setBig(!document.body.classList.contains(innerWidth>760?'full':'big'),1);
 function flyRun(f){const p=f.pts.reduce((a,b)=>b.length>a.length?b:a);flying={f,p,s:0,v:M.max(4.2,p.length/26)};$('fly').hidden=false;setBig(1)}
 function stopFly(){if(!flying)return;flying=null;mark=null;$('fly').hidden=true;setBig(0);dirty=true;if(sel)fit(sel)}
@@ -397,7 +399,7 @@ function gotSpot(){const m=location.hash.match(/^#at=(-?[\d.]+),(-?[\d.]+),(\d+)
  const p={la:+m[1],lo:+m[2],at:M.min(+m[3],Date.now()),name:n.trim().slice(0,20)||'A friend'};setTab('w');if(!isFinite(p.la)||!isFinite(p.lo)||!inside(p.la,p.lo))return say('That spot is outside this map, so I can’t place it.');
  if(Date.now()-p.at>=MAXAGE)return say('This link is more than 12 hours old, so the pin is not shown. Ask for a new one.');
  const o=friends.find(f=>f.name===p.name);if(!o||o.at<=p.at)friends=[...friends.filter(f=>f!==o),{...p,id:'f-'+p.name}];try{localStorage.setItem(FK,JSON.stringify(friends))}catch{}refresh();go(p)}
-async function sendSpot(){let n='';try{n=localStorage.getItem('sc-name')||''}catch{}const u=new URL(`map.html?area=${AID}#at=${me.la},${me.lo},${me.at},${encodeURIComponent(n||'A friend')}`,location.href).href;
+async function sendSpot(){let n='';try{n=localStorage.getItem('sc-name')||''}catch{}const u=new URL(`./?area=${AID}#at=${me.la},${me.lo},${me.at},${encodeURIComponent(n||'A friend')}`,location.href).href;
  try{if(navigator.share)await navigator.share({text:`${n||'I'} ${n?'is':'am'} here${me.msg?' ('+me.msg+')':''}:`,url:u});else{await navigator.clipboard.writeText(u);say('Link copied. Paste it in your group chat.')}}catch(e){if(e.name!=='AbortError')say('The link could not be shared. Try again.')}}
 function refresh(){const h=$('labels');for(const l of LB)if(l.pp)l.e.remove();LB=LB.filter(l=>!l.pp);
  const add=(p,n,c)=>{const e=document.createElement('span');e.className='w '+c;e.textContent=n;h.append(e);const[x,z]=toXZ(p.la,p.lo);LB.push({e,x,z,pp:1,pr:c?8.5:8})};
