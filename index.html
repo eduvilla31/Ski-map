@@ -53,7 +53,7 @@ input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:32px}
 </style></head><body><div id="pages">
 <main class="pg off" id="map" aria-label="Map"></main>
-<main class="pg" id="plan-pg"><div class="in">
+<main class="pg off" id="plan-pg"><div class="in">
 <button class="lang" data-lang></button><h1>Plan my day</h1>
 <p class="sub" id="here" role="status">Answer a few questions and get ideas that fit.</p>
 <form id="plan">
@@ -204,7 +204,7 @@ function show(p){for(const[k,i]of Object.entries(PG))$(i).classList.toggle('off'
 function openMap(a,h){let f=$('map').firstChild;const u=`map.html?area=${a}${h?'#'+h:''}`;if(!f){f=document.createElement('iframe');f.title='3D ski map';f.allow='geolocation; fullscreen; web-share; clipboard-write; screen-wake-lock';f.src=u;$('map').append(f)}
  else{const L=f.contentWindow.location;if(new URLSearchParams(L.search).get('area')===a){if(h)L.hash='#'+h}else L.replace(u)}}
 function route(first){const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('area'),a=own(q)?q:null;
- if(PG[h]||!h&&!a){if(h==='map'&&a)openMap(a,'');show(h||'plan')}
+ if(PG[h]||!h&&!a){if(h==='map'&&a)openMap(a,'');show(h||'map')}
  else if(h.startsWith('did=')){took(h);show('friends')}
  else if(h.startsWith('trk=')){show('friends');$('ps').textContent=window.tookTrack?.(h)||'I can’t read that link. Copy the whole link from the message and try again.';people()}
  else if(h.startsWith('join=')){show('friends');$('ps').textContent=joinGroup(h)||'This invite link does not work here.'}
@@ -245,7 +245,7 @@ function pickArea(k){area=k;const i=document.querySelector(`#fa [value=${k}]`);i
 /* ---------- start ---------- */
 (async()=>{$('name').value=get('sc-name')||'';
  $('fd').innerHTML=[0,1,2].map(i=>`<label><input type="radio" name="d" value="${i}"${i?'':' checked'}><span>${i===0?'Today':i===1?'Tomorrow':dayAt(2).toLocaleDateString('en-GB',{weekday:'long'})}</span></label>`).join('');
- try{const r=await fetch('catalog.json');if(!r.ok)throw 0;C=await r.json()}catch{$('here').textContent='The route list did not load. Reload the page to try again.';show(location.hash==='#map'?'map':'plan');return}
+ try{const r=await fetch('catalog.json');if(!r.ok)throw 0;C=await r.json()}catch{$('here').textContent='The route list did not load. Reload the page to try again.';show(PG[location.hash.slice(1)]?location.hash.slice(1):'map');return}
  $('fa').innerHTML=Object.entries(C.areas).map(([k,a])=>`<label><input type="radio" name="a" value="${k}"><span>${esc(a.name)}</span></label>`).join('')+'<label><input type="radio" name="a" value="any"><span>Any of these</span></label>';
  const s=get('sc-area');pickArea(Object.hasOwn(C.areas,s||'')?s:'serre');
  $('hrs').oninput=form;$('plan').onchange=e=>{if(e.target.name==='a'&&e.target.value!=='any')area=e.target.value;$('out').innerHTML='';form()};
