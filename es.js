@@ -40,6 +40,13 @@ Your name|Tu nombre
 Live group|Grupo en directo
 Send one spot|Enviar un punto
 Send my spot|Enviar mi posición
+Text my spot|Enviar mi posición por SMS
+Open the text message|Abrir el mensaje
+No mobile data?|¿Sin datos móviles?
+Text my spot sends a normal SMS, which needs only phone signal.|Enviar mi posición por SMS manda un SMS normal, que solo necesita cobertura telefónica.
+Your spot is ready.|Tu posición está lista.
+Choose who gets it and send the message.|Elige quién lo recibe y envía el mensaje.
+If it does not open, tap Open the text message.|Si no se abre, toca Abrir el mensaje.
 Your friends get a link with your spot and the time.|Tus amigos reciben un enlace con tu posición y la hora.
 The pin does not move.|El marcador no se mueve.
 Anyone who gets the link can see it.|Cualquiera que reciba el enlace puede verlo.

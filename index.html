@@ -45,7 +45,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:32px;heigh
 input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var(--line)}input[type=range]::-moz-range-progress{height:10px;border-radius:5px;background:var(--act)}input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid var(--act)}
 .help{font-size:14px;color:var(--mute);line-height:1.4;margin-top:6px}
 .big{display:block;width:100%;min-height:54px;border:0;border-radius:10px;background:var(--act);color:#fff;font-weight:800;font-size:18px;padding:4px 14px 0;margin-top:22px}
-.alt{display:block;width:100%;min-height:48px;border:2px solid var(--off);border-radius:10px;background:none;color:var(--off);font-weight:800;padding:3px 14px 0;margin-top:12px}
+.alt{display:block;width:100%;min-height:48px;border:2px solid var(--off);border-radius:10px;background:none;color:var(--off);font-weight:800;padding:3px 14px 0;margin-top:12px}a.alt{display:grid;place-items:center;text-decoration:none}a.alt[hidden]{display:none}
 .warn{background:light-dark(#ffe98a,#4a3f10);border-radius:10px;padding:13px 14px 11px;margin-top:14px;font-size:15px;line-height:1.45}
 .wx{background:var(--soft);border-radius:10px;padding:13px 14px 11px;margin-top:14px;font-size:15px}
 .r{border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin-top:12px}.r .f{font-weight:600;margin-top:4px}.r p{font-size:15px;line-height:1.45;margin-top:6px}
@@ -77,7 +77,9 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 <label class="lb" for="name">Your name</label><input class="tx" id="name" maxlength="20" autocomplete="given-name">
 <section id="lv" hidden><h2>Live group</h2><div id="lg"></div><p class="help" id="ln" role="status"></p><h2>Send one spot</h2></section>
 <button class="big" id="send" style="margin-top:12px">Send my spot</button>
+<button class="alt" id="sms">Text my spot</button><a class="alt" id="sma" hidden>Open the text message</a>
 <p class="help" id="ss" role="status">Your friends get a link with your spot and the time. The pin does not move. Anyone who gets the link can see it. In an accident, call 112.</p>
+<p class="help">No mobile data? Text my spot sends a normal SMS, which needs only phone signal.</p>
 <h2>My friends</h2><div id="fl"></div>
 <label class="lb" for="paste">Add from a link</label><div class="row"><input class="tx" id="paste" style="margin:0" placeholder="Paste a friend’s link"><button id="add">Add</button></div>
 <p class="help" id="ps" role="status">Links open in Safari. To see a friend in the app on your Home Screen, copy their link and paste it here.</p>
@@ -189,13 +191,17 @@ function suggest(){const t=val('t'),d=+val('d'),dy=iso(dayAt(d)),all=Object.keys
  +(why?`<details><summary>${out} of ${total} routes were left out</summary><ul>${why}</ul></details>`:'')}
 
 /* ---------- where am I ---------- */
-const fix=()=>new Promise((y,n)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>y(p.coords),n,{enableHighAccuracy:true,timeout:20000}):n({code:2}));
+const fix=(ms=20000)=>new Promise((y,n)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>y(p.coords),n,{enableHighAccuracy:true,timeout:ms}):n({code:2}));
 const bad=e=>e?.code===1?'Location is blocked. On iPhone, open Settings, Privacy & Security, Location Services, Safari Websites and choose While Using the App.':'No GPS signal. Try again with a clear view of the sky.';
 function where(la,lo){let b=null;for(const[k,a]of Object.entries(C.areas)){const[s,w,n,e]=a.box,inn=la>=s&&la<=n&&lo>=w&&lo<=e,y=(s+n)/2,x=(w+e)/2,km=M.hypot((la-y)*111.2,(lo-x)*111.2*M.cos(y*M.PI/180));if(!b||inn&&!b.inn||(inn===b.inn&&km<b.km))b={k,km,inn,name:a.name}}return b}
 $('loc').onclick=async()=>{$('here').textContent='Finding you…';try{const p=await fix(),b=where(p.latitude,p.longitude);$('here').textContent=b.inn?`You are in ${b.name}.`:`You are not in one of these areas. The closest is ${b.name}, about ${nf(M.round(b.km/5)*5)} km away in a straight line.`;pickArea(b.k)}catch(e){$('here').textContent=bad(e)}};
+const spot=async(n,ms)=>{const p=await fix(ms),la=p.latitude.toFixed(5),lo=p.longitude.toFixed(5),b=where(+la,+lo);return b.inn?new URL(`./?area=${b.k}#at=${la},${lo},${Date.now()},${encodeURIComponent(n)}`,location.href).href:`https://www.google.com/maps?q=${la},${lo}`};
 $('send').onclick=async()=>{const s=$('ss'),n=needName(s);if(!n)return;s.textContent='Finding you…';
- try{const p=await fix(),la=p.latitude.toFixed(5),lo=p.longitude.toFixed(5),b=where(+la,+lo),u=b.inn?new URL(`./?area=${b.k}#at=${la},${lo},${Date.now()},${encodeURIComponent(n)}`,location.href).href:`https://www.google.com/maps?q=${la},${lo}`;
-  await shareLink(`${n} is here:`,u,s,'Done. Send a new link when you move.')}catch(e){s.textContent=e?.name==='AbortError'?'Not sent.':e?.code?bad(e):'The link could not be shared. Tap the button again.'}};
+ try{await shareLink(`${n} is here:`,await spot(n),s,'Done. Send a new link when you move.')}catch(e){s.textContent=e?.name==='AbortError'?'Not sent.':e?.code?bad(e):'The link could not be shared. Tap the button again.'}};
+/* The position is in the link, so one plain SMS carries it. No accents in the text: they would split it into several. GPS can be slow without data, so it gets a minute. */
+$('sms').onclick=async()=>{const s=$('ss'),a=$('sma'),n=needName(s);if(!n)return;a.hidden=true;s.textContent='Finding you…';
+ try{const u=await spot(n,60000);a.href='sms:?&body='+encodeURIComponent(n.normalize('NFD').replace(/\p{M}/gu,'')+': '+u);a.hidden=false;s.textContent='Your spot is ready. Choose who gets it and send the message. If it does not open, tap Open the text message.';location.href=a.href}catch(e){s.textContent=e?.code?bad(e):'The link could not be shared. Tap the button again.'}};
+$('sma').onclick=()=>setTimeout(()=>{$('sma').hidden=true},1500);
 
 /* ---------- pages: the map stays loaded in a frame, so switching keeps its place ---------- */
 const PG={plan:'plan-pg',map:'map',friends:'friends',me:'me'},own=k=>Object.hasOwn(C?.areas||{},k||'');
