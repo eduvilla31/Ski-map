@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded',()=>{for(const b of document.queryS
 function startSpanish(X,R){const seen=new WeakMap,memo=new Map,miss=window.__miss=new Set;
  const num=s=>s.replace(/\d{1,3}(?:,\d{3})+(?!\d)|\d+\.\d+(?= (?:km|h)\b)/g,m=>m.includes(',')?m.replace(/,/g,'.'):m.replace('.',','));
  const one=s=>{if(Object.hasOwn(X,s))return X[s];for(const[a,b]of R){const m=s.match(a);if(m){const v=typeof b==='function'?b(...m):s.replace(a,b);if(v!=null)return v}}return null};
- T=s=>{s=String(s);if(!/\p{L}{2}/u.test(s))return s;if(memo.has(s))return memo.get(s);const[,a,c,z]=s.match(/^(\s*)([\s\S]*?)(\s*)$/);let o=one(c);
+ T=s=>{s=String(s);if(!/\p{L}{2}/u.test(s))return/^\s*\d+\.\d+\s*$/.test(s)?s.replace('.',','):num(s);if(memo.has(s))return memo.get(s);const[,a,c,z]=s.match(/^(\s*)([\s\S]*?)(\s*)$/);let o=one(c);
   if(o==null){let bad=0;const P=c.split(/(?<=[.!?:…])\s+(?=[\p{Lu}\d¿¡])/u);o=P.length<2?null:P.map(p=>{const q=one(p);if(q==null)bad++;return q??p}).join(' ');if(o==null||bad){for(const p of P)if(one(p)==null)miss.add(p);if(o==null)o=c}}
   o=a+num(o)+z;if(memo.size>4000)memo.clear();memo.set(s,o);return o};
  startSpanish.t=one;

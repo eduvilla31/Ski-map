@@ -1,6 +1,6 @@
 # Ski-map
 
-`index.html` has three pages: **Plan** suggests ski tours, or a ski station for pistes and off-piste, from your level, time, avalanche level, gear and the weather. **Map** is the 3D winter map with GPS (`map.html`, kept open in a frame). **Friends** lists people whose links you opened, where they are and what they did. It all stays on your phone unless you send a link or switch on live sharing. The button at the top changes between English and Spanish. Areas:
+`index.html` has four pages: **Plan** suggests ski tours, or a ski station for pistes and off-piste, from your level, time, avalanche level, gear and the weather. **Map** is the 3D winter map with GPS (`map.html`, kept open in a frame). **Friends** lists people whose links you opened, where they are and what they did. **Me** tracks your day with GPS and lists your days, pistes and routes. It all stays on your phone unless you send a link or switch on live sharing. The button at the top changes between English and Spanish. Areas:
 
 - **Serre Chevalier:** pistes, lifts, off-piste routes, ski tours, and cliff and avalanche warnings.
 - **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No avalanche bulletin or snow depth, so every route is judged as if the avalanche level were 3 of 5. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
@@ -26,6 +26,12 @@ This is off until `live-config.js` holds the settings of a Firebase project:
 
 Friends join with an invite link, and nobody's position is sent until they tap **Share my location live**. Positions are encrypted on the phone with a key that is only in the invite link, so anyone with that link can read them. Sharing stops after 12 hours. Stopping deletes the position. If a phone never comes back, its entry is hidden after 12 hours and deleted when someone in the group next opens the app. Positions update only while the app is open on the screen. Do not rely on this for rescue.
 
+## Tracking your day
+
+**Me** records GPS points in the browser (IndexedDB), splits them into lifts, climbs and descents using the map's terrain, and matches descents to pistes and off-piste routes, and climbs to ski tours. A piste counts when at least half of it, or 600 m, was skied within 35 m of its line. Distances are estimates, usually a little high because of GPS noise.
+
+An iPhone stops GPS in a web app when the screen locks. Gaps are marked and never counted. For a full day, record with a watch or another app and import the GPX file. A day sent to a friend is packed into the link itself, simplified, and only the part inside the ski area is included.
+
 ## Spanish
 
 `lang.js` swaps the English text for the Spanish in `es.js` as it appears. If you change an English text, change its line in `es.js` too, or it shows in English.
@@ -50,7 +56,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-11`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-12`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 

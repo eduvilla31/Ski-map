@@ -922,6 +922,74 @@ EB S3, about 10 km and 850 m of climbing, 7 to 8 hours, by a different way over 
 Turn south towards the summit ridge.|Gira al sur hacia la cresta de la cima.
 Steep ground close to cliffs.|Terreno empinado cerca de cortados.
 A mountain club lists crampons for the pass near Pico Royo.|Un club de montaña pide crampones para el collado junto al Pico Royo.
+Me|Yo
+Your days, runs and routes.|Tus días, bajadas y rutas.
+Keep this app open and the screen on: iPhones stop GPS when you lock the phone or switch app.|Mantén esta app abierta y la pantalla encendida: el iPhone detiene el GPS al bloquear el teléfono o cambiar de app.
+For a whole day in your pocket, record with a watch or another app and import the GPX file.|Para un día entero en el bolsillo, graba con un reloj u otra app e importa el archivo GPX.
+Tracking uses a lot of battery, so keep enough to call for help.|El seguimiento gasta mucha batería, así que guarda suficiente para pedir ayuda.
+This season|Esta temporada
+Pistes skied|Pistas esquiadas
+My days|Mis días
+Import a GPX file|Importar un archivo GPX
+Your days stay on this phone.|Tus días se quedan en este teléfono.
+Send one to a friend if you want them to see it: they get only the part inside the ski area.|Envía uno a un amigo si quieres que lo vea: solo recibe la parte dentro de la zona de esquí.
+Save the GPX file if you want a copy.|Guarda el archivo GPX si quieres una copia.
+Added by hand|Añadido a mano
+Track my day|Seguir mi día
+Track me|Seguirme
+Tracking|Siguiéndote
+Tracking.|Siguiéndote.
+Open my day|Abrir mi día
+Finish and save|Terminar y guardar
+See it on the map|Verlo en el mapa
+Hide this track|Ocultar este track
+skied|esquiados
+down|de bajada
+climbed|subidos
+day|día
+days|días
+piste|pista
+pistes|pistas
+different pistes|pistas distintas
+route|ruta
+routes|rutas
+lift|remonte
+lifts|remontes
+km skied|km esquiados
+m down|m de bajada
+m climbed on skis|m subidos con esquís
+Routes:|Rutas:
+Pistes:|Pistas:
+Outside the maps|Fuera de los mapas
+No days yet.|Aún no hay días.
+Tap Track my day at the lift, or import a track you recorded.|Toca Seguir mi día en el remonte, o importa un track que hayas grabado.
+GPS is weak here.|El GPS es débil aquí.
+Waiting for a better signal.|Esperando mejor señal.
+This phone is not saving the track.|Este teléfono no está guardando el track.
+Free some space, or keep this page open until you finish.|Libera espacio o mantén esta página abierta hasta terminar.
+This browser cannot save tracks.|Este navegador no puede guardar tracks.
+Open the app in Safari outside private browsing.|Abre la app en Safari, fuera de la navegación privada.
+This track is too short to save.|Este track es demasiado corto para guardarlo.
+Stop anyway?|¿Parar de todos modos?
+Finish and save this track?|¿Terminar y guardar este track?
+Tracking stopped.|Seguimiento detenido.
+There was nothing to save.|No había nada que guardar.
+Saved.|Guardado.
+Not saved.|No guardado.
+The track was not saved.|El track no se ha guardado.
+It is still here, so try again.|Sigue aquí, así que vuelve a intentarlo.
+Reading the track…|Leyendo el track…
+That file is not a GPX track.|Ese archivo no es un track GPX.
+That file has no track in it.|Ese archivo no contiene ningún track.
+That track has no dates, so it looks like a planned route.|Ese track no tiene fechas, así que parece una ruta planificada.
+Import one you recorded.|Importa uno que hayas grabado.
+That track is already in your list.|Ese track ya está en tu lista.
+Track added.|Track añadido.
+Remove this day?|¿Quitar este día?
+The track is deleted from this phone.|El track se borra de este teléfono.
+The day was not removed.|El día no se ha quitado.
+This track has no part inside a ski area to send.|Este track no tiene ninguna parte dentro de una zona de esquí para enviar.
+It shows where they went that day, not a safe route.|Muestra por dónde fue ese día, no una ruta segura.
 Unnamed blue piste|Pista azul sin nombre
 Unnamed red piste|Pista roja sin nombre
 Unnamed black piste|Pista negra sin nombre
@@ -982,5 +1050,7 @@ startSpanish(X,[
 [/^The mapped walk is about ([\d.]+ k?m) with (\d+) m of climbing\.$/,'El tramo a pie cartografiado es de unos $1 con $2 m de subida.'],[/^Glacier: about ([\d.]+) km of this line\.$/,'Glaciar: unos $1 km de esta línea.'],[/^About ([\d.]+) km of the line is on glacier\.$/,'Unos $1 km de la línea van por glaciar.'],[/^(\d+)% of the line is on ground of 35° or more\.$/,'El $1 % de la línea está en terreno de 35° o más.'],
 [/^Starts at about ([\d,]+) m(?:, beside piste (.+?))?, and ends at about ([\d,]+) m(?:, beside piste (.+))?\.$/,(m,a,p,b,q)=>`Empieza a unos ${a} m${p?`, junto a la pista ${p}`:''}, y termina a unos ${b} m${q?`, junto a la pista ${q}`:''}.`],
 [/^Next point in ([\d.]+ k?m)$/,'Próximo punto en $1'],[/^Now: (.+)$/,(m,a)=>`Ahora: ${lo(X[up(a)]||a)}`],[/^In ([\d.]+ k?m): (.+)$/,(m,d,a)=>`En ${d}: ${lo(X[up(a)]||a)}`],[/^([\d.]+ k?m) from the route$/,'A $1 de la ruta'],[/^(\d+) m off the line$/,'A $1 m de la línea'],[/^Live, accurate to about (\d+) m\.$/,'En directo, con precisión de unos $1 m.'],
-[/^([\d,]+) m, (?:on|([\d.]+ k?m) from) (.+?)(\.?)$/,(m,a,d,n,p)=>`${a} m, ${d?`a ${d} de `:'en '}${t(n)}${p}`],[new RegExp('^Set '+AG+'\\.$'),(m,g)=>`Puesto ${ag(g)}.`],[/^Your coordinates: (.+)$/,'Tus coordenadas: $1'],
+[/^([\d,]+) m, (?:on|([\d.]+ k?m) from) (.+?)(\.?)$/,(m,a,d,n,p)=>`${a} m, ${d?`a ${d} de `:'en '}${t(n)}${p}`],[new RegExp('^Set '+AG+'\\.$'),(m,g)=>`Puesto ${ag(g)}.`],[/^(\d+) min$/,'$1 min'],[/^(\d+) of (\d+) pistes$/,'$1 de $2 pistas'],[/^(\d{1,2}) (\w{3,4}) (\d{4})(?:, (.+))?$/,(m,d,k,y,r)=>MO[k]?`${d} ${MO[k]} ${y}${r?', '+r:''}`:null],[/^(.+), (\d{1,2}) (\w{3,4}) (\d{4})( ✕|,)$/,(m,a,d,k,y,z)=>MO[k]?`${t(a)}, ${d} ${MO[k]} ${y}${z}`:null],[/^(\d{1,2}) (\w{3,4}) (\d{4}) ✕$/,(m,d,k,y)=>MO[k]?`${d} ${MO[k]} ${y} ✕`:null],
+[/^([\d.]+) km down, ([\d,]+) m drop(?:, (\d+) pistes?)?$/,(m,k,d,p)=>`${k} km de bajada, ${d} m de desnivel${p?`, ${p} ${p==='1'?'pista':'pistas'}`:''}`],[/^About ([\d.]+) km away from the mapped pistes\.$/,'Unos $1 km fuera de las pistas del mapa.'],[/^The GPS stopped (\d+) times?, so part of the day is missing\.$/,(m,n)=>`El GPS se detuvo ${n} ${n==='1'?'vez':'veces'}, así que falta parte del día.`],[/^All seasons: (\d+) days, ([\d.]+) km and ([\d,]+) m down\.$/,'Todas las temporadas: $1 días, $2 km y $3 m de bajada.'],[/^(.+)’s track is added\.$/,'Se ha añadido el track de $1.'],[/^(\S.{0,19}) skied (.+):$/,(m,a,b)=>`${a} ha esquiado ${t(b)}:`],
+[/^Your coordinates: (.+)$/,'Tus coordenadas: $1'],
 ])})();

@@ -18,7 +18,7 @@ html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",system-ui,sans-serif;height:100dvh;overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #pages{position:relative}.pg{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch}.pg.off{visibility:hidden}
 .in{max-width:680px;margin:auto;padding:20px 16px 40px}#map iframe{display:block;width:100%;height:100%;border:0}#map{overflow:hidden}
-nav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--bg)}body.full nav{display:none}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg)}body.full nav{display:none}
 nav a{display:grid;justify-items:center;gap:1px;padding:7px 4px 5px;min-height:56px;text-decoration:none;color:var(--mute);font-size:14px;font-weight:600;line-height:1.2}nav a[aria-current]{color:var(--off)}
 nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .row{display:flex;gap:8px;margin-top:5px}.row input{flex:1}.row button{min-height:48px;border:0;border-radius:8px;background:var(--soft);font-weight:800;padding:3px 16px 0}
@@ -27,6 +27,10 @@ select,input[type=date],.tx{width:100%;min-height:48px;border:1px solid var(--li
 h1,h2,h3,p{margin:0}h1{font-size:30px;line-height:1.15;font-weight:800}h2{font-size:21px;line-height:1.2;font-weight:800;margin-top:30px}h3{font-size:19px;line-height:1.2}
 a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--off);outline-offset:2px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.st div{background:var(--soft);border-radius:10px;padding:11px 10px 8px}.st b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.st span{font-size:14px;color:var(--mute);line-height:1.25;display:block}.fr .st b{font-size:18px}
+.pg1{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:10px;font-weight:600}.pg1 i{flex-basis:100%;height:10px;border-radius:5px;background:linear-gradient(var(--act),var(--act)) 0/var(--w) 100% no-repeat var(--line)}
+.live{margin-top:12px;font-size:18px}.live b::before,body.rec nav a[href="#me"]::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--act);margin-right:7px}nav a{position:relative}body.rec nav a[href="#me"]::before{position:absolute;top:7px;left:calc(50% + 11px);margin:0}
+.file{position:relative;display:grid;place-items:center}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.file:focus-within{outline:3px solid var(--off);outline-offset:2px}
 .lang{float:right;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600;padding:3px 13px 0}
 .sub{color:var(--mute);margin-top:4px}
 fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;margin-bottom:6px}
@@ -77,11 +81,20 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 <h2>My friends</h2><div id="fl"></div>
 <label class="lb" for="paste">Add from a link</label><div class="row"><input class="tx" id="paste" style="margin:0" placeholder="Paste a friend’s link"><button id="add">Add</button></div>
 <p class="help" id="ps" role="status">Links open in Safari. To see a friend in the app on your Home Screen, copy their link and paste it here.</p>
-<h2>What I did</h2><div id="ml"></div>
+</div></main>
+<main class="pg off" id="me"><div class="in">
+<button class="lang" data-lang></button><h1>Me</h1>
+<p class="sub">Your days, runs and routes.</p>
+<div id="rc"></div><p class="help" id="rn" role="status"></p>
+<p class="help">Keep this app open and the screen on: iPhones stop GPS when you lock the phone or switch app. For a whole day in your pocket, record with a watch or another app and import the GPX file. Tracking uses a lot of battery, so keep enough to call for help.</p>
+<h2>This season</h2><div class="st" id="mt"></div><p class="help" id="ma"></p>
+<h2 id="mph" hidden>Pistes skied</h2><div id="mp"></div>
+<h2>My days</h2><label class="alt file">Import a GPX file<input type="file" id="gx" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple></label><p class="help" id="mn" role="status">Your days stay on this phone. Send one to a friend if you want them to see it: they get only the part inside the ski area. Save the GPX file if you want a copy.</p><div id="md"></div>
+<h2>Added by hand</h2><div id="ml"></div>
 <form id="did"><label class="lb" for="da">Ski area</label><select id="da"></select><label class="lb" for="dr">Route</label><select id="dr"></select><label class="lb" for="dd">Day</label><input type="date" id="dd" required>
 <button class="alt">Add to my list</button></form><p class="help" id="ds" role="status">Your list stays on this phone. Send a route to a friend if you want them to see it.</p>
 </div></main></div>
-<nav aria-label="Pages"><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2"/></svg>Plan</a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 2-3 7 10ZM7 10l2 2 2-2"/></svg>Map</a><a href="#friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.6 3.5 5.5"/></svg>Friends</a></nav>
+<nav aria-label="Pages"><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2"/></svg>Plan</a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 2-3 7 10ZM7 10l2 2 2-2"/></svg>Map</a><a href="#friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.6 3.5 5.5"/></svg>Friends</a><a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Me</a></nav>
 <script src="live-config.js"></script>
 <script>
 const $=i=>document.getElementById(i),M=Math,nf=n=>n.toLocaleString('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -185,17 +198,18 @@ $('send').onclick=async()=>{const s=$('ss'),n=needName(s);if(!n)return;s.textCon
   await shareLink(`${n} is here:`,u,s,'Done. Send a new link when you move.')}catch(e){s.textContent=e?.name==='AbortError'?'Not sent.':e?.code?bad(e):'The link could not be shared. Tap the button again.'}};
 
 /* ---------- pages: the map stays loaded in a frame, so switching keeps its place ---------- */
-const PG={plan:'plan-pg',map:'map',friends:'friends'},own=k=>Object.hasOwn(C?.areas||{},k||'');
+const PG={plan:'plan-pg',map:'map',friends:'friends',me:'me'},own=k=>Object.hasOwn(C?.areas||{},k||'');
 function show(p){for(const[k,i]of Object.entries(PG))$(i).classList.toggle('off',k!==p);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(p!=='map')document.body.classList.remove('full');if(p==='map'&&!$('map').firstChild)openMap(own(get('sc-area'))?get('sc-area'):'serre','');if(p==='plan'&&C&&val('a')!=='any'&&own(get('sc-area')))pickArea(get('sc-area'));if(p==='friends'&&C)people()}
+ if(p!=='map')document.body.classList.remove('full');if(p==='map'&&!$('map').firstChild)openMap(own(get('sc-area'))?get('sc-area'):'serre','');if(p==='plan'&&C&&val('a')!=='any'&&own(get('sc-area')))pickArea(get('sc-area'));if(p==='friends'&&C)people();if(p==='me'&&C)window.mePage?.();if(p==='map')window.meMap?.()}
 function openMap(a,h){let f=$('map').firstChild;const u=`map.html?area=${a}${h?'#'+h:''}`;if(!f){f=document.createElement('iframe');f.title='3D ski map';f.allow='geolocation; fullscreen; web-share; clipboard-write; screen-wake-lock';f.src=u;$('map').append(f)}
  else{const L=f.contentWindow.location;if(new URLSearchParams(L.search).get('area')===a){if(h)L.hash='#'+h}else L.replace(u)}}
 function route(first){const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('area'),a=own(q)?q:null;
  if(PG[h]||!h&&!a){if(h==='map'&&a)openMap(a,'');show(h||'plan')}
  else if(h.startsWith('did=')){took(h);show('friends')}
+ else if(h.startsWith('trk=')){show('friends');$('ps').textContent=window.tookTrack?.(h)||'I can’t read that link. Copy the whole link from the message and try again.';people()}
  else if(h.startsWith('join=')){show('friends');$('ps').textContent=joinGroup(h)||'This invite link does not work here.'}
  else{if(h.startsWith('at='))took(h);const k=a||'serre';set('sc-area',k);openMap(k,h);show('map')}
- if(a||h&&!PG[h])history.replaceState(null,'','./#'+(/^(did|join)=/.test(h)?'friends':'map'))}
+ if(a||h&&!PG[h])history.replaceState(null,'','./#'+(/^(did|join|trk)=/.test(h)?'friends':'map'))}
 addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{const l=e.target.closest?.('a[href^="./?area="]');if(!l)return;e.preventDefault();const u=new URL(l.href);goTo(u.searchParams.get('area'),u.hash.slice(1))});
 function goTo(a,h){set('sc-area',a);openMap(a,h);if(location.hash==='#map')show('map');else location.hash='#map'}
@@ -211,17 +225,18 @@ function took(h){let m=h.match(/^at=(-?[\d.]+),(-?[\d.]+),(\d+),(.*)$/);const pa
 const pinsNow=()=>[...load('sc-friends',[]).filter(p=>Date.now()-p.at<AGE&&!LP.some(q=>q.name===p.name)),...LP];
 function people(){const pins=pinsNow(),done=load('sc-done',[]).filter(d=>own(d.a)&&byId(d.a,d.id)).sort((x,y)=>y.at-x.at),L=[...new Set([...load('sc-pals',[]),...pins.map(p=>p.name)])];
  const trip=d=>`<button data-r="${d.a}|${esc(d.id)}">${esc(byId(d.a,d.id).n)}, ${date(d.at)}</button>`;
- $('fl').innerHTML=L.map(n=>{const p=pins.find(p=>p.name===n),b=p&&where(p.la,p.lo),D=done.filter(d=>d.n===n).slice(0,5);return`<div class="fr"><h3>${esc(n)}</h3><p class="f">${p?`${b.inn?'In '+esc(b.name):'Outside the maps'}, ${ago(p.at)}${p.live?', live':''}`:'No spot in the last 12 hours'}</p>${D.length?'<p class="f" style="margin-top:6px">Did:</p>':''}<div class="bt">${D.map(trip).join('')}${p&&b.inn?`<button data-p="${esc(n)}">Show on the map</button>`:''}<button data-x="${esc(n)}">Remove</button></div></div>`}).join('')||'<p class="help">No friends yet. Ask them to open this app and tap Send my spot. They appear here when you open their link.</p>';
+ $('fl').innerHTML=L.map(n=>{const p=pins.find(p=>p.name===n),b=p&&where(p.la,p.lo),D=done.filter(d=>d.n===n).slice(0,5),K=window.friendTracks?.(n)||'';return`<div class="fr"><h3>${esc(n)}</h3><p class="f">${p?`${b.inn?'In '+esc(b.name):'Outside the maps'}, ${ago(p.at)}${p.live?', live':''}`:'No spot in the last 12 hours'}</p>${D.length||K?'<p class="f" style="margin-top:6px">Did:</p>':''}<div class="bt">${K}${D.map(trip).join('')}${p&&b.inn?`<button data-p="${esc(n)}">Show on the map</button>`:''}<button data-x="${esc(n)}">Remove</button></div></div>`}).join('')||'<p class="help">No friends yet. Ask them to open this app and tap Send my spot. They appear here when you open their link.</p>';
  const me=load('sc-mine',[]).filter(d=>own(d.a)&&byId(d.a,d.id)).sort((x,y)=>y.at-x.at);$('ml').innerHTML=me.map(d=>`<div class="fr"><h3>${esc(byId(d.a,d.id).n)}</h3><p class="f">${esc(C.areas[d.a].name)}, ${date(d.at)}</p><div class="bt"><button data-r="${d.a}|${esc(d.id)}">Show on the map</button><button data-s="${d.k}">Send to a friend</button><button data-d="${d.k}">Remove</button></div></div>`).join('')||'<p class="help">Nothing here yet. Add a route you skied below.</p>'}
 const needName=o=>{const n=$('name').value.trim();if(!n){o.textContent='Add your name at the top first, so your friends know who it is.';$('name').focus();return null}set('sc-name',n);return n};
 async function shareLink(text,u,o,done){text=T(text);if(navigator.share){await navigator.share({text,url:u});o.textContent=done}else{await navigator.clipboard.writeText(u);o.textContent='Link copied. Paste it in your group chat.'}}
-$('friends').onclick=async e=>{const b=e.target.closest('button[data-r],button[data-p],button[data-x],button[data-s],button[data-d]');if(!b)return;const D=b.dataset;
- if(D.r){const[a,id]=D.r.split('|');goTo(a,encodeURIComponent(id))}
+$('friends').onclick=$('me').onclick=async e=>{const b=e.target.closest('button[data-k],button[data-r],button[data-p],button[data-x],button[data-s],button[data-d]');if(!b)return;const D=b.dataset;
+ if(D.k)showFriendTrack(D.k);
+ else if(D.r){const[a,id]=D.r.split('|');goTo(a,encodeURIComponent(id))}
  else if(D.p){const p=pinsNow().find(p=>p.name===D.p);if(p)goTo(where(p.la,p.lo).k,`at=${p.la},${p.lo},${p.at},${encodeURIComponent(p.name)}`)}
- else if(D.x){if(!confirm(T(`Remove ${D.x} from your list?`)))return;set('sc-pals',JSON.stringify(load('sc-pals',[]).filter(n=>n!==D.x)));set('sc-friends',JSON.stringify(load('sc-friends',[]).filter(p=>p.name!==D.x)));set('sc-done',JSON.stringify(load('sc-done',[]).filter(d=>d.n!==D.x)));people()}
+ else if(D.x){if(!confirm(T(`Remove ${D.x} from your list?`)))return;set('sc-pals',JSON.stringify(load('sc-pals',[]).filter(n=>n!==D.x)));set('sc-friends',JSON.stringify(load('sc-friends',[]).filter(p=>p.name!==D.x)));set('sc-done',JSON.stringify(load('sc-done',[]).filter(d=>d.n!==D.x)));window.dropFriendTracks?.(D.x);people()}
  else if(D.d){if(!confirm(T('Remove this route from your list?')))return;set('sc-mine',JSON.stringify(load('sc-mine',[]).filter(d=>String(d.k)!==D.d)));people()}
  else if(D.s){const o=$('ds'),n=needName(o),d=load('sc-mine',[]).find(d=>String(d.k)===D.s);if(!n||!d)return;try{await shareLink(`${n} did ${byId(d.a,d.id).n}:`,new URL(`./#did=${d.a},${encodeURIComponent(d.id)},${d.at},${encodeURIComponent(n)}`,location.href).href,o,'Sent.')}catch(e){o.textContent=e?.name==='AbortError'?'Not sent.':'The link could not be shared. Tap the button again.'}}};
-$('add').onclick=()=>{const t=$('paste').value.trim(),i=t.search(/#(at|did|join)=/),h=t.slice(i+1).split(/\s/)[0],m=i<0?null:h.startsWith('join=')?joinGroup(h):took(h);$('ps').textContent=m||'I can’t read that link. Copy the whole link from the message and try again.';if(m){$('paste').value='';people()}};
+$('add').onclick=()=>{const t=$('paste').value.trim(),i=t.search(/#(at|did|join|trk)=/),h=t.slice(i+1).split(/\s/)[0],m=i<0?null:h.startsWith('join=')?joinGroup(h):h.startsWith('trk=')?tookTrack(h):took(h);$('ps').textContent=m||'I can’t read that link. Copy the whole link from the message and try again.';if(m){$('paste').value='';people()}};
 function routes(){const a=$('da').value,G={t:'Ski tours',o:'Off-piste',p:'Pistes'};$('dr').innerHTML=Object.entries(G).map(([t,n])=>`<optgroup label="${n}">${C.routes.filter(r=>r.a===a&&r.t===t).sort((x,y)=>x.n.localeCompare(y.n,'en',{numeric:true})).map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join('')}</optgroup>`).join('')}
 $('da').onchange=routes;
 $('did').onsubmit=e=>{e.preventDefault();const at=new Date($('dd').value+'T12:00').getTime();if(!isFinite(at)||$('dd').value>iso(new Date())){$('ds').textContent='Choose today or an earlier day.';return}set('sc-mine',JSON.stringify([...load('sc-mine',[]),{k:Date.now(),a:$('da').value,id:$('dr').value,at}]));$('ds').textContent='Added to your list.';people()};
@@ -238,4 +253,4 @@ function pickArea(k){area=k;const i=document.querySelector(`#fa [value=${k}]`);i
  route();setInterval(()=>{if(!$('friends').classList.contains('off')&&!$('friends').querySelector('.fr button:focus'))people()},6e4);
  let wait=weather();$('plan').onsubmit=async e=>{e.preventDefault();$('out').innerHTML='<p class="help">Checking the weather…</p>';if(!W)await wait;if(!W)await(wait=weather());$('out').innerHTML=suggest();$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
  if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{})})();
-</script><script src="live.js"></script></body></html>
+</script><script src="live.js"></script><script src="me.js"></script></body></html>
