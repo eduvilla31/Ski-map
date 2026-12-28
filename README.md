@@ -1,11 +1,12 @@
 # Ski-map
 
-`index.html` has three pages: **Plan** suggests ski tours, off-piste routes and pistes from your level, time, avalanche level, gear and the weather. **Map** is the 3D winter map with GPS (`map.html`, kept open in a frame). **Friends** lists people whose links you opened, where they are and what they did. It all stays on your phone. Areas:
+`index.html` has three pages: **Plan** suggests ski tours, or a ski station for pistes and off-piste, from your level, time, avalanche level, gear and the weather. **Map** is the 3D winter map with GPS (`map.html`, kept open in a frame). **Friends** lists people whose links you opened, where they are and what they did. It all stays on your phone unless you send a link or switch on live sharing. The button at the top changes between English and Spanish. Areas:
 
 - **Serre Chevalier:** pistes, lifts, off-piste routes, ski tours, and cliff and avalanche warnings.
 - **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No avalanche bulletin or snow depth, so every route is judged as if the avalanche level were 3 of 5. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
+- **Formigal:** pistes, lifts, freeride runs and ski tours from OpenStreetMap, slope angles and cliffs. The tour grades are estimates, not official ones. No bulletin or snow depth either.
 
-**This is a personal planning tool, not a safety forecast.** Route lines can be tens of metres off, and the snow and avalanche information goes out of date. Always check the official [Météo-France avalanche bulletin](https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche) and the conditions on the ground before you go. For Switzerland, use the [SLF bulletin](https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/).
+**This is a personal planning tool, not a safety forecast.** Route lines can be tens of metres off, and the snow and avalanche information goes out of date. Always check the official [Météo-France avalanche bulletin](https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche) and the conditions on the ground before you go. For Switzerland, use the [SLF bulletin](https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/). For the Spanish Pyrenees, use [AEMET](https://www.aemet.es/).
 
 Tap an empty part of the map, or ⤢, for full screen. Tap again to bring the panel back.
 
@@ -13,7 +14,21 @@ Tap an empty part of the map, or ⤢, for full screen. Tap again to bring the pa
 
 You enter the avalanche level yourself from the official bulletin. Level 2 leaves out routes touching ground of 40° or more, level 3 leaves out 35° or more, level 4 leaves out 30° or more and routes below steep slopes, and level 5 leaves out everything. Zermatt's marked yellow runs are allowed up to level 3, only when the resort has opened them. Routes without a mapped line, two or more steps above your level, on glaciers without gear, over 10 hours, or too windy, cloudy or late are left out too.
 
-There are always at least five suggestions. When fewer routes match fully, close matches fill the list and say what does not fit: longer, one step harder, the other type, a hut start or another area. The avalanche, gear and weather rules are never relaxed. If they leave fewer than five, pistes fill the list. A suggestion is never a statement that a route is safe.
+Pistes and off-piste give a list of stations, not single runs. A station is listed for off-piste only when at least one of its routes passes the rules above. Ski tours give specific routes, up to five. When fewer match fully, close matches fill the list and say what does not fit: longer, one step harder, a hut start or another area. The avalanche, gear and weather rules are never relaxed. If they leave fewer than five tours, stations for piste skiing are added. A suggestion is never a statement that a route is safe.
+
+## Live friends map
+
+This is off until `live-config.js` holds the settings of a Firebase project:
+
+1. Create a project at <https://console.firebase.google.com>, then a Firestore database in a European location, in production mode.
+2. Paste `tools/firestore.rules` into the database's **Rules** tab and publish it.
+3. Add a Web app in **Project settings** and put its `projectId` and `apiKey` in `live-config.js`: `const LIVE={projectId:'…',apiKey:'…'};`. These two are not secret. Never add a service account file.
+
+Friends join with an invite link, and nobody's position is sent until they tap **Share my location live**. Positions are encrypted on the phone with a key that is only in the invite link, so anyone with that link can read them. Sharing stops after 12 hours. Stopping deletes the position. If a phone never comes back, its entry is hidden after 12 hours and deleted when someone in the group next opens the app. Positions update only while the app is open on the screen. Do not rely on this for rescue.
+
+## Spanish
+
+`lang.js` swaps the English text for the Spanish in `es.js` as it appears. If you change an English text, change its line in `es.js` too, or it shows in English.
 
 ## Install on iPhone
 
@@ -21,7 +36,7 @@ There are always at least five suggestions. When fewer routes match fully, close
 2. Tap Share, then **Add to Home Screen**.
 3. Open it once from the new icon while online, and leave it open until the map has loaded. The offline copy is about 10 MB, so use Wi-Fi if you can.
 
-Zermatt and Engelberg are saved separately, about 10 MB each. Open each one online and wait for "Saved for offline use".
+Zermatt, Engelberg and Formigal are saved separately, about 10 MB each. Open each one online and wait for "Saved for offline use".
 
 Offline, the map, routes, slope angles, cliffs and saved conditions still work. Live weather and the Summer (satellite) view need a connection.
 
@@ -35,7 +50,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-10`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas.
+If you change any file, raise the cache version (`sc-11`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 
@@ -43,7 +58,8 @@ If you change any file, raise the cache version (`sc-10`) at the top of `sw.js` 
 - Slope maps and imagery: [IGN](https://www.ign.fr/)
 - Terrain elevation: [Mapzen](https://www.mapzen.com/) terrain tiles
 - Route information and recorded GPS tracks: [Camptocamp](https://www.camptocamp.org/) contributors, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-- Zermatt and Engelberg pistes, lifts and names: [Overture Maps Foundation](https://overturemaps.org/), from OpenStreetMap data (ODbL)
+- Zermatt, Engelberg and Formigal pistes, lifts and names, and Formigal ski tours: [Overture Maps Foundation](https://overturemaps.org/), from OpenStreetMap data (ODbL)
 - Zermatt and Engelberg terrain and imagery: © [swisstopo](https://www.swisstopo.admin.ch/)
 - Zermatt and Engelberg ski touring lines and grades: © swisstopo and the [Swiss Alpine Club SAC](https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/)
+- Formigal terrain and summer photos: MDT05 and PNOA, [IGN España](https://www.ign.es/) (CC BY 4.0). French side: Copernicus DEM GLO-30 and Sentinel-2 imagery (contains modified Copernicus data 2024)
 - Weather: [Open-Meteo](https://open-meteo.com/)

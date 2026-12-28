@@ -3,7 +3,8 @@ import json,math
 R=6378137
 AREAS={'serre':dict(name='Serre Chevalier',dir='',bx0=718332.5,by1=5618916.5,lat=44.932,wx=[44.937,6.5,2700]),
  'zermatt':dict(name='Zermatt & Cervinia',dir='areas/zermatt/',bx0=846028.130,by1=5788365.379,lat=45.975,wx=[45.98,7.72,3000]),
- 'engelberg':dict(name='Engelberg Titlis',dir='areas/engelberg/',bx0=927291.358,by1=5919252.373,lat=46.8,wx=[46.77,8.42,2300])}
+ 'engelberg':dict(name='Engelberg Titlis',dir='areas/engelberg/',bx0=927291.358,by1=5919252.373,lat=46.8,wx=[46.77,8.42,2300]),
+ 'formigal':dict(name='Formigal',dir='areas/formigal/',bx0=-52876.75812680494,by1=5285524.662727692,lat=42.7805,wx=[42.77,-0.41,2100])}
 out=dict(v=1,areas={},routes=[])
 for k,a in AREAS.items():
     J=lambda n:json.load(open(a['dir']+n))
