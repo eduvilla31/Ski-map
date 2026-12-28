@@ -2,7 +2,7 @@
 const LANG=(()=>{try{const v=localStorage.getItem('sc-lang');if(v==='en'||v==='es')return v}catch{}return/^es\b/i.test(navigator.language||'')?'es':'en'})();
 document.documentElement.lang=LANG;let T=s=>s;
 document.addEventListener('click',e=>{if(!e.target.closest?.('[data-lang]'))return;try{localStorage.setItem('sc-lang',LANG==='es'?'en':'es')}catch{}(parent!==self?parent:self).location.reload()});
-document.addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('[data-lang]')){b.textContent=LANG==='es'?'English':'Español';b.lang=LANG==='es'?'en':'es'}});
+document.addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('[data-lang]')){b.translate=false;b.innerHTML=LANG==='es'?'Eng/<b>Esp</b>':'<b>Eng</b>/Esp';b.setAttribute('aria-label',LANG==='es'?'Eng/Esp, cambiar a inglés':'Eng/Esp, switch to Spanish')}});
 function startSpanish(X,R){const seen=new WeakMap,memo=new Map,miss=window.__miss=new Set;
  const num=s=>s.replace(/\d{1,3}(?:,\d{3})+(?!\d)|\d+\.\d+(?= (?:km|h)\b)/g,m=>m.includes(',')?m.replace(/,/g,'.'):m.replace('.',','));
  const one=s=>{if(Object.hasOwn(X,s))return X[s];for(const[a,b]of R){const m=s.match(a);if(m){const v=typeof b==='function'?b(...m):s.replace(a,b);if(v!=null)return v}}return null};

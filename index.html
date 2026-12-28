@@ -31,7 +31,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 .pg1{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:10px;font-weight:600}.pg1 i{flex-basis:100%;height:10px;border-radius:5px;background:linear-gradient(var(--act),var(--act)) 0/var(--w) 100% no-repeat var(--line)}
 .live{margin-top:12px;font-size:18px}.live b::before,body.rec nav a[href="#me"]::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--act);margin-right:7px}nav a{position:relative}body.rec nav a[href="#me"]::before{position:absolute;top:7px;left:calc(50% + 11px);margin:0}
 .file{position:relative;display:grid;place-items:center}.file input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}.file:focus-within{outline:3px solid var(--off);outline-offset:2px}
-.lang{float:right;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600;padding:3px 13px 0}
+.lang{float:right;min-height:44px;border:1px solid var(--line);border-radius:8px;background:none;font-weight:600;padding:3px 13px 0}.lang b{font-weight:800;color:var(--off)}
 .sub{color:var(--mute);margin-top:4px}
 fieldset{border:0;padding:0;margin:18px 0 0}legend{font-weight:800;padding:0;margin-bottom:6px}
 .ch{display:flex;flex-wrap:wrap;gap:6px}.ch label{position:relative}
@@ -94,7 +94,7 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 <form id="did"><label class="lb" for="da">Ski area</label><select id="da"></select><label class="lb" for="dr">Route</label><select id="dr"></select><label class="lb" for="dd">Day</label><input type="date" id="dd" required>
 <button class="alt">Add to my list</button></form><p class="help" id="ds" role="status">Your list stays on this phone. Send a route to a friend if you want them to see it.</p>
 </div></main></div>
-<nav aria-label="Pages"><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2"/></svg>Plan</a><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 2-3 7 10ZM7 10l2 2 2-2"/></svg>Map</a><a href="#friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.6 3.5 5.5"/></svg>Friends</a><a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Me</a></nav>
+<nav aria-label="Pages"><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 2-3 7 10ZM7 10l2 2 2-2"/></svg>Map</a><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2"/></svg>Plan</a><a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Me</a><a href="#friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.6 3.5 5.5"/></svg>Friends</a></nav>
 <script src="live-config.js"></script>
 <script>
 const $=i=>document.getElementById(i),M=Math,nf=n=>n.toLocaleString('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
