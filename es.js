@@ -73,6 +73,47 @@ Go on along the road to Valfroide from there.|Desde allí sigue por la carretera
 You can choose more than one.|Puedes elegir más de una opción.
 What to show|Qué mostrar
 ← Back to the list|← Volver a la lista
+My group|Mi grupo
+Make one group for the day.|Crea un grupo para el día.
+Friends join once with your invite link, and then you see their last spot, what they are doing and where to meet.|Tus amigos se unen una vez con tu enlace de invitación, y luego ves su última posición, qué están haciendo y dónde quedar.
+Set a meeting point|Poner un punto de encuentro
+Meeting point|Punto de encuentro
+Tap the meeting point|Toca el punto de encuentro
+Set by you.|Lo has puesto tú.
+That time has passed.|Esa hora ya ha pasado.
+Change|Cambiar
+Place|Lugar
+Time|Hora
+Name the place|Nombre del lugar
+Back around|De vuelta sobre las
+Send to my group|Enviar a mi grupo
+Choose a later time today.|Elige una hora más tarde de hoy.
+Share with my group today|Compartir hoy con mi grupo
+Sending your location…|Enviando tu ubicación…
+It updates while the app is open and stops by itself after 12 hours.|Se actualiza con la app abierta y se detiene sola después de 12 horas.
+Your location is off.|Tu ubicación está desactivada.
+You can still see friends who share theirs.|Sigues viendo a los amigos que comparten la suya.
+My plan|Mi plan
+I’m back|Ya he vuelto
+Off to ski a route?|¿Vas a hacer una ruta?
+Open it on the map and tap Tell my group I’m doing this.|Ábrela en el mapa y toca Decir a mi grupo que la hago.
+Tell my group I’m doing this|Decir a mi grupo que la hago
+Sending to your group…|Enviando a tu grupo…
+Not sent yet.|Aún no se ha enviado.
+It goes when you have signal.|Se enviará cuando tengas cobertura.
+Friends could not be updated.|No se han podido actualizar tus amigos.
+Showing what this phone last received.|Se muestra lo último que recibió este teléfono.
+Your location is removed from the group.|Tu ubicación se quita del grupo.
+No one is sharing yet.|Todavía no comparte nadie.
+Invite your friends and ask them to turn on Share with my group today.|Invita a tus amigos y pídeles que activen Compartir hoy con mi grupo.
+Location not shared|Ubicación no compartida
+End your route on the map first, then set the meeting point.|Termina antes tu ruta en el mapa y luego pon el punto de encuentro.
+Remove the meeting point for everyone?|¿Quitar el punto de encuentro para todos?
+Turn on Share with my group today if you want them to see you.|Activa Compartir hoy con mi grupo si quieres que te vean.
+No mobile data? Send your spot another way|¿Sin datos móviles? Envía tu posición de otra forma
+Your group is different:|Tu grupo es distinto:
+those pins update while that person has the app open.|esos pines se actualizan mientras esa persona tiene la app abierta.
+Grey pins are more than 20 minutes old.|Los pines grises tienen más de 20 minutos.
 Text my spot|Enviar mi posición por SMS
 Open the text message|Abrir el mensaje
 No mobile data?|¿Sin datos móviles?
@@ -1045,6 +1086,8 @@ const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
 const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
+[/^Meet at (\d\d:\d\d)(:.*)?$/,(m,h,x)=>'Quedamos a las '+h+(x||'')],[/^Set by (.+)\.$/,'Lo ha puesto $1.'],
+[/^Doing (.+), started (\d\d:\d\d), back around (\d\d:\d\d)\.$/,(m,a,b,c)=>`Está haciendo ${t(a)}, salió a las ${b}, de vuelta sobre las ${c}.`],[/^(.+), back around (\d\d:\d\d)\.$/,(m,a,b)=>`${t(a)}, de vuelta sobre las ${b}.`],
 [/^The closest car park on the map is about ([\d.]+ k?m) from the start in a straight line\.$/,'El aparcamiento más cercano del mapa está a unos $1 del inicio en línea recta.'],
 [/^Start: (.+?)(?:, (\d+) tours)?$/,(m,a,n)=>'Inicio: '+t(a)+(n?`, ${n} travesías`:'')],
 [/^Take (.+) \((gondola|chairlift|cable car|drag lift|mountain railway)\) and get off at ([\d,]+) m\.$/,(m,n,k,h)=>`Sube en ${n} (${LW(k)}) y bájate a ${h} m.`],

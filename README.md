@@ -24,7 +24,9 @@ This is off until `live-config.js` holds the settings of a Firebase project:
 2. Paste `tools/firestore.rules` into the database's **Rules** tab and publish it.
 3. Add a Web app in **Project settings** and put its `projectId` and `apiKey` in `live-config.js`: `const LIVE={projectId:'…',apiKey:'…'};`. These two are not secret. Never add a service account file.
 
-Friends join with an invite link, and nobody's position is sent until they tap **Share my location live**. Positions are encrypted on the phone with a key that is only in the invite link, so anyone with that link can read them. Sharing stops after 12 hours. Stopping deletes the position. If a phone never comes back, its entry is hidden after 12 hours and deleted when someone in the group next opens the app. Positions update only while the app is open on the screen. Do not rely on this for rescue.
+Friends join one group with an invite link, and nobody's position is sent until they turn on **Share with my group today**. While the app is open it sends the last spot; it cannot follow a locked phone. Anyone in the group can set a meeting point (tap it on the map, choose a time) and say which route they are doing and when they expect to be back. These two are sent only when someone taps **Send to my group**, also if location sharing is off. What arrived last stays on the phone, so it also shows without signal, and changes made without signal are sent later.
+
+Everything is encrypted on the phone with a key that is only in the invite link, so anyone with that link can read it. Sharing stops after 12 hours. Turning it off removes the position. If a phone never comes back, its entry is hidden after 12 hours and deleted when someone in the group next opens the app. Do not rely on this for rescue.
 
 ## Roads and car parks
 
@@ -66,7 +68,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-18`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-19`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 
