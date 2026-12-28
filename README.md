@@ -26,6 +26,10 @@ This is off until `live-config.js` holds the settings of a Firebase project:
 
 Friends join with an invite link, and nobody's position is sent until they tap **Share my location live**. Positions are encrypted on the phone with a key that is only in the invite link, so anyone with that link can read them. Sharing stops after 12 hours. Stopping deletes the position. If a phone never comes back, its entry is hidden after 12 hours and deleted when someone in the group next opens the app. Positions update only while the app is open on the screen. Do not rely on this for rescue.
 
+## Roads and car parks
+
+The **Roads** button shows roads (yellow for main roads, white for smaller ones, dashed inside car-free Zermatt) and car parks (P, when zoomed in). On **Ski tours**, green labels mark where the tours start, and each tour says where to park and links to directions. `tools/roads.py` makes `roads.json` from Overture Maps (OpenStreetMap). Tours that start at a lift, a hut or a road that snow can block use a car park set by hand in that script. The data does not say which roads are open in winter.
+
 ## Getting to the off-piste routes and back
 
 Each off-piste route lists the steps from the closest lift to its start, and from its end back to a lift or village. The map shows both as dotted lines: dark blue to the start, purple on the way back. `tools/access.py` works them out from the mapped pistes, lifts and terrain, and writes `access.json`. Gaps without a piste are only drawn where the terrain grid stays at 30° or less; otherwise the app says that no line is drawn. They are computed, not checked on the ground. Paths and roads to the valley come from Overture Maps (OpenStreetMap).
@@ -60,7 +64,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-16`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-17`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 

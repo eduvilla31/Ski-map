@@ -40,6 +40,36 @@ Your name|Tu nombre
 Live group|Grupo en directo
 Send one spot|Enviar un punto
 Send my spot|Enviar mi posición
+Roads|Carreteras
+Anéou car park|Aparcamiento de Anéou
+Start|Inicio
+Where to park|Dónde aparcar
+Directions to the car park|Cómo llegar al aparcamiento
+You have to pay.|Es de pago.
+It is listed as free.|Figura como gratuito.
+Car park:|Aparcamiento:
+Snow can close mountain roads, and small car parks may not be cleared.|La nieve puede cerrar las carreteras de montaña, y puede que los aparcamientos pequeños no estén limpios.
+Check before you drive.|Compruébalo antes de conducir.
+P for this tour|P de esta travesía
+Zermatt is car-free.|En Zermatt no se permiten coches.
+Park in Täsch and take the train to Zermatt.|Aparca en Täsch y toma el tren a Zermatt.
+Park in Täsch.|Aparca en Täsch.
+Snow can close the road up to Täschalp, so check it first.|La nieve puede cerrar la carretera a Täschalp, así que compruébala antes.
+Park at the Titlis valley station and take the lifts.|Aparca en la estación inferior de Titlis y sube en los remontes.
+Park at Mettlen, by the valley station of the Rugisbalm cable car.|Aparca en Mettlen, junto a la estación inferior del teleférico de Rugisbalm.
+Check that it is running.|Comprueba que funciona.
+Park in Oberrickenbach, by the valley station of the Fell–Chrüzhütte cable car, and take it to Bannalp.|Aparca en Oberrickenbach, junto a la estación inferior del teleférico Fell–Chrüzhütte, y súbelo hasta Bannalp.
+Snow can close the road to Engstlenalp.|La nieve puede cerrar la carretera a Engstlenalp.
+From Engelberg, park at the Titlis valley station and cross by the Jochpass lifts.|Desde Engelberg, aparca en la estación inferior de Titlis y cruza con los remontes de Jochpass.
+Park at Stöckalp and take the gondola to Melchsee-Frutt, then go on to Tannalp.|Aparca en Stöckalp, sube en telecabina a Melchsee-Frutt y sigue hasta Tannalp.
+Park at the Fürenalp valley station and take the cable car.|Aparca en la estación inferior de Fürenalp y sube en teleférico.
+Park in Engelberg and take the Ristis cable car.|Aparca en Engelberg y sube en el teleférico de Ristis.
+Park at the Anayet car park and take the lifts.|Aparca en el aparcamiento de Anayet y sube en los remontes.
+In winter, cars stop at Pian del Colle, above Bardonecchia in Italy.|En invierno, los coches solo llegan a Pian del Colle, por encima de Bardonecchia, en Italia.
+Walk or skin up the road from there.|Desde allí sube por la carretera a pie o con pieles.
+The col de l’Échelle road from Névache is closed in winter.|La carretera del col de l’Échelle desde Névache está cerrada en invierno.
+Les Hières is the last village you can drive to in winter.|Les Hières es el último pueblo al que se llega en coche en invierno.
+Go on along the road to Valfroide from there.|Desde allí sigue por la carretera hasta Valfroide.
 Text my spot|Enviar mi posición por SMS
 Open the text message|Abrir el mensaje
 No mobile data?|¿Sin datos móviles?
@@ -1012,6 +1042,8 @@ const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
 const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
+[/^The closest car park on the map is about ([\d.]+ k?m) from the start in a straight line\.$/,'El aparcamiento más cercano del mapa está a unos $1 del inicio en línea recta.'],
+[/^Start: (.+?)(?:, (\d+) tours)?$/,(m,a,n)=>'Inicio: '+t(a)+(n?`, ${n} travesías`:'')],
 [/^Take (.+) \((gondola|chairlift|cable car|drag lift|mountain railway)\) and get off at ([\d,]+) m\.$/,(m,n,k,h)=>`Sube en ${n} (${LW(k)}) y bájate a ${h} m.`],
 [/^Take (.+) \((gondola|chairlift|cable car|drag lift|mountain railway)\) back up\.$/,(m,n,k)=>`Vuelve a subir en ${n} (${LW(k)}).`],
 [/^Ski down the unnamed (green|blue|red|black) piste for about ([\d.]+ k?m)\.$/,(m,c,d)=>`Baja por la pista ${CO[up(c)]} sin nombre unos ${d}.`],
@@ -1052,7 +1084,7 @@ startSpanish(X,[
 [/^Takes about (.+), longer than you wanted\.$/,'Dura unas $1, más de lo que querías.'],[/^It is (\w+), one step above your level\.$/,(m,g)=>`Es ${X[g]}, un grado por encima de tu nivel.`],[/^It is in (.+), not in the area you chose\.$/,(m,a)=>`Está en ${t(a)}, no en la zona que elegiste.`],
 [/^About (.+) at your pace, with breaks\.$/,'Unas $1 a tu ritmo, con descansos.'],[/^Start by ([\d:]+)\.$/,'Sal como tarde a las $1.'],
 [new RegExp('^Steepest part (.+), mostly facing '+D+'\\.$'),(m,s,d)=>`La parte más empinada tiene ${SL(s)}, orientada sobre todo al ${DI[d]}.`],[new RegExp('^No measured part over 30°, mostly facing '+D+'\\.$'),(m,d)=>`Ninguna parte medida supera los 30°, orientada sobre todo al ${DI[d]}.`],
-[/^An official ski tour from (.+?) to (.+?)(?:, ([\d,]+ m))?\.$/,(m,a,b,h)=>`Travesía oficial desde ${ab(a)} hasta ${ab(b)}${h?', '+h:''}.`],[/^SAC grade ([A-Z]+[+-]?)(?:, about (.+?) h up)?\.$/,(m,g,h)=>`Grado SAC ${g}${h?`, unas ${h} h de subida`:''}.`],
+[/^An official ski tour from ([^.]+?) to ([^.]+?)(?:, ([\d,]+ m))?\.$/,(m,a,b,h)=>`Travesía oficial desde ${ab(a)} hasta ${ab(b)}${h?', '+h:''}.`],[/^SAC grade ([A-Z]+[+-]?)(?:, about (.+?) h up)?\.$/,(m,g,h)=>`Grado SAC ${g}${h?`, unas ${h} h de subida`:''}.`],
 [/^(\d+) (have no mapped line|are above your level|are far above your level|cross a glacier|are too windy|are hard to find in cloud or snowfall|take more than 10 hours|do not leave enough daylight)$/,(m,n,k)=>n+' '+X[k]],[/^(\d+) do not suit avalanche level (\d)$/,'$1 no encajan con el nivel de aludes $2'],
 [/^(\d+) of (\d+) routes were left out$/,'Se han descartado $1 de $2 rutas'],[/^(.+): no weather loaded\.$/,(m,a)=>t(a)+': no hay datos del tiempo.'],
 [/^You are in (.+)\.$/,(m,a)=>`Estás en ${t(a)}.`],[/^You are not in one of these areas\.$/,'No estás en ninguna de estas zonas.'],[/^The closest is (.+), about ([\d,]+) km away in a straight line\.$/,(m,a,k)=>`La más cercana es ${t(a)}, a unos ${k} km en línea recta.`],
