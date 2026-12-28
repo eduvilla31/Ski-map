@@ -70,6 +70,20 @@ Walk or skin up the road from there.|Desde allí sube por la carretera a pie o c
 The col de l’Échelle road from Névache is closed in winter.|La carretera del col de l’Échelle desde Névache está cerrada en invierno.
 Les Hières is the last village you can drive to in winter.|Les Hières es el último pueblo al que se llega en coche en invierno.
 Go on along the road to Valfroide from there.|Desde allí sigue por la carretera hasta Valfroide.
+Legend|Leyenda
+Legend. Tap to hide or show.|Leyenda. Toca para ocultar o mostrar.
+Lift|Remonte
+Road|Carretera
+Concern:|Peligro:
+Lower|Menor
+Careful|Cuidado
+To the start|Hasta el inicio
+Way back|Vuelta
+High|Alto
+Very high|Muy alto
+Unnamed green piste|Pista verde sin nombre
+It is not loaded right now, so every route is judged as if the level were 3 of 5.|Ahora no está cargado, así que cada ruta se valora como si el nivel fuera 3 de 5.
+Read all of it on|Léelo completo en
 You can choose more than one.|Puedes elegir más de una opción.
 What to show|Qué mostrar
 ← Back to the list|← Volver a la lista
@@ -1078,7 +1092,7 @@ Unnamed itinerary|Itinerario sin nombre
 Unnamed lift|Remonte sin nombre
 `;
 const X={};for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i>0)X[l.slice(0,i)]=l.slice(i+1)}
-Object.assign(X,{"From the lift to the start": "Del remonte al inicio", "Getting back": "Cómo volver", "It is not a piste.": "No es una pista.", "It was listed as closed on 27 December 2026.": "Figuraba como cerrada el 27 de diciembre de 2026.", "No piste goes there, and I found no gentle way across on this map, so no line is drawn.": "Ninguna pista llega hasta allí y no he encontrado un paso suave en este mapa, así que no hay línea dibujada.", "Ask the lift staff how to cross.": "Pregunta al personal del remonte cómo cruzar.", "A bus goes back from there.": "Desde allí vuelve un autobús.", "Go back to the lifts by bus, taxi or car.": "Vuelve a los remontes en autobús, taxi o coche.", "On the map, follow the dotted lines: dark blue to the start, purple on the way back.": "En el mapa, sigue las líneas de puntos: azul oscuro hasta el inicio y morado para la vuelta.", "Worked out from mapped pistes and lifts, so check that they are open today.": "Calculado a partir de las pistas y remontes del mapa, así que comprueba que hoy estén abiertos.", "Open ground has no patrol or markers.": "El terreno abierto no está vigilado ni señalizado.", "The line there is computed, and slopes above it can still slide.": "La línea ahí está calculada, y las laderas de encima pueden deslizarse igualmente."});
+Object.assign(X,{"From the lift to the start": "Del remonte al inicio", "Getting back": "Cómo volver", "It is not a piste.": "No es una pista.", "It was listed as closed on 27 December 2026.": "Figuraba como cerrada el 27 de diciembre de 2026.", "No piste goes there, and I found no gentle way across on this map, so no line is drawn.": "Ninguna pista llega hasta allí y no he encontrado un paso suave en este mapa, así que no hay línea dibujada.", "Ask the lift staff how to cross.": "Pregunta al personal del remonte cómo cruzar.", "A bus goes back from there.": "Desde allí vuelve un autobús.", "Go back to the lifts by bus, taxi or car.": "Vuelve a los remontes en autobús, taxi o coche.", "On the map, follow the dotted lines: dark blue to the start, brown on the way back.": "En el mapa, sigue las líneas de puntos: azul oscuro hasta el inicio y marrón para la vuelta.", "Worked out from mapped pistes and lifts, so check that they are open today.": "Calculado a partir de las pistas y remontes del mapa, así que comprueba que hoy estén abiertos.", "Open ground has no patrol or markers.": "El terreno abierto no está vigilado ni señalizado.", "The line there is computed, and slopes above it can still slide.": "La línea ahí está calculada, y las laderas de encima pueden deslizarse igualmente."});
 const t=s=>s==null?'':startSpanish.t(s)??s,lo=s=>s.charAt(0).toLowerCase()+s.slice(1),up=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const G='(Easy|Moderate|Difficult|Severe)',GF={Easy:'fácil',Moderate:'moderada',Difficult:'difícil',Severe:'muy difícil'},GM={Easy:'fácil',Moderate:'moderado',Difficult:'difícil',Severe:'muy difícil'},CO={Green:'verde',Blue:'azul',Red:'roja',Black:'negra'},CP={green:'verdes',blue:'azules',red:'rojas',black:'negras'};
 const DI={north:'norte','north-east':'noreste',east:'este','south-east':'sureste',south:'sur','south-west':'suroeste',west:'oeste','north-west':'noroeste'},D='(north-east|north-west|south-east|south-west|north|south|east|west)',LI={Gondola:'Telecabina',Chairlift:'Telesilla','Cable car':'Teleférico','Drag lift':'Telesquí','Mountain railway':'Tren de montaña'};
@@ -1086,6 +1100,9 @@ const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
 const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
+[/^Avalanche level (\d) of 5 now$/,'Nivel de aludes $1 de 5 ahora'],[/^above ([\d,]+) m, (\d) below, in (.+)\.$/,(m,a,b,c)=>`por encima de ${a.replace(',','.')} m, ${b} por debajo, en ${c}.`],[/^above ([\d,]+) m, in (.+)\.$/,(m,a,c)=>`por encima de ${a.replace(',','.')} m, en ${c}.`],[/^in (.+)\.$/,'en $1.'],
+[/^Main problems: (.+)\.$/,(m,a)=>'Problemas principales: '+a.split(', ').map(p=>({'wind slabs':'placas de viento','old weak layers':'capas débiles persistentes','new snow':'nieve reciente','wet snow':'nieve húmeda','gliding snow':'deslizamientos basales'}[p]||p)).join(', ')+'.'],
+[/^Level (\d) in (.+)\.$/,'Nivel $1 en $2.'],[/^No bulletin loaded for (.+): routes there are judged as level 3\.$/,'Sin boletín cargado para $1: las rutas de allí se valoran con nivel 3.'],[/^Valid until (\d\d:\d\d) (today|tomorrow)\.$/,(m,a,b)=>`Válido hasta las ${a} de ${b==='today'?'hoy':'mañana'}.`],[/^Avalanche level (\d) of 5 today \((.+)\)\.$/,'Nivel de aludes $1 de 5 hoy ($2).'],
 [/^Meet at (\d\d:\d\d)(:.*)?$/,(m,h,x)=>'Quedamos a las '+h+(x||'')],[/^Set by (.+)\.$/,'Lo ha puesto $1.'],
 [/^Doing (.+), started (\d\d:\d\d), back around (\d\d:\d\d)\.$/,(m,a,b,c)=>`Está haciendo ${t(a)}, salió a las ${b}, de vuelta sobre las ${c}.`],[/^(.+), back around (\d\d:\d\d)\.$/,(m,a,b)=>`${t(a)}, de vuelta sobre las ${b}.`],
 [/^The closest car park on the map is about ([\d.]+ k?m) from the start in a straight line\.$/,'El aparcamiento más cercano del mapa está a unos $1 del inicio en línea recta.'],

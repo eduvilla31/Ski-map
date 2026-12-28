@@ -3,8 +3,8 @@
 `index.html` opens on the map and has four pages: **Plan** suggests ski tours, or a ski station for pistes and off-piste, from your level, time, avalanche level, gear and the weather. **Map** is the 3D winter map with GPS (`map.html`, kept open in a frame). **Friends** can send your spot as a link or a plain SMS (no data needed) and lists people whose links you opened, where they are and what they did. **Me** tracks your day with GPS and lists your days, pistes and routes. It all stays on your phone unless you send a link or switch on live sharing. The button at the top changes between English and Spanish. Areas:
 
 - **Serre Chevalier:** pistes, lifts, off-piste routes, ski tours, and cliff and avalanche warnings.
-- **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No avalanche bulletin or snow depth, so every route is judged as if the avalanche level were 3 of 5. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
-- **Formigal:** pistes, lifts, freeride runs and ski tours from OpenStreetMap, slope angles and cliffs. The tour grades are estimates, not official ones. No bulletin or snow depth either.
+- **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No snow depth. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
+- **Formigal:** pistes, lifts, freeride runs and ski tours from OpenStreetMap, slope angles and cliffs. The tour grades are estimates, not official ones. No snow depth.
 
 **This is a personal planning tool, not a safety forecast.** Route lines can be tens of metres off, and the snow and avalanche information goes out of date. Always check the official [Météo-France avalanche bulletin](https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche) and the conditions on the ground before you go. For Switzerland, use the [SLF bulletin](https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/). For the Spanish Pyrenees, use [AEMET](https://www.aemet.es/).
 
@@ -28,15 +28,23 @@ Friends join one group with an invite link, and nobody's position is sent until 
 
 Everything is encrypted on the phone with a key that is only in the invite link, so anyone with that link can read it. Sharing stops after 12 hours. Turning it off removes the position. If a phone never comes back, its entry is hidden after 12 hours and deleted when someone in the group next opens the app. Do not rely on this for rescue.
 
+## Avalanche bulletins
+
+Every area loads the official bulletin for its regions and keeps it on the phone until it expires. A route takes the worst level of all the regions it crosses (`regions.json`). Without a valid bulletin for all of them it is judged as level 3. Always read the full bulletin.
+
+## Legend
+
+Pistes are green, blue, red or black by grade, off-piste is orange, ski tours are purple and lifts are grey. An open route is coloured by concern instead. Tap the legend to hide it.
+
 ## Roads and car parks
 
 Off-piste, ski tours, pistes and lifts can be shown together: tap each one on or off above the list.
 
-The **Roads** button shows roads (yellow for main roads, white for smaller ones, dashed inside car-free Zermatt) and car parks (P, when zoomed in). On **Ski tours**, green labels mark where the tours start, and each tour says where to park and links to directions. `tools/roads.py` makes `roads.json` from Overture Maps (OpenStreetMap). Tours that start at a lift, a hut or a road that snow can block use a car park set by hand in that script. The data does not say which roads are open in winter.
+The **Roads** button shows roads (cream for main roads, white for smaller ones, dashed inside car-free Zermatt) and car parks (P, when zoomed in). On **Ski tours**, green labels mark where the tours start, and each tour says where to park and links to directions. `tools/roads.py` makes `roads.json` from Overture Maps (OpenStreetMap). Tours that start at a lift, a hut or a road that snow can block use a car park set by hand in that script. The data does not say which roads are open in winter.
 
 ## Getting to the off-piste routes and back
 
-Each off-piste route lists the steps from the closest lift to its start, and from its end back to a lift or village. The map shows both as dotted lines: dark blue to the start, purple on the way back. `tools/access.py` works them out from the mapped pistes, lifts and terrain, and writes `access.json`. Gaps without a piste are only drawn where the terrain grid stays at 30° or less; otherwise the app says that no line is drawn. They are computed, not checked on the ground. Paths and roads to the valley come from Overture Maps (OpenStreetMap).
+Each off-piste route lists the steps from the closest lift to its start, and from its end back to a lift or village. The map shows both as dotted lines: dark blue to the start, brown on the way back. `tools/access.py` works them out from the mapped pistes, lifts and terrain, and writes `access.json`. Gaps without a piste are only drawn where the terrain grid stays at 30° or less; otherwise the app says that no line is drawn. They are computed, not checked on the ground. Paths and roads to the valley come from Overture Maps (OpenStreetMap).
 
 ## Tracking your day
 
@@ -68,7 +76,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-19`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-20`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 
@@ -80,4 +88,5 @@ If you change any file, raise the cache version (`sc-19`) at the top of `sw.js` 
 - Zermatt and Engelberg terrain and imagery: © [swisstopo](https://www.swisstopo.admin.ch/)
 - Zermatt and Engelberg ski touring lines and grades: © swisstopo and the [Swiss Alpine Club SAC](https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/)
 - Formigal terrain and summer photos: MDT05 and PNOA, [IGN España](https://www.ign.es/) (CC BY 4.0). French side: Copernicus DEM GLO-30 and Sentinel-2 imagery (contains modified Copernicus data 2024)
+- Avalanche bulletins: [SLF](https://www.slf.ch/) (Switzerland), [Météo-France](https://meteofrance.com/meteo-montagne), [Aludes Aragón](https://aludes.aragon.es/) and [AINEVA](https://bollettini.aineva.it/), the last three through the shared feed of [avalanche.report](https://avalanche.report/). Region borders: [EAWS](https://gitlab.com/eaws/eaws-regions)
 - Weather: [Open-Meteo](https://open-meteo.com/)

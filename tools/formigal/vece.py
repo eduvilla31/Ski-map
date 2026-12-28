@@ -43,7 +43,7 @@ def res(p,k):
     t=np.linspace(0,s[-1],k);return list(zip(np.interp(t,s,[x[0] for x in p]),np.interp(t,s,[x[1] for x in p])))
 slug=lambda s:re.sub(r'[^a-z0-9]+','-',__import__('unicodedata').normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip('-')
 b=c['box'];inb=lambda x:x['bbox']['xmin']>b[0] and x['bbox']['xmax']<b[2] and x['bbox']['ymin']>b[1] and x['bbox']['ymax']<b[3]
-G={'novice':'b','easy':'b','intermediate':'r','advanced':'n','expert':'n','freeride':'y'}
+G={'novice':'g','easy':'b','intermediate':'r','advanced':'n','expert':'n','freeride':'y'}
 F=[];drop=collections.Counter();gr=collections.defaultdict(list);seen=set()
 for x in D['land_use']+D['infrastructure']:
     t=dict(x['source_tags'] or [])
@@ -76,7 +76,7 @@ for (sec,g,ref,nm),ls in sorted(gr.items()):
         if L(m)<40:drop['under 40 m']+=1;continue
         s=res(m,90);pr=at(A,s);sl=at(SL,s);xx,yy=raw(s);i=np.clip(xx.astype(int),0,A.shape[1]-1);j=np.clip(yy.astype(int),0,A.shape[0]-1)
         ax=-gx[j,i].mean();ay=gy[j,i].mean();asp=['N','NE','E','SE','S','SW','W','NW'][round((math.degrees(math.atan2(ax,ay))%360)/45)%8]
-        un=not(ref or nm);name=' '.join(v for v in(ref,nm) if v) or {'b':'Unnamed blue piste','r':'Unnamed red piste','n':'Unnamed black piste','y':'Unnamed itinerary'}[g]
+        un=not(ref or nm);name=' '.join(v for v in(ref,nm) if v) or {'g':'Unnamed green piste','b':'Unnamed blue piste','r':'Unnamed red piste','n':'Unnamed black piste','y':'Unnamed itinerary'}[g]
         i_=f'{n}-'+('u' if un else 'p-'+slug(name));used[i_]+=1;i_+=f'--{used[i_]}' if used[i_]>1 or un else ''
         cls=np.digitize(sl,[30,35,40,45]);f=dict(id=i_,t='p',g=g,name=name,sec=sec,path=[[[round(a),round(b)] for a,b in rdp(l,2.5)] for l in ch if L(l)>25],len=round(L(m)/50)*50 or 50,top=round(float(pr[0])/10)*10,bot=round(float(pr[-1])/10)*10,asp=asp,prof=[round(float(v)) for v in pr],cls=cls.tolist())
         if un:f['u']=1
