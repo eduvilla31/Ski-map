@@ -997,12 +997,31 @@ Unnamed itinerary|Itinerario sin nombre
 Unnamed lift|Remonte sin nombre
 `;
 const X={};for(const l of RAW.split('\n')){const i=l.indexOf('|');if(i>0)X[l.slice(0,i)]=l.slice(i+1)}
+Object.assign(X,{"From the lift to the start": "Del remonte al inicio", "Getting back": "Cómo volver", "It is not a piste.": "No es una pista.", "It was listed as closed on 27 December 2026.": "Figuraba como cerrada el 27 de diciembre de 2026.", "No piste goes there, and I found no gentle way across on this map, so no line is drawn.": "Ninguna pista llega hasta allí y no he encontrado un paso suave en este mapa, así que no hay línea dibujada.", "Ask the lift staff how to cross.": "Pregunta al personal del remonte cómo cruzar.", "A bus goes back from there.": "Desde allí vuelve un autobús.", "Go back to the lifts by bus, taxi or car.": "Vuelve a los remontes en autobús, taxi o coche.", "On the map, follow the dotted lines: dark blue to the start, purple on the way back.": "En el mapa, sigue las líneas de puntos: azul oscuro hasta el inicio y morado para la vuelta.", "Worked out from mapped pistes and lifts, so check that they are open today.": "Calculado a partir de las pistas y remontes del mapa, así que comprueba que hoy estén abiertos.", "Open ground has no patrol or markers.": "El terreno abierto no está vigilado ni señalizado.", "The line there is computed, and slopes above it can still slide.": "La línea ahí está calculada, y las laderas de encima pueden deslizarse igualmente."});
 const t=s=>s==null?'':startSpanish.t(s)??s,lo=s=>s.charAt(0).toLowerCase()+s.slice(1),up=s=>s.charAt(0).toUpperCase()+s.slice(1);
 const G='(Easy|Moderate|Difficult|Severe)',GF={Easy:'fácil',Moderate:'moderada',Difficult:'difícil',Severe:'muy difícil'},GM={Easy:'fácil',Moderate:'moderado',Difficult:'difícil',Severe:'muy difícil'},CO={Green:'verde',Blue:'azul',Red:'roja',Black:'negra'},CP={green:'verdes',blue:'azules',red:'rojas',black:'negras'};
 const DI={north:'norte','north-east':'noreste',east:'este','south-east':'sureste',south:'sur','south-west':'suroeste',west:'oeste','north-west':'noroeste'},D='(north-east|north-west|south-east|south-west|north|south|east|west)',LI={Gondola:'Telecabina',Chairlift:'Telesilla','Cable car':'Teleférico','Drag lift':'Telesquí','Mountain railway':'Tren de montaña'};
 const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sep',Sept:'sep',Oct:'oct',Nov:'nov',Dec:'dic'},ML={January:'enero',February:'febrero',March:'marzo',April:'abril',May:'mayo',December:'diciembre',November:'noviembre'};
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
+const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
+[/^Take (.+) \((gondola|chairlift|cable car|drag lift|mountain railway)\) and get off at ([\d,]+) m\.$/,(m,n,k,h)=>`Sube en ${n} (${LW(k)}) y bájate a ${h} m.`],
+[/^Take (.+) \((gondola|chairlift|cable car|drag lift|mountain railway)\) back up\.$/,(m,n,k)=>`Vuelve a subir en ${n} (${LW(k)}).`],
+[/^Ski down the unnamed (green|blue|red|black) piste for about ([\d.]+ k?m)\.$/,(m,c,d)=>`Baja por la pista ${CO[up(c)]} sin nombre unos ${d}.`],
+[/^Ski down (.+) \((green|blue|red|black) piste\) for about ([\d.]+ k?m)\.$/,(m,n,c,d)=>`Baja por ${n} (pista ${CO[up(c)]}) unos ${d}.`],
+[/^Ski down (.+) \(off-piste route\) for about ([\d.]+ k?m)\.$/,'Baja por $1 (ruta fuera de pista) unos $2.'],
+[/^Part of it is uphill, about (\d+) m of climbing\.$/,'Una parte es cuesta arriba, con unos $1 m de subida.'],
+[/^Walk up for about ([\d.]+ k?m), climbing (\d+) m\.$/,'Sube a pie unos $1, con $2 m de subida.'],
+[/^Follow roads and paths for about ([\d.]+ k?m)\.$/,'Sigue carreteras y caminos unos $1.'],
+[/^About ([\d.]+ k?m) of it is a main road, so arrange a pick-up instead of walking\.$/,'Unos $1 son por una carretera principal, así que organiza que te recojan en vez de caminar.'],
+[/^Cross open ground for about ([\d.]+ k?m)\.$/,'Cruza terreno abierto unos $1.'],
+[/^The route (starts here|ends), at ([\d,]+) m\.$/,'La ruta empieza aquí, a $2 m.'],[/^The route ends at ([\d,]+) m\.$/,'La ruta termina a $1 m.'],
+[/^The route starts about (\d+) m from the station\.$/,'La ruta empieza a unos $1 m de la estación.'],[/^The route ends in (.+)\.$/,'La ruta termina en $1.'],
+[/^The route starts about ([\d.]+ k?m) from there and (\d+) m (higher|lower)\.$/,(m,d,u,k)=>`La ruta empieza a unos ${d} de allí y ${u} m más ${k==='higher'?'arriba':'abajo'}.`],
+[/^The valley station of (.+) \((.+)\) is beside the finish\.$/,(m,n,k)=>`La estación inferior de ${n} (${LW(k)}) está junto al final.`],
+[/^You are then in ([^.]+)\.$/,'Ya estás en $1.'],
+[/^To finish in the village instead, stay on the pistes towards (.+), about ([\d.]+ k?m) from the end of the route\.$/,'Si prefieres terminar en el pueblo, sigue por las pistas hacia $1, a unos $2 del final de la ruta.'],
+[/^(Lift up|Way back): (.+)$/,(m,k,n)=>(k==='Lift up'?'Subida: ':'Vuelta: ')+n],
 [/^(.+)\.$/,(m,a)=>Object.hasOwn(X,a)?up(X[a])+'.':/^(.+) (chair|gondola|drag|hut)$/.test(a)?up(t(a))+'.':null],
 [/^Published: (.+)$/,(m,a)=>X[a]?'Publicado: '+X[a]:null],[/^([^.,:]+) & ([^.,:]+)$/,(m,a,b)=>a+' y '+(b==='Glacier'?'glaciar':b)],
 [/^(.+) (chair|gondola|drag|hut)$/,(m,a,k)=>/[a-z]{3,} [a-z]{3,}/.test(a)?null:({chair:'Telesilla ',gondola:'Telecabina ',drag:'Telesquí ',hut:'refugio '})[k]+a],
