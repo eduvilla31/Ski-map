@@ -70,6 +70,9 @@ Walk or skin up the road from there.|Desde allí sube por la carretera a pie o c
 The col de l’Échelle road from Névache is closed in winter.|La carretera del col de l’Échelle desde Névache está cerrada en invierno.
 Les Hières is the last village you can drive to in winter.|Les Hières es el último pueblo al que se llega en coche en invierno.
 Go on along the road to Valfroide from there.|Desde allí sigue por la carretera hasta Valfroide.
+You can choose more than one.|Puedes elegir más de una opción.
+What to show|Qué mostrar
+← Back to the list|← Volver a la lista
 Text my spot|Enviar mi posición por SMS
 Open the text message|Abrir el mensaje
 No mobile data?|¿Sin datos móviles?

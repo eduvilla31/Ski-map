@@ -28,6 +28,8 @@ Friends join with an invite link, and nobody's position is sent until they tap *
 
 ## Roads and car parks
 
+Off-piste, ski tours, pistes and lifts can be shown together: tap each one on or off above the list.
+
 The **Roads** button shows roads (yellow for main roads, white for smaller ones, dashed inside car-free Zermatt) and car parks (P, when zoomed in). On **Ski tours**, green labels mark where the tours start, and each tour says where to park and links to directions. `tools/roads.py` makes `roads.json` from Overture Maps (OpenStreetMap). Tours that start at a lift, a hut or a road that snow can block use a car park set by hand in that script. The data does not say which roads are open in winter.
 
 ## Getting to the off-piste routes and back
@@ -64,7 +66,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-17`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-18`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 
