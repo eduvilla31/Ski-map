@@ -46,7 +46,9 @@ The **Roads** button shows roads (cream for main roads, white for smaller ones, 
 
 Each off-piste route lists the steps from the closest lift to its start, and from its end back to a lift or village. The map shows both as dotted lines: dark blue to the start, brown on the way back. `tools/access.py` works them out from the mapped pistes, lifts and terrain, and writes `access.json`. Gaps without a piste are only drawn where the terrain grid stays at 30° or less; otherwise the app says that no line is drawn. They are computed, not checked on the ground. Paths and roads to the valley come from Overture Maps (OpenStreetMap).
 
-## Tracking your day
+## Where you are, and recording
+
+The blue dot is your position. It moves by itself while the map is the open page, needs no recording, and stays on this phone. It turns grey, with its age, when GPS is silent for a minute. **Record** is separate: it saves a track, and any recorded day or single run can be saved as your own route, which stays on the map.
 
 **Me** records GPS points in the browser (IndexedDB), splits them into lifts, climbs and descents using the map's terrain, and matches descents to pistes and off-piste routes, and climbs to ski tours. A piste counts when at least half of it, or 600 m, was skied within 35 m of its line. Distances are estimates, usually a little high because of GPS noise.
 
@@ -78,7 +80,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-21`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-22`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 

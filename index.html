@@ -29,6 +29,7 @@ a{color:inherit}button,input,select{font:inherit;color:inherit}button{cursor:poi
 :focus-visible{outline:3px solid var(--off);outline-offset:2px}
 .st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.st div{background:var(--soft);border-radius:10px;padding:11px 10px 8px}.st b{display:block;font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}.st span{font-size:14px;color:var(--mute);line-height:1.25;display:block}.fr .st b{font-size:18px}
 .pg1{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:10px;font-weight:600}.pg1 i{flex-basis:100%;height:10px;border-radius:5px;background:linear-gradient(var(--act),var(--act)) 0/var(--w) 100% no-repeat var(--line)}
+.rtf{display:grid;gap:8px;margin:14px 0}.rtf input,.rtf select{width:100%}
 .rc1{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:11px 0 9px;border-bottom:1px solid var(--line)}.rc1 b{font-size:18px;font-variant-numeric:tabular-nums}.rc1 small{grid-column:1/-1;font-size:14px;color:var(--mute)}
 .fr details{margin-top:12px}.fr summary{min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--off);cursor:pointer}.fr summary::after{content:"+";margin-left:auto;font-size:22px}.fr details[open] summary::after{content:"−"}.tb{display:flex;gap:2px;height:12px;border-radius:6px;overflow:hidden}.tb .ski,.tk .ski{background:#0d59d9}.tb .lt,.tk .lt{background:#40526a}.tb .ct,.tk .ct{background:#6320bf}.tb .no,.tk .no{background:#b9c6d4}.tk{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px;font-size:14px}.tk i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.tl{list-style:none;margin:10px 0 0;padding:0}.tl li{border-top:1px solid var(--line)}.tl button{display:flex;gap:12px;width:100%;min-height:52px;border:0;background:none;color:inherit;text-align:start;padding:9px 0 7px;font-size:15px;line-height:1.35}.tl em{font-style:normal;flex:0 0 44px;color:var(--mute);font-variant-numeric:tabular-nums}.tl b,.tl small{display:block}.tl small{font-size:14px;color:var(--mute)}.tl .k-l b,.tl .k-c b{font-weight:600;color:var(--mute)}
 .live{margin-top:12px;font-size:18px}.live b::before,body.rec nav a[href="#me"]::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--act);margin-right:7px}nav a{position:relative}body.rec nav a[href="#me"]::before{position:absolute;top:7px;left:calc(50% + 11px);margin:0}
@@ -92,10 +93,12 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 <button class="lang" data-lang></button><h1>Me</h1>
 <p class="sub">Your days, runs and routes.</p>
 <div id="rc"></div><p class="help" id="rn" role="status"></p>
-<p class="help">Keep this app open and the screen on: iPhones stop GPS when you lock the phone or switch app. For a whole day in your pocket, record with a watch or another app and import the GPX file. Tracking uses a lot of battery, so keep enough to call for help.</p>
+<p class="help">Recording saves the pistes, off-piste and tours you ski. You can turn any of it into your own route. You don’t need it to see yourself: the blue dot on the map always shows where you are.</p>
+<p class="help">To record, keep this app open and the screen on: iPhones stop GPS when you lock the phone or switch app. For a whole day in your pocket, record with a watch or another app and import the GPX file. Recording uses a lot of battery, so keep enough to call for help.</p>
 <h2>This season</h2><div class="st" id="mt"></div><p class="help" id="ma"></p>
 <h2 id="mph" hidden>Pistes skied</h2><div id="mp"></div>
 <h2 id="mbh" hidden>My records</h2><div id="mb"></div>
+<h2 id="mrh" hidden>My routes</h2><div id="mr"></div>
 <h2>My days</h2><label class="alt file">Import a GPX file<input type="file" id="gx" accept=".gpx,application/gpx+xml,application/xml,text/xml" multiple></label><p class="help" id="mn" role="status">Your days stay on this phone. Send one to a friend if you want them to see it: they get only the part inside the ski area. Save the GPX file if you want a copy.</p><div id="md"></div>
 <h2>Added by hand</h2><div id="ml"></div>
 <form id="did"><label class="lb" for="da">Ski area</label><select id="da"></select><label class="lb" for="dr">Route</label><select id="dr"></select><label class="lb" for="dd">Day</label><input type="date" id="dd" required>
@@ -211,7 +214,9 @@ $('sma').onclick=()=>setTimeout(()=>{$('sma').hidden=true},1500);
 /* ---------- pages: the map stays loaded in a frame, so switching keeps its place ---------- */
 const PG={plan:'plan-pg',map:'map',friends:'friends',me:'me'},own=k=>Object.hasOwn(C?.areas||{},k||'');
 function show(p){for(const[k,i]of Object.entries(PG))$(i).classList.toggle('off',k!==p);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- if(p!=='map')document.body.classList.remove('full');if(p==='map'&&!$('map').firstChild)openMap(own(get('sc-area'))?get('sc-area'):'serre','');if(p==='plan'&&C&&val('a')!=='any'&&own(get('sc-area')))pickArea(get('sc-area'));if(p==='friends'&&C)people();if(p==='me'&&C)window.mePage?.();if(p==='map')window.meMap?.()}
+ if(p!=='map')document.body.classList.remove('full');if(p==='map'&&!$('map').firstChild)openMap(own(get('sc-area'))?get('sc-area'):'serre','');if(p==='plan'&&C&&val('a')!=='any'&&own(get('sc-area')))pickArea(get('sc-area'));if(p==='friends'&&C)people();if(p==='me'&&C)window.mePage?.();if(p==='map')window.meMap?.();seeMap()}
+/* the map follows your position only while it is the open page */
+function seeMap(){$('map').firstChild?.contentWindow?.postMessage({vis:!$('map').classList.contains('off')},location.origin)}
 function openMap(a,h){let f=$('map').firstChild;const u=`map.html?area=${a}${h?'#'+h:''}`;if(!f){f=document.createElement('iframe');f.title='3D ski map';f.allow='geolocation; fullscreen; web-share; clipboard-write; screen-wake-lock';f.src=u;$('map').append(f)}
  else{const L=f.contentWindow.location;if(new URLSearchParams(L.search).get('area')===a){if(h)L.hash='#'+h}else L.replace(u)}}
 function route(first){const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('area'),a=own(q)?q:null;
@@ -224,7 +229,7 @@ function route(first){const h=location.hash.slice(1),q=new URLSearchParams(locat
 addEventListener('hashchange',()=>route());
 document.addEventListener('click',e=>{const l=e.target.closest?.('a[href^="./?area="]');if(!l)return;e.preventDefault();const u=new URL(l.href);goTo(u.searchParams.get('area'),u.hash.slice(1))});
 function goTo(a,h){set('sc-area',a);openMap(a,h);if(location.hash==='#map')show('map');else location.hash='#map'}
-addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('map').firstChild?.contentWindow&&'big'in(e.data||{}))document.body.classList.toggle('full',!!e.data.big&&!$('map').classList.contains('off'))});
+addEventListener('message',e=>{if(e.origin===location.origin&&e.source===$('map').firstChild?.contentWindow&&e.data?.hi)seeMap();if(e.origin===location.origin&&e.source===$('map').firstChild?.contentWindow&&'big'in(e.data||{}))document.body.classList.toggle('full',!!e.data.big&&!$('map').classList.contains('off'))});
 
 /* ---------- friends: kept on this phone, filled from links ---------- */
 let LP=[];const AGE=12*36e5,load=(k,d)=>{try{return JSON.parse(get(k))||d}catch{return d}},ago=t=>{const m=M.max(0,M.round((Date.now()-t)/6e4));return m<1?'just now':m<60?m+' min ago':(m/60|0)+' h '+m%60+' min ago'},date=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
