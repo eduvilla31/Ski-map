@@ -1058,6 +1058,7 @@ You can turn any of it into your own route.|Puedes convertir cualquier parte en 
 You don’t need it to see yourself: the blue dot on the map always shows where you are.|No la necesitas para verte: el punto azul del mapa siempre muestra dónde estás.
 My routes|Mis rutas
 My pin|Mi marca
+Your coordinates:|Tus coordenadas:
 Make it a route|Convertirlo en ruta
 Name of the route|Nombre de la ruta
 Which part|Qué parte
