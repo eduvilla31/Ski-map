@@ -52,6 +52,8 @@ Each off-piste route lists the steps from the closest lift to its start, and fro
 
 An iPhone stops GPS in a web app when the screen locks. Gaps are marked and never counted. For a full day, record with a watch or another app and import the GPX file. A day sent to a friend is packed into the link itself, simplified, and only the part inside the ski area is included.
 
+Each saved day has a timeline of its runs, lifts and climbs, the time spent on each, and a 3D replay. **My records** lists the best of all days. Top speed is the straight distance covered in at least 10 seconds, so one bad GPS point does not count; it is still an estimate. Days saved by older versions get their timeline from the saved track.
+
 ## Spanish
 
 `lang.js` swaps the English text for the Spanish in `es.js` as it appears. If you change an English text, change its line in `es.js` too, or it shows in English.
@@ -76,7 +78,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-20`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-21`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 

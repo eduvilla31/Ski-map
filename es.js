@@ -84,6 +84,25 @@ Very high|Muy alto
 Unnamed green piste|Pista verde sin nombre
 It is not loaded right now, so every route is judged as if the level were 3 of 5.|Ahora no está cargado, así que cada ruta se valora como si el nivel fuera 3 de 5.
 Read all of it on|Léelo completo en
+My records|Mis récords
+Most metres down in a day|Más metros de bajada en un día
+Longest run|Descenso más largo
+Biggest climb in a day|Mayor subida en un día
+Highest point|Punto más alto
+Top speed|Velocidad máxima
+Replay in 3D|Ver el día en 3D
+Runs and lifts|Descensos y remontes
+Last run:|Último descenso:
+No runs found in this track.|No hay descensos en este track.
+skiing|esquiando
+on lifts|en remontes
+climbing|subiendo
+stopped or other|parado u otros
+Climb on skis|Subida con esquís
+Unnamed piste|Pista sin nombre
+Away from the pistes|Fuera de las pistas
+Tap a line to see it on the map.|Toca una línea para verla en el mapa.
+Speeds come from GPS and are estimates.|Las velocidades vienen del GPS y son estimaciones.
 You can choose more than one.|Puedes elegir más de una opción.
 What to show|Qué mostrar
 ← Back to the list|← Volver a la lista
@@ -1100,7 +1119,7 @@ const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
 const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
-[/^Avalanche level (\d) of 5 now$/,'Nivel de aludes $1 de 5 ahora'],[/^above ([\d,]+) m, (\d) below, in (.+)\.$/,(m,a,b,c)=>`por encima de ${a.replace(',','.')} m, ${b} por debajo, en ${c}.`],[/^above ([\d,]+) m, in (.+)\.$/,(m,a,c)=>`por encima de ${a.replace(',','.')} m, en ${c}.`],[/^in (.+)\.$/,'en $1.'],
+[/^top (\d+) km\/h$/,'máx. $1 km/h'],[/^([\d,]+) m up$/,(m,a)=>a.replace(',','.')+' m de subida'],[/^([\d,]+) m down$/,(m,a)=>a.replace(',','.')+' m de bajada'],[/^Stop, (\d\d:\d\d)$/,'Parar, $1'],[/^Avalanche level (\d) of 5 now$/,'Nivel de aludes $1 de 5 ahora'],[/^above ([\d,]+) m, (\d) below, in (.+)\.$/,(m,a,b,c)=>`por encima de ${a.replace(',','.')} m, ${b} por debajo, en ${c}.`],[/^above ([\d,]+) m, in (.+)\.$/,(m,a,c)=>`por encima de ${a.replace(',','.')} m, en ${c}.`],[/^in (.+)\.$/,'en $1.'],
 [/^Main problems: (.+)\.$/,(m,a)=>'Problemas principales: '+a.split(', ').map(p=>({'wind slabs':'placas de viento','old weak layers':'capas débiles persistentes','new snow':'nieve reciente','wet snow':'nieve húmeda','gliding snow':'deslizamientos basales'}[p]||p)).join(', ')+'.'],
 [/^Level (\d) in (.+)\.$/,'Nivel $1 en $2.'],[/^No bulletin loaded for (.+): routes there are judged as level 3\.$/,'Sin boletín cargado para $1: las rutas de allí se valoran con nivel 3.'],[/^Valid until (\d\d:\d\d) (today|tomorrow)\.$/,(m,a,b)=>`Válido hasta las ${a} de ${b==='today'?'hoy':'mañana'}.`],[/^Avalanche level (\d) of 5 today \((.+)\)\.$/,'Nivel de aludes $1 de 5 hoy ($2).'],
 [/^Meet at (\d\d:\d\d)(:.*)?$/,(m,h,x)=>'Quedamos a las '+h+(x||'')],[/^Set by (.+)\.$/,'Lo ha puesto $1.'],
