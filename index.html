@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rDyzI5GO3mO7qzdoSg0aQfa6aWf88Nu79JLB0Rp1gvQ='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QTuPaePW6jSPlhO3L5r0QYN1vQY49CnmcV00Nxsq2Tk=' 'sha256-V1oJcjmHR/WuffYAk7VIcljkiZwm3r37bqlubeVSvoY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="lang.js"></script><title>Ski map</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -57,7 +57,9 @@ input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:var
 .r{border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;margin-top:12px}.r .f{font-weight:600;margin-top:4px}.r p{font-size:15px;line-height:1.45;margin-top:6px}
 .r ul{margin:8px 0 0;padding-left:20px;font-size:15px;line-height:1.45}.r a:not(.tx1){display:block;text-align:center;border-radius:8px;border:2px solid var(--off);color:var(--off);font-weight:800;text-decoration:none;padding:10px 10px 6px;margin-top:12px}
 details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;min-height:32px}
-</style></head><body><div id="pages">
+.tm{position:fixed;inset:0;z-index:50;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top)}.tm h2{font-size:18px;margin-top:20px}.tm p{margin-top:4px}.agr{display:flex;gap:12px;align-items:center;margin-top:24px;min-height:52px;font-weight:800}.agr input{width:28px;height:28px;flex:none;accent-color:var(--act)}.big:disabled{opacity:.45}
+</style></head><body><div id="tm" class="tm" role="dialog" aria-modal="true" aria-labelledby="tmh" hidden><div class="in"><button class="lang" data-lang></button><h1 id="tmh">Before you use this app</h1><h2>1. Skiing can kill you</h2><p>Avalanches, crevasses, cliffs, trees, cold, other people and closed lifts injure and kill people every winter, on pistes and off them. You accept these risks when you go.</p><h2>2. This is a private hobby map</h2><p>It is not made or checked by mountain guides, avalanche services, ski resorts or rescue services. It gives no professional advice, and it is not a navigation or safety device.</p><h2>3. Anything here can be wrong</h2><p>Lines, slope angles, cliffs, danger points, difficulty, times, weather, avalanche levels, parking and lift directions can be wrong, missing or out of date. Some lines were computed or drawn by hand. A suggested route is not a safe route, and no warning does not mean no danger.</p><h2>4. You decide, and you are responsible</h2><p>Read the official avalanche bulletin and the original source of the route, ask the resort, and look at the real snow. Off-piste, go with trained people or a guide, and carry a transceiver, shovel and probe. If you are not sure, do not go.</p><h2>5. It does not call for help</h2><p>GPS, friends’ positions and messages can be late, wrong or stop working. Nobody is watching them. In an emergency call 112.</p><h2>6. No liability</h2><p>The app is free and comes as it is, with no guarantee of any kind. As far as the law allows, the people who make, share or add content to it are not liable for any injury, death, loss, damage or cost connected with using it, relying on it or not being able to use it. This does not limit liability that the law does not allow to be limited.</p><h2>7. Who can use it</h2><p>You must be an adult, or have a parent or guardian who has read this and agrees. If you do not agree, do not use the app.</p><label class="agr" id="tma"><input type="checkbox" id="tmc"><span>I have read this. I use the app at my own risk.</span></label><button class="big" id="tmo" disabled>Agree and continue</button><p class="help" id="tmd">Version of 30 December 2026.</p></div></div>
+<div id="pages">
 <main class="pg off" id="map" aria-label="Map"></main>
 <main class="pg off" id="plan-pg"><div class="in">
 <button class="lang" data-lang></button><h1>Plan my day</h1>
@@ -75,7 +77,7 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 <button class="big" id="sg">Suggest a route</button></form>
 <div id="out" aria-live="polite"></div>
 
-<p class="help" style="margin-top:30px">Personal planning tool, not a safety forecast. Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. Map data credits are on each map.</p>
+<p class="help" style="margin-top:30px">Personal planning tool, not a safety forecast. Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. Map data credits are on each map. <a href="#terms">Disclaimer</a></p>
 </div></main>
 <main class="pg off" id="friends"><div class="in">
 <button class="lang" data-lang></button><h1>Friends</h1>
@@ -108,6 +110,13 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 </div></main></div>
 <nav aria-label="Pages"><a href="#map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 6l4 7 2-3 7 10ZM7 10l2 2 2-2"/></svg>Map</a><a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5h11M9 12h11M9 19h11M3 5l1 1 2-2M3 12l1 1 2-2M3 19l1 1 2-2"/></svg>Plan</a><a href="#me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/></svg>Me</a><a href="#friends"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5c2.2.8 3.5 2.6 3.5 5.5"/></svg>Friends</a></nav>
 <script src="live-config.js"></script>
+<script>
+/* nobody gets into the app before agreeing. Raise TV when the text changes, and everyone is asked again */
+{const TV='1',e=document.getElementById('tm'),c=document.getElementById('tmc'),o=document.getElementById('tmo'),rest=[document.getElementById('pages'),document.querySelector('nav')];let ok=false;try{ok=(localStorage.getItem('sc-terms')||'').split('|')[0]===TV}catch{}
+ const open=y=>{e.hidden=!y;for(const x of rest)x.inert=y;if(y){document.getElementById('tma').hidden=ok;o.disabled=!ok&&!c.checked;o.textContent=ok?'Back to the app':'Agree and continue';e.scrollTop=0}else e.dispatchEvent(new Event('done'))};
+ c.onchange=()=>o.disabled=!c.checked;o.onclick=()=>{if(!ok){if(!c.checked)return;ok=true;try{localStorage.setItem('sc-terms',TV+'|'+new Date().toISOString())}catch{}}open(false)};
+ window.showTerms=()=>open(true);window.agreed=ok?Promise.resolve():new Promise(y=>e.addEventListener('done',y,{once:true}));if(!ok)open(true)}
+</script>
 <script>
 const $=i=>document.getElementById(i),M=Math,nf=n=>n.toLocaleString('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -215,13 +224,14 @@ $('sma').onclick=()=>setTimeout(()=>{$('sma').hidden=true},1500);
 
 /* ---------- pages: the map stays loaded in a frame, so switching keeps its place ---------- */
 const PG={plan:'plan-pg',map:'map',friends:'friends',me:'me'},own=k=>Object.hasOwn(C?.areas||{},k||'');
-function show(p){for(const[k,i]of Object.entries(PG))$(i).classList.toggle('off',k!==p);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+function show(p){window.lastPg=p;for(const[k,i]of Object.entries(PG))$(i).classList.toggle('off',k!==p);document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(p!=='map')document.body.classList.remove('full');if(p==='map'&&!$('map').firstChild)openMap(own(get('sc-area'))?get('sc-area'):'serre','');if(p==='plan'&&C&&val('a')!=='any'&&own(get('sc-area')))pickArea(get('sc-area'));if(p==='friends'&&C)people();if(p==='me'&&C)window.mePage?.();if(p==='map')window.meMap?.();seeMap()}
 /* the map follows your position only while it is the open page */
 function seeMap(){$('map').firstChild?.contentWindow?.postMessage({vis:!$('map').classList.contains('off')},location.origin)}
 function openMap(a,h){let f=$('map').firstChild;const u=`map.html?area=${a}${h?'#'+h:''}`;if(!f){f=document.createElement('iframe');f.title='3D ski map';f.allow='geolocation; fullscreen; web-share; clipboard-write; screen-wake-lock';f.src=u;$('map').append(f)}
  else{const L=f.contentWindow.location;if(new URLSearchParams(L.search).get('area')===a){if(h)L.hash='#'+h}else L.replace(u)}}
 function route(first){const h=location.hash.slice(1),q=new URLSearchParams(location.search).get('area'),a=own(q)?q:null;
+ if(h==='terms'){showTerms();if(first)show('map');history.replaceState(null,'','./#'+(window.lastPg||'map'));return}
  if(PG[h]||!h&&!a){if(h==='map'&&a)openMap(a,'');show(h||'map')}
  else if(h.startsWith('did=')){took(h);show('friends')}
  else if(h.startsWith('trk=')){show('friends');$('ps').textContent=window.tookTrack?.(h)||'I can’t read that link. Copy the whole link from the message and try again.';people()}
@@ -263,7 +273,7 @@ function pickArea(k){area=k;const i=document.querySelector(`#fa [value=${k}]`);i
 /* ---------- start ---------- */
 (async()=>{$('name').value=get('sc-name')||'';
  $('fd').innerHTML=[0,1,2].map(i=>`<label><input type="radio" name="d" value="${i}"${i?'':' checked'}><span>${i===0?'Today':i===1?'Tomorrow':dayAt(2).toLocaleDateString('en-GB',{weekday:'long'})}</span></label>`).join('');
- try{const r=await fetch('catalog.json');if(!r.ok)throw 0;const j=await r.json();if(document.readyState==='loading')await new Promise(y=>document.addEventListener('DOMContentLoaded',y));C=j}catch{$('here').textContent='The route list did not load. Reload the page to try again.';show(PG[location.hash.slice(1)]?location.hash.slice(1):'map');return}
+ try{const r=await fetch('catalog.json');if(!r.ok)throw 0;const j=await r.json();if(document.readyState==='loading')await new Promise(y=>document.addEventListener('DOMContentLoaded',y));await window.agreed;C=j}catch{$('here').textContent='The route list did not load. Reload the page to try again.';show(PG[location.hash.slice(1)]?location.hash.slice(1):'map');return}
  $('fa').innerHTML=Object.entries(C.areas).map(([k,a])=>`<label><input type="radio" name="a" value="${k}"><span>${esc(a.name)}</span></label>`).join('')+'<label><input type="radio" name="a" value="any"><span>Any of these</span></label>';
  const s=get('sc-area');pickArea(Object.hasOwn(C.areas,s||'')?s:'serre');
  $('hrs').oninput=form;$('plan').onchange=e=>{if(e.target.name==='a'&&e.target.value!=='any')area=e.target.value;$('out').innerHTML='';form()};
