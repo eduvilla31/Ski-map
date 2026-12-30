@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QTuPaePW6jSPlhO3L5r0QYN1vQY49CnmcV00Nxsq2Tk=' 'sha256-G91vvo4jRFb+B5OJBrkWQ031lLqUw1LnAUapJX6mhKU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QTuPaePW6jSPlhO3L5r0QYN1vQY49CnmcV00Nxsq2Tk=' 'sha256-+LeV6wgSN6WCYM+4OK0meGqMxD/o+YBV1qGGctEDB9g='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="lang.js"></script><title>Ski map</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -144,8 +144,9 @@ async function weather(){const K=Object.keys(C.w),p=i=>K.map(k=>C.w[k].wx[i]).jo
 function wx(a,day){const w=W?.a?.[a];if(!w)return null;const H=w.h,i0=H.time.indexOf(day+'T08:00'),n=w.d.time.indexOf(day);if(i0<0||n<0)return null;const s=k=>H[k].slice(i0,i0+9).map(v=>+v||0),mx=v=>M.max(...v),sum=v=>v.reduce((p,q)=>p+q,0),hr=t=>+t.slice(11,13)+t.slice(14,16)/60;
  return{gust:M.round(mx(s('wind_gusts_10m'))),cloud:M.round(sum(s('cloud_cover'))/9),snow:M.round(sum(s('snowfall'))),new72:M.round(sum(H.snowfall.slice(M.max(0,i0-72),i0).map(v=>+v||0))),lo:M.round(M.min(...s('temperature_2m'))),hi:M.round(mx(s('temperature_2m'))),frz:M.round(mx(s('freezing_level_height'))/100)*100,set:hr(w.d.sunset[n])}}
 const blind=w=>w&&(w.cloud>=80||w.snow>=5);
-function wxBox(a,w){const n=C.w[a];if(!w)return`<div class="wx"><b>${esc(n.name)}: no weather loaded.</b> The suggestions below ignore the weather. Check a mountain forecast yourself.</div>`;
- return`<div class="wx"><b>${esc(n.name)} at ${nf(n.wx[2])} m, 8:00 to 16:00</b><br>${w.lo} to ${w.hi} °C, gusts up to ${w.gust} km/h, ${w.cloud<35?'mostly clear':w.cloud<80?'some cloud':'mostly cloudy'}${w.snow?`, about ${w.snow} cm of new snow`:''}. ${w.new72} cm fell in the 3 days before. Freezing level up to ${nf(w.frz)} m. Sunset ${clock(w.set)}.</div>`}
+const BFX={serre:'serre-chevalier',zermatt:'zermatt',engelberg0:'engelberg',engelberg1:'andermatt-oberalp-sedrun',engelberg2:'jungfrau-grindelwald-wengen',engelberg3:'meiringen-hasliberg',formigal:'formigal'},bfx=a=>BFX[a]?`<a href="https://www.bergfex.com/${BFX[a]}/wetter/berg/">Compare with bergfex</a>`:'';
+function wxBox(a,w){const n=C.w[a];if(!w)return`<div class="wx"><b>${esc(n.name)}: no weather loaded.</b> The suggestions below ignore the weather. Check a mountain forecast yourself. ${bfx(a)}</div>`;
+ return`<div class="wx"><b>${esc(n.name)} at ${nf(n.wx[2])} m, 8:00 to 16:00</b><br>${w.lo} to ${w.hi} °C, gusts up to ${w.gust} km/h, ${w.cloud<35?'mostly clear':w.cloud<80?'some cloud':'mostly cloudy'}${w.snow?`, about ${w.snow} cm of new snow`:''}. ${w.new72} cm fell in the 3 days before. Freezing level up to ${nf(w.frz)} m. Sunset ${clock(w.set)}. ${bfx(a)}</div>`}
 
 /* ---------- suggestions ---------- */
 function hours(r,v){const km=r.len/1000;return r.t==='t'?((km+r.up/100)/(v/100)+r.up/1500+km/20)*1.2:.5+km/6+(r.top-r.bot)/2000+r.up/300}

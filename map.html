@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xm1dh2SSawU4u4F5u096AN0cMrEJlFAUJHxSqoiZiCY=' 'sha256-h7CBuxqA6PBlk6VlSq2rdpW1s51MwWD5f8W21Da3EcA='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://aws.slf.ch https://static.avalanche.report; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<script src="lang.js"></script><title>Ski map of Europe</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xm1dh2SSawU4u4F5u096AN0cMrEJlFAUJHxSqoiZiCY=' 'sha256-csCk+dArmKtpNzPW0NWrjuD8IbXkMk2pvL/5KfYGSvU='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://aws.slf.ch https://static.avalanche.report; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script src="lang.js"></script><script src="wx.js"></script><title>Ski map of Europe</title>
 <script>if(top===self)location.replace('./'+location.search+(location.hash||'#map'))</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -66,7 +66,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 h1{font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.01em}
 #all{width:100%;min-height:44px;margin-top:10px;border-radius:8px;border:2px solid var(--act);background:none;color:var(--act);font-weight:700;padding:3px 8px 0}#all:disabled{opacity:.55}#all[hidden]{display:none}#al{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600}#area{flex:1;font:inherit;color:inherit;height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px 10px 0}#off{display:block;font-size:14px;color:var(--mute);margin-top:4px}#off:empty{display:none}
 #risk{margin:12px 16px 0;background:light-dark(#ffe98a,#5b4a00);border-radius:8px;padding:11px 14px 10px;font-size:15px;line-height:1.4}
-#risk b{font-weight:800}
+#risk b{font-weight:800}#wxb{margin:12px 16px 0;background:var(--soft,light-dark(#e8eff8,#1a2b3f));border-radius:8px;padding:11px 14px 10px;font-size:15px;line-height:1.4}#risk[hidden]+#wxb{display:none}#wxb h2{margin:0 0 4px;font-size:16px}#wxb p{margin:4px 0 0}#wxb summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--act)}#wxb summary::after{content:" ▾"}#wxb details[open] summary::after{content:" ▴"}#wxb .src{font-size:13px;margin-top:6px}
 .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:14px 16px 0}
 .tabs button{flex:1 1 auto;font-size:15px;min-height:44px;border:0;border-radius:8px;background:var(--soft);font-weight:600;padding:4px 4px 0}
 .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}#mh{padding:8px 16px 0;font-size:14px;color:var(--mute)}#list .hd{display:flex;align-items:baseline;justify-content:space-between;padding:20px 16px 6px}#list .hd h2{font-size:20px;line-height:1.2}#list .hd span{color:var(--mute)}
@@ -137,6 +137,7 @@ ul{list-style:none;margin:0;padding:0}
 <section id="panel" aria-label="Routes">
 <div id="home"><div class="pad"><button class="lang" data-lang></button><h1 id="hh">Ski map of Europe</h1></div><input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="Go to a place, piste or route" aria-label="Go to a place, piste or route"><div class="pad" id="svd"><button id="all" hidden>Save all of this area (about 90 MB)</button><small id="off" role="status"></small></div>
 <div id="risk"></div>
+<div id="wxb" translate="no"></div>
 <div class="tabs" role="group" aria-label="What to show"><button id="to" aria-pressed="true">Off-piste</button><button id="tt" aria-pressed="false">Ski tours</button><button id="tp" aria-pressed="false">Pistes</button><button id="tl" aria-pressed="false">Lifts</button><button id="ts" aria-pressed="false">Saved</button><button id="tw" aria-pressed="false">People</button></div><p id="mh">You can choose more than one.</p>
 <div id="loc" hidden><h2 id="lt">Where are you?</h2><p id="ls">Put yourself on the map, then share your spot with your group.</p>
 <button class="wide" id="gps" hidden>Use my GPS</button><button class="wide" id="tap">Tap my spot on the map</button>
@@ -241,7 +242,9 @@ let nT=0;function squares(){const now=Date.now();for(const[z,lim,rad,cap]of[[7,1
   for(const w of W){const t=Q.get(w.k);if(nT>=5)return;if(t&&(t.g||t.load||t.bad>now-15000))continue;nT++;Q.set(w.k,{load:1});fetch(`base/${z}/${w.x}_${w.y}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>unpack(b,z,w.x,w.y)).then(t=>{Q.set(w.k,t);if(z===9)retrack();dirty=true},()=>Q.set(w.k,{bad:Date.now()})).finally(()=>{nT--;look=0})}}}
 /* one step at a time: the wide ground of the areas near the view, the squares near the middle, then the picture layers in use, then the sharpest picture for the square in the middle */
 const wideTx=['winw','satw','slow','clw'],lost={satw:()=>$('bW').click(),slow:()=>{slope=false;pr('bA',false);$('k2').hidden=true},clw:()=>{cliffs=autoC=false;pr('bC',false)}};
-async function stream(){if(!ready)return;squares();locate();if(busy)return;const now=Date.now(),ok=p=>!(p.bad>now-15000),cl=cliffs&&!slope;let p=null,job=null,k='';
+/* weather of the nearest part of the area */
+function wxNear(){if(over)return;let b=1/0,k=AID;for(const n in WXP)if(n.replace(/\d$/,'')===AID){const[x,z]=toXZ(WXP[n][1],WXP[n][2]),d=M.hypot(x-goal.x,z-goal.z);if(d<b){b=d;k=n}}wxBox(k)}
+async function stream(){if(!ready)return;squares();locate();wxNear();if(busy)return;const now=Date.now(),ok=p=>!(p.bad>now-15000),cl=cliffs&&!slope;let p=null,job=null,k='';
  const N=AL.filter(a=>a.g&&goal.d<1500&&away(a.g)<goal.d*.6+40).sort((a,b)=>away(a.g)-away(b.g)).slice(0,3);
  for(const a of AL)if(a.on&&!N.includes(a)&&(goal.d>2200||away(a.g)>goal.d+150)){a.on=false;a.tx.off=true;const t=a.tx;a.tx={};drop({tx:t},...wideTx);unmesh(a.g.m);a.g.m=null;dirty=true}
  const W=AL.filter(a=>a.on).flatMap(a=>a.PT).filter(p=>goal.d<(p.a.pt?230:480)&&away(p)<goal.d*.7+8).sort((a,b)=>away(a)-away(b)).slice(0,3),mid=ON.find(p=>away(p)===0)||ON[0];

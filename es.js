@@ -1134,6 +1134,7 @@ The route was not saved.|La ruta no se ha guardado.
 The route was not removed.|La ruta no se ha quitado.
 Remove this route?|¿Quitar esta ruta?
 Your blue dot appears when you are in this ski area.|Tu punto azul aparece cuando estás en esta zona de esquí.
+Compare with bergfex|Comparar con bergfex
 Ski map of Europe|Mapa de esquí de Europa
 Go to a place, piste or route|Ir a un lugar, pista o ruta
 Areas with pistes and routes|Zonas con pistas y rutas

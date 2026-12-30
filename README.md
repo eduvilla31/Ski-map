@@ -87,7 +87,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-28`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-29`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ### One map of Europe
 
@@ -112,4 +112,4 @@ To add an area: make its files with the scripts in `tools/`, add it to `AREAS`, 
 - Zermatt and Engelberg ski touring lines and grades: © swisstopo and the [Swiss Alpine Club SAC](https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/)
 - Formigal terrain and summer photos: MDT05 and PNOA, [IGN España](https://www.ign.es/) (CC BY 4.0). French side: Copernicus DEM GLO-30 and Sentinel-2 imagery (contains modified Copernicus data 2024)
 - Avalanche bulletins: [SLF](https://www.slf.ch/) (Switzerland), [Météo-France](https://meteofrance.com/meteo-montagne), [Aludes Aragón](https://aludes.aragon.es/) and [AINEVA](https://bollettini.aineva.it/), the last three through the shared feed of [avalanche.report](https://avalanche.report/). Region borders: [EAWS](https://gitlab.com/eaws/eaws-regions)
-- Weather: [Open-Meteo](https://open-meteo.com/)
+- Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). `wx.js` turns its numbers into a short text and links to the [bergfex](https://www.bergfex.com/) forecast. No bergfex content is copied
