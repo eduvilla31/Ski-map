@@ -242,6 +242,8 @@ for the French side.|para el lado francés.
 Choose the highest level it gives for your day and area.|Elige el nivel más alto que indique para tu día y zona.
 The higher the level, the gentler the routes I suggest.|Cuanto más alto el nivel, más suaves las rutas que sugiero.
 Ski tours|Travesías
+See details|Ver detalles
+What to show on the map|Qué mostrar en el mapa
 Stay on open pistes.|Quédate en las pistas abiertas.
 Ski tours and off-piste need a transceiver, shovel and probe for each person, and practice using them.|La travesía y el fuera de pista exigen DVA, pala y sonda para cada persona, y práctica en su uso.
 Tick that box if your group has them.|Marca esa casilla si tu grupo los tiene.
