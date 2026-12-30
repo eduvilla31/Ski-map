@@ -6,7 +6,7 @@ Then from the repo root: python3 tools/roads.py <folder>
 import collections,concurrent.futures as cf,io,json,math,os,pickle,re,struct,sys,urllib.request
 R=6378137
 AREAS={'serre':('',718332.5,5618916.5,44.932,(6.20,44.70,6.85,45.18)),'zermatt':('areas/zermatt/',846028.130,5788365.379,45.975,(7.45,45.82,7.98,46.14)),
- 'engelberg':('areas/engelberg/',927291.358,5919252.373,46.8,(8.15,46.62,8.66,46.98)),'formigal':('areas/formigal/',-52876.75812680494,5285524.662727692,42.7805,(-0.68,42.60,-0.12,42.99))}
+ 'engelberg':('areas/engelberg/',927291.358,5919252.373,46.8,(7.83,46.46,8.83,46.97)),'formigal':('areas/formigal/',-52876.75812680494,5285524.662727692,42.7805,(-0.68,42.60,-0.12,42.99))}
 MAIN={'motorway','trunk','primary','secondary'};MINOR={'tertiary','unclassified','residential','living_street'}
 CHECK='Check that the road is open.'
 # where to leave the car when a tour starts at a lift, a hut or a road that snow can block: (lat, lon, how to go on)
@@ -20,6 +20,8 @@ BASE={'zermatt':{'*':TASCH,'Täsch hut':(46.06879,7.77502,'Park in Täsch. Snow 
   'Tannalp':(46.80398,8.27879,'Park at Stöckalp and take the gondola to Melchsee-Frutt, then go on to Tannalp.'),
   'Fürenalp':(46.80186,8.44907,'Park at the Fürenalp valley station and take the cable car.'),
   'Brunni ski area':(46.81919,8.41637,'Park in Engelberg and take the Ristis cable car.'),
+  'Oberalppass':(46.6366,8.5936,'The Oberalp Pass road is closed in winter. Park in Andermatt and take the train to the pass.'),
+  'Jungfraujoch':(46.6262,8.0186,'Park at the Grindelwald Terminal and take the railway to the Jungfraujoch.'),
   'Bannalp':FELL,'Rugisbalm cable car':METTLEN,'Eggen':METTLEN},
  'formigal':{'Glera de Anayet, reached by the Anayet pistes':(42.77966,-0.41178,'Park at the Anayet car park and take the lifts.')},
  'serre':{'Les Granges de la Vallée Étroite':(45.05032,6.66964,'In winter, cars stop at Pian del Colle, above Bardonecchia in Italy. Walk or skin up the road from there. The col de l’Échelle road from Névache is closed in winter.'),
@@ -90,7 +92,7 @@ def build(src,a):
     d,bx,by,la,_=AREAS[a];c=math.cos(math.radians(la));P=lambda q:((math.radians(q[0])*R-bx)*c,(by-math.log(math.tan(math.pi/4+math.radians(q[1])/2))*R)*c)
     ll=lambda p:[round(math.degrees(2*math.atan(math.exp((by-p[1]/c)/R))-math.pi/2),5),round(math.degrees((p[0]/c+bx)/R),5)]
     W,N=(json.load(open(d+f)) for f in('dem-wide.json','dem.json'))
-    iw=lambda p:W['x0']+50<p[0]<W['x0']+W['w']-50 and W['z0']+50<p[1]<W['z0']+W['h']-50;im=lambda p:-300<p[0]<N['w']+300 and -300<p[1]<N['h']+300
+    iw=lambda p:W['x0']+50<p[0]<W['x0']+W['w']-50 and W['z0']+50<p[1]<W['z0']+W['h']-50;im=(lambda p:-34300<p[0]<34300 and 0<p[1]<36500) if a=='engelberg' else lambda p:-300<p[0]<N['w']+300 and -300<p[1]<N['h']+300
     free=lambda p:a=='zermatt' and 45.95<ll(p)[0]<46.055 and 7.69<ll(p)[1]<7.81
     F=[f for n in('geo.json','geo-wide.json') for f in json.load(open(d+n))['f']];T=[f for f in F if f['t']=='t']
     if not d:

@@ -3,7 +3,7 @@
 `index.html` opens on the map and has four pages: **Plan** suggests ski tours, or a ski station for pistes and off-piste, from your level, time, avalanche level, gear and the weather. **Map** is the 3D winter map with GPS (`map.html`, kept open in a frame). **Friends** can send your spot as a link or a plain SMS (no data needed) and lists people whose links you opened, where they are and what they did. **Me** tracks your day with GPS and lists your days, pistes and routes. It all stays on your phone unless you send a link or switch on live sharing. The button at the top changes between English and Spanish. Areas:
 
 - **Serre Chevalier:** pistes, lifts, off-piste routes, ski tours, and cliff and avalanche warnings.
-- **Zermatt & Cervinia** and **Engelberg Titlis:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No snow depth. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
+- **Zermatt & Cervinia** and **Engelberg, Andermatt & Grindelwald:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No snow depth. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
 - **Formigal:** pistes, lifts, freeride runs and ski tours from OpenStreetMap, slope angles and cliffs. The tour grades are estimates, not official ones. No snow depth.
 
 **This is a personal planning tool, not a safety forecast.** Everyone has to accept the disclaimer in `index.html` before the app opens; raise `TV` there when its text changes. Route lines can be tens of metres off, and the snow and avalanche information goes out of date. Always check the official [Météo-France avalanche bulletin](https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche) and the conditions on the ground before you go. For Switzerland, use the [SLF bulletin](https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/). For the Spanish Pyrenees, use [AEMET](https://www.aemet.es/).
@@ -73,7 +73,7 @@ Each saved day has a timeline of its runs, lifts and climbs, the time spent on e
 2. Tap Share, then **Add to Home Screen**.
 3. Open it once from the new icon while online, and leave it open until the map has loaded. The offline copy is about 10 MB, so use Wi-Fi if you can.
 
-Zermatt, Engelberg and Formigal are saved separately, about 10 MB each. Open each one online and wait for "Saved for offline use".
+Zermatt, Engelberg and Formigal are saved separately, about 10 to 20 MB each. Open each one online and wait for "Saved for offline use". On the Engelberg, Andermatt & Grindelwald map, the close-up squares are saved when you look at them, or all at once with **Save the whole map** (about 90 MB). Summer photos are not saved.
 
 Offline, the map, routes, slope angles, cliffs and saved conditions still work. Live weather and the Summer (satellite) view need a connection.
 
@@ -87,7 +87,13 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-26`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-27`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+
+### The big map
+
+`areas/engelberg/` is one continuous map of about 69 x 40 km, from Grindelwald to Realp, Andermatt and Sedrun. It has a coarse overview (`dem-wide.json`, 75 m grid) and 13 close-up squares, the first in the folder itself and the others in folders named by column and row, such as `1_1`. The app loads the squares near the view and drops the rest. To grow the map, add squares and rebuild with `tools/bigalti.py`, `bigimg.py`, `bigrast.py` and `bigvec.py`, then `regions.py`, `roads.py`, `refs.py`, `access.py` and `catalog.py`.
+
+Ski tours there are swisstopo and SAC lines. Off-piste runs outside Titlis are only the ones OpenStreetMap has as ungroomed freeride runs. Every piste and route links to its source.
 
 ## Credits
 

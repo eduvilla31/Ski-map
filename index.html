@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QTuPaePW6jSPlhO3L5r0QYN1vQY49CnmcV00Nxsq2Tk=' 'sha256-V1oJcjmHR/WuffYAk7VIcljkiZwm3r37bqlubeVSvoY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QTuPaePW6jSPlhO3L5r0QYN1vQY49CnmcV00Nxsq2Tk=' 'sha256-sxp4K7wIeECl1WiIpsAxy2hZXw5WWftUMNoGctgbX3Q='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="lang.js"></script><title>Ski map</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -122,7 +122,7 @@ const $=i=>document.getElementById(i),M=Math,nf=n=>n.toLocaleString('en-GB'),esc
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const GR=['Easy','Moderate','Difficult','Severe'],SLOPE=['under 30°','30 to 35°','35 to 40°','40 to 45°','over 45°'],ASP={N:'north',NE:'north-east',E:'east',SE:'south-east',S:'south',SW:'south-west',W:'west',NW:'north-west'};
 const BUL={serre:['Météo-France','https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche'],zermatt:['SLF','https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'],engelberg:['SLF','https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'],formigal:['AEMET','https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_Pirineo_Nav_Ara.pdf']};
-const OPEN={serre:['Serre Chevalier','https://www.serre-chevalier.com/en/ski-area/ski-area-map'],zermatt:['Matterhorn Paradise','https://www.matterhornparadise.ch/'],engelberg:['Titlis','https://www.titlis.ch/'],formigal:['Formigal','https://www.aramon.com/en/formigal']};
+const OPEN={serre:['Serre Chevalier','https://www.serre-chevalier.com/en/ski-area/ski-area-map'],zermatt:['Matterhorn Paradise','https://www.matterhornparadise.ch/'],engelberg0:['Titlis','https://www.titlis.ch/'],engelberg1:['Andermatt','https://andermatt-swissalps.ch/en/ski'],engelberg2:['Jungfrau','https://www.jungfrau.ch/en-gb/live/slope-data'],engelberg3:['Meiringen-Hasliberg','https://www.meiringen-hasliberg.ch/'],formigal:['Formigal','https://www.aramon.com/en/formigal']};
 let C=null,W=null,area='serre';
 const val=n=>document.querySelector(`#plan [name=${n}]:checked`)?.value;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -135,21 +135,23 @@ function form(){const t=val('t'),H=+$('hrs').value;$('ho').textContent=`Up to ${
  const b=BUL[area];$('bul').innerHTML=`Read it first: <a href="${b[1]}">${b[0]} bulletin</a>${area==='zermatt'?', or <a href="https://bollettini.aineva.it/">AINEVA</a> for the Italian side':area==='formigal'?', or <a href="https://meteofrance.com/meteo-montagne">Météo-France</a> for the French side':''}. Choose the highest level it gives for your day and area. The higher the level, the gentler the routes I suggest.`}
 
 /* ---------- weather ---------- */
-async function weather(){const K=Object.keys(C.areas),p=i=>K.map(k=>C.areas[k].wx[i]).join(',');
- try{const old=JSON.parse(get('sc-wx')||'null');if(old&&Date.now()-old.at<36e5){W=old;return}}catch{}
+/* C.w: the places with their own weather. A small area is one place; the big map has several */
+function places(){C.w={};for(const[k,a]of Object.entries(C.areas))(a.z||[a]).forEach((z,i)=>C.w[a.z?k+i:k]={name:z.name,wx:z.wx,a:k});for(const r of C.routes)r.w=C.areas[r.a].z?r.a+r.z:r.a}
+async function weather(){const K=Object.keys(C.w),p=i=>K.map(k=>C.w[k].wx[i]).join(',');
+ try{const old=JSON.parse(get('sc-wx')||'null');if(old&&Date.now()-old.at<36e5&&K.every(k=>old.a[k])){W=old;return}}catch{}
  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${p(0)}&longitude=${p(1)}&elevation=${p(2)}&hourly=temperature_2m,snowfall,wind_gusts_10m,cloud_cover,freezing_level_height&daily=sunrise,sunset&past_days=3&forecast_days=3&timezone=Europe%2FParis`,{signal:AbortSignal.timeout?.(12000)});if(!r.ok)throw 0;const j=await r.json();
   W={at:Date.now(),a:{}};j.forEach((v,i)=>W.a[K[i]]={h:v.hourly,d:v.daily});set('sc-wx',JSON.stringify(W))}catch{try{W=JSON.parse(get('sc-wx')||'null')}catch{}if(W&&Date.now()-W.at>12*36e5)W=null}}
 function wx(a,day){const w=W?.a?.[a];if(!w)return null;const H=w.h,i0=H.time.indexOf(day+'T08:00'),n=w.d.time.indexOf(day);if(i0<0||n<0)return null;const s=k=>H[k].slice(i0,i0+9).map(v=>+v||0),mx=v=>M.max(...v),sum=v=>v.reduce((p,q)=>p+q,0),hr=t=>+t.slice(11,13)+t.slice(14,16)/60;
  return{gust:M.round(mx(s('wind_gusts_10m'))),cloud:M.round(sum(s('cloud_cover'))/9),snow:M.round(sum(s('snowfall'))),new72:M.round(sum(H.snowfall.slice(M.max(0,i0-72),i0).map(v=>+v||0))),lo:M.round(M.min(...s('temperature_2m'))),hi:M.round(mx(s('temperature_2m'))),frz:M.round(mx(s('freezing_level_height'))/100)*100,set:hr(w.d.sunset[n])}}
 const blind=w=>w&&(w.cloud>=80||w.snow>=5);
-function wxBox(a,w){const n=C.areas[a];if(!w)return`<div class="wx"><b>${esc(n.name)}: no weather loaded.</b> The suggestions below ignore the weather. Check a mountain forecast yourself.</div>`;
+function wxBox(a,w){const n=C.w[a];if(!w)return`<div class="wx"><b>${esc(n.name)}: no weather loaded.</b> The suggestions below ignore the weather. Check a mountain forecast yourself.</div>`;
  return`<div class="wx"><b>${esc(n.name)} at ${nf(n.wx[2])} m, 8:00 to 16:00</b><br>${w.lo} to ${w.hi} °C, gusts up to ${w.gust} km/h, ${w.cloud<35?'mostly clear':w.cloud<80?'some cloud':'mostly cloudy'}${w.snow?`, about ${w.snow} cm of new snow`:''}. ${w.new72} cm fell in the 3 days before. Freezing level up to ${nf(w.frz)} m. Sunset ${clock(w.set)}.</div>`}
 
 /* ---------- suggestions ---------- */
 function hours(r,v){const km=r.len/1000;return r.t==='t'?((km+r.up/100)/(v/100)+r.up/1500+km/20)*1.2:.5+km/6+(r.top-r.bot)/2000+r.up/300}
 const MIN=5;
 /* never relaxed: a route that fails one of these is not suggested, not even as a close match */
-function never(r,q){const w=q.w[r.a],h=hours(r,q.v);
+function never(r,q){const w=q.w[r.w],h=hours(r,q.v);
  if(r.nl)return'have no mapped line';
  if(r.g>q.g+1)return'are far above your level';
  if(r.gla&&!q.ice)return'cross a glacier';
@@ -158,17 +160,17 @@ function never(r,q){const w=q.w[r.a],h=hours(r,q.v);
  if(w?.gust>=90)return'are too windy';
  if(blind(w)&&(r.gla||r.way>=2))return'are hard to find in cloud or snowfall';
  if(h>10)return'take more than 10 hours';
- if(h>q.left(r.a))return'do not leave enough daylight';
+ if(h>q.left(r.w))return'do not leave enough daylight';
  return null}
 /* what does not match, with a weight: lighter is closer */
 function misses(r,q){const h=hours(r,q.v),m=[];
  if(h>q.h)m.push([1+(h-q.h)/2,`Takes about ${hm(h)}, longer than you wanted.`]);
  if(r.g>q.g)m.push([3,`It is ${GR[r.g]}, one step above your level.`]);
  if(r.hut)m.push([3,'It starts at a mountain hut, so you need a night there.']);
- if(!q.A.includes(r.a))m.push([4,`It is in ${C.areas[r.a].name}, not in the area you chose.`]);
+ if(!q.A.includes(r.w))m.push([4,`It is in ${C.w[r.w].name}, not in the area you chose.`]);
  return m}
-function score(r,q){const w=q.w[r.a],h=hours(r,q.v);let s=3-(q.g-r.g)*1.5+h/q.h*3+(r.fix?1:0)-r.k*.3;if(w){if(w.gust>=50)s-=M.max(0,r.top-2000)/600;if(w.cloud>=80)s-=r.way;if(w.frz>r.top-300&&/S/.test(r.asp))s-=1;if(w.frz<2500&&/N/.test(r.asp)&&w.new72>=5)s+=.7}return s}
-function notes(r,q){const w=q.w[r.a],h=hours(r,q.v),n=[];
+function score(r,q){const w=q.w[r.w],h=hours(r,q.v);let s=3-(q.g-r.g)*1.5+h/q.h*3+(r.fix?1:0)-r.k*.3;if(w){if(w.gust>=50)s-=M.max(0,r.top-2000)/600;if(w.cloud>=80)s-=r.way;if(w.frz>r.top-300&&/S/.test(r.asp))s-=1;if(w.frz<2500&&/N/.test(r.asp)&&w.new72>=5)s+=.7}return s}
+function notes(r,q){const w=q.w[r.w],h=hours(r,q.v),n=[];
  if(r.t==='t')n.push(`About ${hm(h)} at your pace, with breaks. ${w?`Start by ${clock(q.today?w.set-1-h:M.min(w.set-1.5-h,11))}.`:'Start early.'} Getting to the start is extra.`);else n.push(`About ${hm(h)}, including lifts and stops.`);
  n.push(r.k?`Steepest part ${SLOPE[r.k]}, mostly facing ${ASP[r.asp]}.`:`No measured part over 30°, mostly facing ${ASP[r.asp]}.`);
  if(r.above)n.push('Steep slopes above the route can slide onto it.');
@@ -183,27 +185,27 @@ const openNote=a=>`<p>Check what is open first: <a class="tx1" href="${OPEN[a][1
 /* how good the day looks at a station: wind and cloud count against it, a little fresh snow for it */
 function day(w,t){if(!w)return 0;let s=0;s-=M.max(0,w.gust-30)/12;s-=w.cloud/40;s+=M.min(w.new72,30)/(t==='o'?12:20);if(w.hi>5)s-=1.5;return s}
 /* stations: one card for each ski area, never a single run */
-function stations(A,q){const t=q.t==='o'?'o':'p',G=M.min(q.g,2),L=Object.keys(C.areas).map(a=>{const R=C.routes.filter(r=>r.a===a&&r.t===t),w=q.w[a];let fit,no={};
+function stations(A,q){const t=q.t==='o'?'o':'p',G=M.min(q.g,2),L=Object.keys(C.w).map(a=>{const R=C.routes.filter(r=>r.w===a&&r.t===t),w=q.w[a];let fit,no={};
   if(t==='o'){fit=R.filter(r=>r.g<=q.g&&!never(r,q));for(const r of R)if(!fit.includes(r)){const c=r.g>q.g?'are above your level':never(r,q);no[c]=(no[c]||0)+1}}else fit=R.filter(r=>CG[r.g]<=G);
   return{a,w,R,fit,no,own:A.includes(a),s:day(w,t)+(t==='p'?M.min(R.filter(r=>CG[r.g]===G).length,30)/15:M.min(fit.length,10)/4)}}).sort((x,y)=>y.own-x.own||y.s-x.s);
  return L.filter(x=>t==='p'||x.fit.length)}
 function station(x,q){const t=q.t==='o'?'o':'p',w=x.w,T=x.R.length?M.max(...x.R.map(r=>r.top)):0,B=x.R.length?M.min(...x.R.map(r=>r.bot)):0,n={};for(const r of x.R)n[r.g]=(n[r.g]||0)+1;const why=[];
  if(w){if(w.gust>=70)why.push(`Gusts up to ${w.gust} km/h. Upper lifts will probably close.`);else if(w.gust>=50)why.push(`Gusts up to ${w.gust} km/h. Some lifts may close.`);if(blind(w))why.push('Poor visibility is likely.');else if(w.cloud<35)why.push('Mostly clear, with good visibility.');if(w.new72>=10)why.push(`About ${w.new72} cm of new snow in 3 days.`);if(w.hi>5)why.push('Mild, so expect soft snow in the afternoon.')}else why.push('No weather loaded for this station.');
- return`<div class="r" data-k="s" data-a="${x.a}"><h3>${esc(C.areas[x.a].name)}</h3>${x.own?'':'<p><b>Not a full match:</b> it is not the area you chose.</p>'}<p class="f">${t==='p'?`${x.R.length} named pistes: ${['g','b','r','n'].filter(c=>n[c]).map(c=>RUNS(n[c],c)).join(', ')}.`:`${x.fit.length} of ${x.R.length} off-piste routes fit your level and the conditions.`}</p><p>From ${nf(T)} m down to ${nf(B)} m.</p><ul>${why.map(v=>`<li>${v}</li>`).join('')}</ul>${t==='o'&&Object.keys(x.no).length?`<details><summary>Why others were left out</summary><ul>${Object.entries(x.no).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<li>${n} ${k}</li>`).join('')}</ul></details>`:''}${openNote(x.a)}<a href="./?area=${x.a}#tab-${t}">Open on the map</a></div>`}
-function suggest(){const t=val('t'),d=+val('d'),dy=iso(dayAt(d)),all=Object.keys(C.areas),A=val('a')==='any'?all:[val('a')],w={};for(const a of all)w[a]=wx(a,dy);
+ return`<div class="r" data-k="s" data-a="${x.a}"><h3>${esc(C.w[x.a].name)}</h3>${x.own?'':'<p><b>Not a full match:</b> it is not the area you chose.</p>'}<p class="f">${t==='p'?`${x.R.length} named pistes: ${['g','b','r','n'].filter(c=>n[c]).map(c=>RUNS(n[c],c)).join(', ')}.`:`${x.fit.length} of ${x.R.length} off-piste routes fit your level and the conditions.`}</p><p>From ${nf(T)} m down to ${nf(B)} m.</p><ul>${why.map(v=>`<li>${v}</li>`).join('')}</ul>${t==='o'&&Object.keys(x.no).length?`<details><summary>Why others were left out</summary><ul>${Object.entries(x.no).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<li>${n} ${k}</li>`).join('')}</ul></details>`:''}${openNote(x.a)}<a href="./?area=${C.w[x.a].a}#tab-${t}${C.areas[C.w[x.a].a].z?'-'+x.a.slice(-1):''}">Open on the map</a></div>`}
+function suggest(){const t=val('t'),d=+val('d'),dy=iso(dayAt(d)),all=Object.keys(C.w),A=val('a')==='any'?all:[val('a')],w={};for(const a of all)w[a]=wx(a,dy);
  const now=new Date(),H=now.getHours()+now.getMinutes()/60,g=+val('g'),l=+val('l')||0,q={A,t,g,l,w,today:!d,v:+val('v'),h:t==='t'?+$('hrs').value+.25:10,ice:document.querySelector('[name=i]').checked,left:a=>d?99:(w[a]?.set??16.8)-1-H};
  const box=A.map(a=>wxBox(a,w[a])).join(''),many=A.length>1,head=`<h2>${t==='t'?'Suggestions':'Stations'} for ${d?dayAt(d).toLocaleDateString('en-GB',{weekday:'long'}):'today'}</h2>`;
  const P=(n,h)=>`<h3 style="margin-top:22px">${h}</h3>`+stations(A,{...q,t:'p'}).slice(0,n).map(x=>station(x,{...q,t:'p'})).join('');
  if(t==='p')return head+box+stations(A,q).map(x=>station(x,q)).join('');
  const stop=m=>head+`<div class="warn">${m}</div>`+box+P(9,'Stations for piste skiing instead');
- if(!l)return stop(`<b>Choose the avalanche level to see ${t==='t'?'ski tours':'stations for off-piste'}.</b> Read it in the ${A.map(a=>`<a href="${BUL[a][1]}">${BUL[a][0]}</a>`).filter((v,i,x)=>x.indexOf(v)===i).join(' or ')} bulletin. I do not guess it.`);
+ if(!l)return stop(`<b>Choose the avalanche level to see ${t==='t'?'ski tours':'stations for off-piste'}.</b> Read it in the ${A.map(a=>`<a href="${BUL[C.w[a].a][1]}">${BUL[C.w[a].a][0]}</a>`).filter((v,i,x)=>x.indexOf(v)===i).join(' or ')} bulletin. I do not guess it.`);
  if(!document.querySelector('[name=k]').checked)return stop('<b>Stay on open pistes.</b> Ski tours and off-piste need a transceiver, shovel and probe for each person, and practice using them. Tick that box if your group has them.');
  if(l>=5)return stop('<b>Level 5: no tours or off-piste.</b> Follow the local authorities’ advice. Pistes may be closed too.');
  const nw=M.max(0,...A.map(a=>w[a]?.new72||0)),fresh=nw>=20&&l<=2?`<div class="warn"><b>About ${nw} cm of snow fell in 3 days, but you chose up to level ${l}.</b> Check the bulletin again.</div>`:'',safe='<div class="warn"><b>These are ideas, not a sign that a route is safe.</b> The bulletin, the snow in front of you and your group decide. Turn back if anything looks wrong.</div>';
  if(t==='o'){const S=stations(A,q);return S.length?head+box+fresh+safe+S.map(x=>station(x,q)).join(''):stop('<b>No off-piste route suits these conditions.</b> Ski the open pistes, or choose another day.')}
- const ok=[],near=[],no={};let total=0;for(const r of C.routes)if(r.t==='t'){const own=A.includes(r.a),c=never(r,q);if(own)total++;if(c){if(own)no[c]=(no[c]||0)+1;continue}const m=misses(r,q);m.length?near.push([m.reduce((a,b)=>a+b[0],0)-score(r,q)/20,r,m]):ok.push(r)}
+ const ok=[],near=[],no={};let total=0;for(const r of C.routes)if(r.t==='t'){const own=A.includes(r.w),c=never(r,q);if(own)total++;if(c){if(own)no[c]=(no[c]||0)+1;continue}const m=misses(r,q);m.length?near.push([m.reduce((a,b)=>a+b[0],0)-score(r,q)/20,r,m]):ok.push(r)}
  ok.sort((x,y)=>score(y,q)-score(x,q));near.sort((x,y)=>x[0]-y[0]);const top=ok.slice(0,MIN),close=near.slice(0,MIN-top.length),rest=MIN-top.length-close.length,out=Object.values(no).reduce((a,b)=>a+b,0);
- const card=(r,m)=>`<div class="r" data-k="${m?'c':'f'}"><h3>${esc(r.n)}</h3><p class="f">${GR[r.g]}${r.rate&&r.a!=='serre'?' (SAC '+esc(r.rate)+')':''}${many||!A.includes(r.a)?', '+esc(C.areas[r.a].name):''}. ${nf(r.up)} m climb, ${(r.len/1000).toFixed(1)} km one way.</p><p>From ${esc(r.from_)}.</p>${m?`<p><b>Not a full match:</b> ${m.map(x=>`<span>${esc(x[1])}</span>`).join(' ')}</p>`:''}<p>${esc(r.txt)}</p><ul>${notes(r,q).map(n=>`<li>${n}</li>`).join('')}</ul><a href="${link(r)}">Open on the map</a></div>`;
+ const card=(r,m)=>`<div class="r" data-k="${m?'c':'f'}"><h3>${esc(r.n)}</h3><p class="f">${GR[r.g]}${r.rate&&r.a!=='serre'?' (SAC '+esc(r.rate)+')':''}${many||!A.includes(r.w)?', '+esc(C.w[r.w].name):''}. ${nf(r.up)} m climb, ${(r.len/1000).toFixed(1)} km one way.</p><p>From ${esc(r.from_)}.</p>${m?`<p><b>Not a full match:</b> ${m.map(x=>`<span>${esc(x[1])}</span>`).join(' ')}</p>`:''}<p>${esc(r.txt)}</p><ul>${notes(r,q).map(n=>`<li>${n}</li>`).join('')}</ul><a href="${link(r)}">Open on the map</a></div>`;
  const why=Object.entries(no).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<li>${n} ${k}</li>`).join('');
  return head+box+fresh+(top.length+close.length?safe:'<div class="warn"><b>No ski tour suits these conditions.</b> Ski the open pistes, or choose another day.</div>')
  +top.map(r=>card(r)).join('')+(close.length?`<h3 style="margin-top:22px">${top.length?'Close matches':'Closest matches'}</h3>`+close.map(x=>card(x[1],x[2])).join(''):'')+(rest>0?P(rest,'Stations for piste skiing instead'):'')
@@ -213,7 +215,7 @@ function suggest(){const t=val('t'),d=+val('d'),dy=iso(dayAt(d)),all=Object.keys
 const fix=(ms=20000)=>new Promise((y,n)=>navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>y(p.coords),n,{enableHighAccuracy:true,timeout:ms}):n({code:2}));
 const bad=e=>e?.code===1?'Location is blocked. On iPhone, open Settings, Privacy & Security, Location Services, Safari Websites and choose While Using the App.':'No GPS signal. Try again with a clear view of the sky.';
 function where(la,lo){let b=null;for(const[k,a]of Object.entries(C.areas)){const[s,w,n,e]=a.box,inn=la>=s&&la<=n&&lo>=w&&lo<=e,y=(s+n)/2,x=(w+e)/2,km=M.hypot((la-y)*111.2,(lo-x)*111.2*M.cos(y*M.PI/180));if(!b||inn&&!b.inn||(inn===b.inn&&km<b.km))b={k,km,inn,name:a.name}}return b}
-$('loc').onclick=async()=>{$('here').textContent='Finding you…';try{const p=await fix(),b=where(p.latitude,p.longitude);$('here').textContent=b.inn?`You are in ${b.name}.`:`You are not in one of these areas. The closest is ${b.name}, about ${nf(M.round(b.km/5)*5)} km away in a straight line.`;pickArea(b.k)}catch(e){$('here').textContent=bad(e)}};
+$('loc').onclick=async()=>{$('here').textContent='Finding you…';try{const p=await fix(),b=where(p.latitude,p.longitude);$('here').textContent=b.inn?`You are in ${b.name}.`:`You are not in one of these areas. The closest is ${b.name}, about ${nf(M.round(b.km/5)*5)} km away in a straight line.`;pickArea(b.k,b.inn?p.latitude:null,p.longitude)}catch(e){$('here').textContent=bad(e)}};
 const spot=async(n,ms)=>{const p=await fix(ms),la=p.latitude.toFixed(5),lo=p.longitude.toFixed(5),b=where(+la,+lo);return b.inn?new URL(`./?area=${b.k}#at=${la},${lo},${Date.now()},${encodeURIComponent(n)}`,location.href).href:`https://www.google.com/maps?q=${la},${lo}`};
 $('send').onclick=async()=>{const s=$('ss'),n=needName(s);if(!n)return;s.textContent='Finding you…';
  try{await shareLink(`${n} is here:`,await spot(n),s,'Done. Send a new link when you move.')}catch(e){s.textContent=e?.name==='AbortError'?'Not sent.':e?.code?bad(e):'The link could not be shared. Tap the button again.'}};
@@ -268,15 +270,15 @@ $('add').onclick=()=>{const t=$('paste').value.trim(),i=t.search(/#(at|did|add|t
 function routes(){const a=$('da').value,G={t:'Ski tours',o:'Off-piste',p:'Pistes'};$('dr').innerHTML=Object.entries(G).map(([t,n])=>`<optgroup label="${n}">${C.routes.filter(r=>r.a===a&&r.t===t).sort((x,y)=>x.n.localeCompare(y.n,'en',{numeric:true})).map(r=>`<option value="${esc(r.id)}">${esc(r.n)}</option>`).join('')}</optgroup>`).join('')}
 $('da').onchange=routes;
 $('did').onsubmit=e=>{e.preventDefault();const at=new Date($('dd').value+'T12:00').getTime();if(!isFinite(at)||$('dd').value>iso(new Date())){$('ds').textContent='Choose today or an earlier day.';return}set('sc-mine',JSON.stringify([...load('sc-mine',[]),{k:Date.now(),a:$('da').value,id:$('dr').value,at}]));$('ds').textContent='Added to your list.';people()};
-function pickArea(k){area=k;const i=document.querySelector(`#fa [value=${k}]`);if(i)i.checked=true;set('sc-area',k);form()}
+function pickArea(k,la,lo){area=k;const Z=Object.keys(C.w).filter(w=>C.w[w].a===k),far=w=>M.hypot(C.w[w].wx[0]-la,(C.w[w].wx[1]-lo)*.7);if(la!=null)Z.sort((a,b)=>far(a)-far(b));if(la!=null||!Z.includes(val('a'))){const i=document.querySelector(`#fa [value=${Z[0]}]`);if(i)i.checked=true}set('sc-area',k);form()}
 
 /* ---------- start ---------- */
 (async()=>{$('name').value=get('sc-name')||'';
  $('fd').innerHTML=[0,1,2].map(i=>`<label><input type="radio" name="d" value="${i}"${i?'':' checked'}><span>${i===0?'Today':i===1?'Tomorrow':dayAt(2).toLocaleDateString('en-GB',{weekday:'long'})}</span></label>`).join('');
- try{const r=await fetch('catalog.json');if(!r.ok)throw 0;const j=await r.json();if(document.readyState==='loading')await new Promise(y=>document.addEventListener('DOMContentLoaded',y));await window.agreed;C=j}catch{$('here').textContent='The route list did not load. Reload the page to try again.';show(PG[location.hash.slice(1)]?location.hash.slice(1):'map');return}
- $('fa').innerHTML=Object.entries(C.areas).map(([k,a])=>`<label><input type="radio" name="a" value="${k}"><span>${esc(a.name)}</span></label>`).join('')+'<label><input type="radio" name="a" value="any"><span>Any of these</span></label>';
+ try{const r=await fetch('catalog.json');if(!r.ok)throw 0;const j=await r.json();if(document.readyState==='loading')await new Promise(y=>document.addEventListener('DOMContentLoaded',y));await window.agreed;C=j;places()}catch{$('here').textContent='The route list did not load. Reload the page to try again.';show(PG[location.hash.slice(1)]?location.hash.slice(1):'map');return}
+ $('fa').innerHTML=Object.entries(C.w).map(([k,a])=>`<label><input type="radio" name="a" value="${k}"><span>${esc(a.name)}</span></label>`).join('')+'<label><input type="radio" name="a" value="any"><span>Any of these</span></label>';
  const s=get('sc-area');pickArea(Object.hasOwn(C.areas,s||'')?s:'serre');
- $('hrs').oninput=form;$('plan').onchange=e=>{if(e.target.name==='a'&&e.target.value!=='any')area=e.target.value;$('out').innerHTML='';form()};
+ $('hrs').oninput=form;$('plan').onchange=e=>{if(e.target.name==='a'&&e.target.value!=='any')area=C.w[e.target.value].a;$('out').innerHTML='';form()};
  $('da').innerHTML=Object.entries(C.areas).map(([k,a])=>`<option value="${k}">${esc(a.name)}</option>`).join('');$('da').value=area;routes();$('dd').value=$('dd').max=iso(new Date());
  route();setInterval(()=>{if(!$('friends').classList.contains('off')&&!$('friends').querySelector('.fr button:focus'))people()},6e4);
  let wait=weather();$('plan').onsubmit=async e=>{e.preventDefault();$('out').innerHTML='<p class="help">Checking the weather…</p>';if(!W)await wait;if(!W)await(wait=weather());$('out').innerHTML=suggest();$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};

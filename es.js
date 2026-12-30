@@ -1187,6 +1187,56 @@ The track is deleted from this phone.|El track se borra de este teléfono.
 The day was not removed.|El día no se ha quitado.
 This track has no part inside a ski area to send.|Este track no tiene ninguna parte dentro de una zona de esquí para enviar.
 It shows where they went that day, not a safe route.|Muestra por dónde fue ese día, no una ruta segura.
+Save the whole map (about 90 MB)|Guardar todo el mapa (unos 90 MB)
+The whole map is saved for offline use.|Todo el mapa está guardado para usar sin conexión.
+The overview, all pistes and routes, and the Titlis close-up are saved for offline use. Other close-ups are saved when you look at them.|La vista general, todas las pistas y rutas y el detalle de Titlis están guardados para usar sin conexión. Los demás detalles se guardan cuando los miras.
+Many high tours cross glaciers too.|Muchas travesías altas también cruzan glaciares.
+Around Andermatt, Grindelwald and Axalp, the lines come from OpenStreetMap, where volunteers mapped them.|Alrededor de Andermatt, Grindelwald y Axalp, las líneas vienen de OpenStreetMap, donde las trazaron voluntarios.
+One of the famous long descents from the Gemsstock, through the Guspis valley to Hospental.|Una de las famosas bajadas largas del Gemsstock, por el valle de Guspis hasta Hospental.
+A long, remote descent from the Gemsstock into the Unteralp valley.|Una bajada larga y remota del Gemsstock al valle de Unteralp.
+One of the best-known off-piste runs in central Switzerland, from the Gemsstock through the Felsental towards Andermatt.|Uno de los fuera de pista más conocidos del centro de Suiza, del Gemsstock por el Felsental hacia Andermatt.
+An ungroomed run below the Gurschenstock, on the Gemsstock.|Una bajada sin pisar bajo el Gurschenstock, en el Gemsstock.
+A short ungroomed run beside the Lutersee, in the lower part of the Gemsstock ski area.|Una bajada corta sin pisar junto al Lutersee, en la parte baja de la zona de esquí del Gemsstock.
+An ungroomed run on the Gütsch and Nätschen side of Andermatt.|Una bajada sin pisar en el lado de Gütsch y Nätschen, en Andermatt.
+The ungroomed valley run from Nätschen towards Andermatt.|La bajada al valle sin pisar, de Nätschen hacia Andermatt.
+Skiresort.info calls it a challenging end to the day.|Skiresort.info la describe como un final de día exigente.
+A short ungroomed mogul run, number 25 in OpenStreetMap, between Andermatt and the Oberalp Pass.|Una bajada corta de baches sin pisar, la número 25 en OpenStreetMap, entre Andermatt y el puerto de Oberalp.
+An ungroomed run between Andermatt and the Oberalp Pass.|Una bajada sin pisar entre Andermatt y el puerto de Oberalp.
+Run 14 on First, ungroomed.|La bajada 14 de First, sin pisar.
+The Jungfrau lifts list it with their ungroomed runs, and Skiresort.info calls it the hardest run there.|Los remontes de Jungfrau la incluyen entre sus bajadas sin pisar, y Skiresort.info la considera la más difícil de allí.
+A short ungroomed run on the north side of the Gummi, on Männlichen.|Una bajada corta sin pisar en la cara norte del Gummi, en Männlichen.
+The Jungfrau lifts list it with their ungroomed runs.|Los remontes de Jungfrau la incluyen entre sus bajadas sin pisar.
+An ungroomed variant on Männlichen, number 4b in OpenStreetMap.|Una variante sin pisar en Männlichen, la número 4b en OpenStreetMap.
+An ungroomed run in the small Axalp ski area above Lake Brienz.|Una bajada sin pisar en la pequeña estación de Axalp, sobre el lago de Brienz.
+High alpine ground with no patrol.|Terreno de alta montaña sin servicio de pistas.
+It can slide, and there are drops and possibly hidden crevasses near the way.|Puede haber aludes, y hay cortados y posiblemente grietas ocultas cerca del recorrido.
+Cloud makes it very hard to find.|Con nubes es muy difícil de encontrar.
+Go with a guide or someone who knows it.|Ve con un guía o con alguien que la conozca.
+It leaves the ski area for good.|Sale de la zona de esquí sin vuelta.
+Go on to Hospental and take the train or bus back.|Sigue hasta Hospental y vuelve en tren o autobús.
+The line comes from OpenStreetMap,|La línea viene de OpenStreetMap,
+where volunteers mapped it as an ungroomed freeride run.|donde voluntarios la trazaron como bajada freeride sin pisar.
+The line comes from OpenStreetMap, where volunteers mapped it as an ungroomed freeride run.|La línea viene de OpenStreetMap, donde voluntarios la trazaron como bajada freeride sin pisar.
+It is simplified, and nobody official checks it.|Está simplificada y nadie oficial la revisa.
+From the valley floor it is still a long, flat way out to Andermatt.|Desde el fondo del valle aún queda una salida larga y llana hasta Andermatt.
+Bergwelten advises it as a first run of the day, because it is easy to reach and soon tracked out.|Bergwelten la aconseja como primera bajada del día, porque es fácil llegar y pronto queda trillada.
+Ungroomed.|Sin pisar.
+Ask at the lift whether it is open and marked today.|Pregunta en el remonte si hoy está abierta y balizada.
+Gemsstock cable car|Teleférico del Gemsstock
+Gummi chair, Männlichen|Telesilla Gummi, Männlichen
+Axalp chairlifts|Telesillas de Axalp
+Gütsch, above Nätschen|Gütsch, sobre Nätschen
+Lutersee run|Bajada del Lutersee
+Ristis valley run|Bajada al valle de Ristis
+Schijenstock run|Bajada del Schijenstock
+Gurschenstock run|Bajada del Gurschenstock
+The Oberalp Pass road is closed in winter.|La carretera del puerto de Oberalp está cerrada en invierno.
+Park in Andermatt and take the train to the pass.|Aparca en Andermatt y sube al puerto en tren.
+Park at the Grindelwald Terminal and take the railway to the Jungfraujoch.|Aparca en la Terminal de Grindelwald y sube en tren al Jungfraujoch.
+My Switzerland, Gemsstock|My Switzerland, Gemsstock
+Andermatt, off-piste skiing|Andermatt, esquí fuera de pista
+Jungfrau, slope data|Jungfrau, datos de pistas
+Tällistock north summit|Cumbre norte del Tällistock
 Unnamed blue piste|Pista azul sin nombre
 Unnamed red piste|Pista roja sin nombre
 Unnamed black piste|Pista negra sin nombre
@@ -1276,4 +1326,8 @@ startSpanish(X,[
 [/^([\d,]+) m, (?:on|([\d.]+ k?m) from) ((?:(?!\. Set ).)+?)(\.?)$/,(m,a,d,n,p)=>`${a} m, ${d?`a ${d} de `:'en '}${t(n)}${p}`],[new RegExp('^Set '+AG+'\\.$'),(m,g)=>`Puesto ${ag(g)}.`],[/^(\d+) min$/,'$1 min'],[/^(\d+) of (\d+) pistes$/,'$1 de $2 pistas'],[/^(\d{1,2}) (\w{3,4}) (\d{4})(?:, (.+))?$/,(m,d,k,y,r)=>MO[k]?`${d} ${MO[k]} ${y}${r?', '+r:''}`:null],[/^(.+), (\d{1,2}) (\w{3,4}) (\d{4})( ✕|,)$/,(m,a,d,k,y,z)=>MO[k]?`${t(a)}, ${d} ${MO[k]} ${y}${z}`:null],[/^(\d{1,2}) (\w{3,4}) (\d{4}) ✕$/,(m,d,k,y)=>MO[k]?`${d} ${MO[k]} ${y} ✕`:null],
 [/^([\d.]+) km down, ([\d,]+) m drop(?:, (\d+) pistes?)?$/,(m,k,d,p)=>`${k} km de bajada, ${d} m de desnivel${p?`, ${p} ${p==='1'?'pista':'pistas'}`:''}`],[/^About ([\d.]+) km away from the mapped pistes\.$/,'Unos $1 km fuera de las pistas del mapa.'],[/^The GPS stopped (\d+) times?, so part of the day is missing\.$/,(m,n)=>`El GPS se detuvo ${n} ${n==='1'?'vez':'veces'}, así que falta parte del día.`],[/^All seasons: (\d+) days, ([\d.]+) km and ([\d,]+) m down\.$/,'Todas las temporadas: $1 días, $2 km y $3 m de bajada.'],[/^(.+)’s track is added\.$/,'Se ha añadido el track de $1.'],[/^(\S.{0,19}) skied (.+):$/,(m,a,b)=>`${a} ha esquiado ${t(b)}:`],
 [/^Your coordinates: (.+)$/,'Tus coordenadas: $1'],
+[/^Saving the whole map: (\d+)%\.$/,'Guardando todo el mapa: $1 %.'],[/^Keep the app open\.$/,'Deja la app abierta.'],[/^Stopped at (\d+)%\.$/,'Se ha parado en el $1 %.'],[/^Check your connection and the free space on your phone, then tap the button again\.$/,'Comprueba la conexión y el espacio libre del móvil, y toca otra vez el botón.'],
+[/^the start near (.+)$/,'el inicio cerca de $1'],[/^(.+) (valley|top|middle) station(\.?)$/,(m,a,k,p)=>`${{valley:'Estación inferior',top:'Estación superior',middle:'Estación intermedia'}[k]} de ${a}${p}`],[/^(.+) station(\.?)$/,'Estación de $1$2'],[/^(.+) ski area(\.?)$/,'Estación de esquí de $1$2'],[/^The line starts at about ([\d,]+) m and ends at about ([\d,]+) m\.$/,'La línea empieza a unos $1 m y termina a unos $2 m.'],
+[/^An official ski tour from (.+?) to (.+?)(?:, ([\d,]+ m))?\.$/,(m,a,b,h)=>`Travesía oficial desde ${ab(a)} hasta ${ab(b)}${h?', '+h:''}.`],
+[/^([^.:?!]+?) from ((?:(?! from )[^.:?!])+?)(?:, ([A-Z]+[+-]?), ([\d,]+) m up)?$/,(m,a,b,g,h)=>/^\d|^(About|Take|You|The|It|Get|Set|No|Added|Back) /.test(m)?null:`${a} desde ${ab(b)}${g?`, ${g}, ${h} m de subida`:''}`],
 ])})();

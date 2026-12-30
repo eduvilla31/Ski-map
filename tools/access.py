@@ -6,14 +6,14 @@ If there is none, no line is written and the app says so. Writes access.json for
 paths from Overture Maps, saved in access-roads.json.
 Run from the repo root: python3 tools/access.py (name areas to only print them)
 """
-import base64,heapq,json,math,os,sys
+import base64,glob,heapq,json,math,os,sys
 import numpy as np
 AREAS={'serre':'','zermatt':'areas/zermatt/','engelberg':'areas/engelberg/','formigal':'areas/formigal/'}
 STEP,JOIN,LIFT,TOUCH,MAXS=20,30,180,60,27
 class Dem:
     def __init__(s,b):
         s.g=[]
-        for n in('dem.json','dem-wide.json'):
+        for n in['dem.json',*[p[len(b):] for p in sorted(glob.glob(b+'*_*/dem.json'))],'dem-wide.json']:
             d=json.load(open(b+n));h=np.frombuffer(base64.b64decode(d['z']),'<u2').reshape(d['ny'],d['nx'])*d['step']+d['base']
             s.g.append((d.get('x0',0),d.get('z0',0),d['w']/(d['nx']-1),d['h']/(d['ny']-1),h,d['w'],d['h']))
     def at(s,x,z):
