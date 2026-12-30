@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xm1dh2SSawU4u4F5u096AN0cMrEJlFAUJHxSqoiZiCY=' 'sha256-pT32fZUvqSaEuRncoRKor04p66/DbxiiIpZ0432sq/0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://aws.slf.ch https://static.avalanche.report; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="lang.js"></script><title>Serre Chevalier ski map</title>
 <script>if(top===self)location.replace('./'+location.search+(location.hash||'#map'))</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +13,7 @@
 <meta name="apple-mobile-web-app-title" content="Ski map">
 <meta name="theme-color" content="#0d2136">
 <meta name="claude:search" content="An interactive 3D winter map of the Serre Chevalier ski area, in the style of FATMAP. Tilt and rotate the mountains, browse every piste, lift, 19 off-piste routes and 18 ski tours around Briançon, La Grave and the Clarée, switch on slope angles or estimated snow depth, read elevation profiles, see avalanche and cliff warnings along each route, and follow a run point by point. People can pin where they are and share it with their group. Snowy relief with a panel of route cards.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="font.css">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#101d2b);--ink:light-dark(#0d2136,#eaf2fa);--soft:light-dark(#e9f0f7,#1b2d40);--mute:light-dark(#4b6076,#a5b9cc);--line:light-dark(#cbd8e5,#30475d);--off:light-dark(#d1006c,#ff5cab);--act:#d1006c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}

@@ -1,6 +1,8 @@
 /* English is the original. In Spanish, text is replaced on its way to the screen from the lists in es.js, so the English source stays as it is. */
 const LANG=(()=>{try{const v=localStorage.getItem('sc-lang');if(v==='en'||v==='es')return v}catch{}return/^es\b/i.test(navigator.language||'')?'es':'en'})();
 document.documentElement.lang=LANG;let T=s=>s;
+/* refuse to run inside another website, which could trick people into tapping things */
+if(self!==top){let own=false;try{own=top.location.origin===location.origin}catch{}if(!own){document.documentElement.style.display='none';throw Error('framed')}}
 document.addEventListener('click',e=>{if(!e.target.closest?.('[data-lang]'))return;try{localStorage.setItem('sc-lang',LANG==='es'?'en':'es')}catch{}(parent!==self?parent:self).location.reload()});
 document.addEventListener('DOMContentLoaded',()=>{for(const b of document.querySelectorAll('[data-lang]')){b.translate=false;b.innerHTML=LANG==='es'?'Eng/<b>Esp</b>':'<b>Eng</b>/Esp';b.setAttribute('aria-label',LANG==='es'?'Eng/Esp, cambiar a inglés':'Eng/Esp, switch to Spanish')}});
 function startSpanish(X,R){const seen=new WeakMap,memo=new Map,miss=window.__miss=new Set;

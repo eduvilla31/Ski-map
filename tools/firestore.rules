@@ -1,18 +1,26 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // A box id is a long random secret that only friends have. Nobody can list the boxes.
-    // Everything inside is encrypted on the phone before it gets here.
-    match /box/{box}/items/{item} {
-      allow read, delete: if box.matches('^[0-9a-f]{32}$');
-      allow create, update: if box.matches('^[0-9a-f]{32}$')
-        && item.matches('^[0-9a-z]{1,16}$')
-        && request.resource.data.keys().hasOnly(['c', 'x'])
+    // Every phone signs in with its own anonymous account. Everything here is encrypted on the phone first.
+    function me(uid) { return request.auth != null && request.auth.uid == uid; }
+    function sealed(max, days) {
+      return request.resource.data.keys().hasOnly(['c', 'x'])
         && request.resource.data.keys().hasAll(['c', 'x'])
-        && request.resource.data.c is string && request.resource.data.c.size() < 8000
+        && request.resource.data.c is string && request.resource.data.c.size() < max
         && request.resource.data.x is timestamp
         && request.resource.data.x > request.time
-        && request.resource.data.x < request.time + duration.value(400, 'd');
+        && request.resource.data.x < request.time + duration.value(days, 'd');
+    }
+    // Only the owner can write. Friends read one thing at a time, by its long secret address. Nobody can list.
+    match /box/{uid}/{box}/{item} {
+      allow get: if request.auth != null && box.matches('^[0-9a-f]{32}$');
+      allow create, update: if me(uid) && box.matches('^[0-9a-f]{32}$') && item.matches('^[0-9a-z]{1,16}$') && sealed(8000, 400);
+      allow delete: if me(uid) || (request.auth != null && resource.data.x < request.time);
+    }
+    // Friend requests: one for each sender, under the sender's own name. Only the receiver can read them.
+    match /inbox/{uid}/{box}/{from} {
+      allow read, delete: if me(uid);
+      allow create, update: if me(from) && from != uid && box.matches('^[0-9a-f]{32}$') && sealed(1000, 31);
     }
   }
 }

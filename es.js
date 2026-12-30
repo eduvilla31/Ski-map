@@ -133,6 +133,10 @@ Copy the link|Copiar el enlace
 Link copied.|Enlace copiado.
 The link could not be copied.|No se ha podido copiar el enlace.
 Add friend|Añadir amigo
+Your friends connection has expired.|Tu conexión con amigos ha caducado.
+Add your friends again.|Vuelve a añadir a tus amigos.
+There is no connection right now.|Ahora no hay conexión.
+Try again with signal.|Vuelve a intentarlo con cobertura.
 Accept|Aceptar
 No, thanks|No, gracias
 That is your own link.|Ese es tu propio enlace.

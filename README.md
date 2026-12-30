@@ -22,15 +22,18 @@ This is off until `live-config.js` holds the settings of a Firebase project:
 
 1. Create a project at <https://console.firebase.google.com>, then a Firestore database in a European location, in production mode.
 2. Paste `tools/firestore.rules` into the database's **Rules** tab and publish it.
-3. Add a Web app in **Project settings** and put its `projectId` and `apiKey` in `live-config.js`: `const LIVE={projectId:'…',apiKey:'…'};`. These two are not secret. Never add a service account file.
+3. In **Authentication**, **Sign-in method**, switch on **Anonymous**.
+4. Add a Web app in **Project settings** and put its `projectId` and `apiKey` in `live-config.js`: `const LIVE={projectId:'…',apiKey:'…'};`. These two are not secret. Never add a service account file.
 
 **Adding a friend** works with a QR code or a link. It holds a public key, so it is safe to forward: whoever opens it can only ask, and the owner decides. After that the two phones share a small box that only they can open, which tells each where the other's private box is.
 
 **What friends see** is chosen by each person: where they are today, single routes from **Me**, and their season totals. Plans and a meeting point are sent when someone taps **Send to my friends**. The last spot is sent while the app is open; a locked phone cannot be followed. What arrived last stays on the phone, and changes made without signal are sent later.
 
-**Privacy.** Everything is encrypted on the phone and only friends have the keys. A location expires after 12 hours, and turning the switch off deletes it. Removing a friend moves the private box to a new place with a new key. A friend with a modified app could still damage the box or keep what they already received. An iPhone's Home Screen app and Safari keep separate lists of friends. Do not rely on this for rescue.
+**Privacy.** Everything is encrypted on the phone and only friends have the keys. A location expires after 12 hours, and turning the switch off deletes it. Removing a friend moves the private box to a new place with a new key. A removed friend may still keep what they already received. An iPhone's Home Screen app and Safari keep separate lists of friends. Do not rely on this for rescue.
 
-`qr-make.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) and `qr-read.js` is [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0).
+**Security.** Each phone signs in with an anonymous account, and the database rules let only that account write or delete under its name. Friend requests can be read only by the receiver and always show the sender's real account. Both pages carry a security policy: only the app's own files and the exact scripts in the pages can run, and they can only contact the services listed there. After editing a script inside `index.html` or `map.html`, run `python3 tools/csp.py`, or the page will not start. No system is impossible to break into: someone holding an unlocked phone, or the GitHub or Google account behind the app, can get past all of this.
+
+`qr-make.js` is [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT) and `qr-read.js` is [jsQR](https://github.com/cozmo/jsQR) (Apache-2.0). The font is [Overpass](https://github.com/RedHatOfficial/Overpass) (SIL Open Font License).
 
 ## Avalanche bulletins
 
@@ -84,7 +87,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-24`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-25`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise `area-3-` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ## Credits
 
