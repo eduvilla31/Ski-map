@@ -1,15 +1,17 @@
 import pickle,json,math,os,sys,struct,collections,numpy as np,re
 from rasterio.warp import transform
-H=os.path.dirname(os.path.abspath(__file__));R=6378137
+H=os.getcwd();R=6378137
 def geom(b):
     e='<' if b[0]==1 else '>';t,=struct.unpack(e+'I',b[1:5]);o=5
     if t==1:return [struct.unpack(e+'2d',b[5:21])]
     if t!=2:return None
     n,=struct.unpack(e+'I',b[5:9]);v=struct.unpack(e+f'{2*n}d',b[9:9+16*n]);return list(zip(v[::2],v[1::2]))
-D={k:pickle.load(open(f'{H}/{k}.pkl','rb')) for k in('land_use','infrastructure','land','division','segment')}
+PK=lambda k:f'{H}/rp/verbier-{dict(land_use="src-land_use",infrastructure="src-infrastructure",segment="rail").get(k,k)}.pkl' if sys.argv[1]=='verbier' else f'{H}/{k}.pkl'
+D={k:pickle.load(open(PK(k),'rb')) for k in('land_use','infrastructure','land','division','segment')}
 BORD=[(7.60,45.977),(7.6586,45.9766),(7.6765,45.9614),(7.694,45.954),(7.709,45.944),(7.708,45.9345),(7.725,45.932),(7.748,45.941),(7.79,45.934),(7.87,45.93)]
 def italy(lo,la):return la<np.interp(lo,[b[0] for b in BORD],[b[1] for b in BORD])
 CFG={'zermatt':dict(box=(7.59,45.85,7.83,46.06),skip=lambda lo,la:italy(lo,la) and lo>7.752,sec=lambda lo,la:'Cervinia & Valtournenche' if italy(lo,la) else 'Zermatt'),
+ 'verbier':dict(box=(7.17,46.03,7.42,46.20),skip=lambda lo,la:False,sec=lambda lo,la:'Bruson' if la<46.075 and lo<7.235 else 'Savoleyres & La Tzoumaz' if lo<7.262 and la>46.108 else 'Verbier & Mont-Fort' if lo<7.322 and la<46.128 and not(lo>7.29 and la>46.118) else 'Nendaz & Siviez' if lo<7.335 else 'Veysonnaz & Thyon'),
  'engelberg':dict(box=(8.33,46.745,8.48,46.86),skip=lambda lo,la:False,sec=lambda lo,la:'Brunni' if la>46.8215 else 'Titlis & Jochpass')}
 n=sys.argv[1];c=CFG[n];fr=json.load(open(f'{H}/out/{n}/frame.json'));w=json.load(open(f'{H}/out/{n}/dem-wide.json'));ck=math.cos(fr['lat']*math.pi/180)
 q=np.load(f'{H}/{n}-alti.npz');A=q['a'].astype(np.float32);bb=q['b'];gy,gx=np.gradient(A,10.);SL=np.degrees(np.arctan(np.hypot(gx,gy)))
@@ -100,7 +102,7 @@ for x in D['segment']:
         nm=(x['names'] or {}).get('primary');p=geom(x['geometry'])
         if nm and p and not c['skip'](*p[0]) and not any('is_disused' in (r['values'] or []) or 'is_abandoned' in (r['values'] or []) for r in x['rail_flags'] or []):rail[nm].append([loc(v) for v in p])
 print(n,'rail',{k:round(sum(map(L,v))) for k,v in rail.items()})
-TR={'zermatt':[('Zermatt–Sunnegga funicular','funicular',None),('Gornergrat railway','narrow_gauge',(7.7475,45.9820,7.7860,46.0245))],'engelberg':[('Engelberg–Gerschnialp funicular','funicular',(8.38,46.80,8.41,46.825))]}[n]
+TR={'zermatt':[('Zermatt–Sunnegga funicular','funicular',None),('Gornergrat railway','narrow_gauge',(7.7475,45.9820,7.7860,46.0245))],'engelberg':[('Engelberg–Gerschnialp funicular','funicular',(8.38,46.80,8.41,46.825))]}.get(n,[])
 for nm,cl,bx in TR:
     P=[]
     for x in D['segment']:
@@ -115,6 +117,7 @@ lab=[];X0,Z0=w['x0'],w['z0'];sz=w['w'];ok=lambda p:X0+800<p[0]<X0+sz-800 and Z0+
 for typ,mind,cap in(('peak',2300,40),('v',1500,22)):
     C=[]
     for x in D['land' if typ=='peak' else 'division']:
+        if not geom(x['geometry']):continue
         p=loc(geom(x['geometry'])[0]);nm=(x['names'] or {}).get('primary')
         if not ok(p) or not nm or(typ=='peak' and not x['elevation']):continue
         inn=0<p[0]<fr['w'] and 0<p[1]<fr['h']

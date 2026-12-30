@@ -6,7 +6,8 @@ Then from the repo root: python3 tools/roads.py <folder>
 import collections,concurrent.futures as cf,io,json,math,os,pickle,re,struct,sys,urllib.request
 R=6378137
 AREAS={'serre':('',718332.5,5618916.5,44.932,(6.20,44.70,6.85,45.18)),'zermatt':('areas/zermatt/',846028.130,5788365.379,45.975,(7.45,45.82,7.98,46.14)),
- 'engelberg':('areas/engelberg/',927291.358,5919252.373,46.8,(7.83,46.46,8.83,46.97)),'formigal':('areas/formigal/',-52876.75812680494,5285524.662727692,42.7805,(-0.68,42.60,-0.12,42.99))}
+ 'engelberg':('areas/engelberg/',927291.358,5919252.373,46.8,(7.83,46.46,8.83,46.97)),'verbier':('areas/verbier/',798160.7489877715,5812457.491341966,46.115,(7.02,45.93,7.57,46.30)),
+ 'formigal':('areas/formigal/',-52876.75812680494,5285524.662727692,42.7805,(-0.68,42.60,-0.12,42.99))}
 MAIN={'motorway','trunk','primary','secondary'};MINOR={'tertiary','unclassified','residential','living_street'}
 CHECK='Check that the road is open.'
 # where to leave the car when a tour starts at a lift, a hut or a road that snow can block: (lat, lon, how to go on)
@@ -23,6 +24,7 @@ BASE={'zermatt':{'*':TASCH,'Täsch hut':(46.06879,7.77502,'Park in Täsch. Snow 
   'Oberalppass':(46.6366,8.5936,'The Oberalp Pass road is closed in winter. Park in Andermatt and take the train to the pass.'),
   'Jungfraujoch':(46.6262,8.0186,'Park at the Grindelwald Terminal and take the railway to the Jungfraujoch.'),
   'Bannalp':FELL,'Rugisbalm cable car':METTLEN,'Eggen':METTLEN},
+ 'verbier':{'Col des Gentianes':(46.0796,7.2110,'Park at Le Châble, by the gondola to Verbier, and take the lifts to the Col des Gentianes.'),'Siviez':(46.13587,7.31673,'Park at Siviez, by the lifts.'),'the Bruson ski area':(46.0796,7.2110,'Park at Le Châble and take the gondola to Bruson, then the lifts.')},
  'formigal':{'Glera de Anayet, reached by the Anayet pistes':(42.77966,-0.41178,'Park at the Anayet car park and take the lifts.')},
  'serre':{'Les Granges de la Vallée Étroite':(45.05032,6.66964,'In winter, cars stop at Pian del Colle, above Bardonecchia in Italy. Walk or skin up the road from there. The col de l’Échelle road from Névache is closed in winter.'),
   'Valfroide, above Les Hières':(45.05685,6.3148,'Les Hières is the last village you can drive to in winter. Go on along the road to Valfroide from there.')}}

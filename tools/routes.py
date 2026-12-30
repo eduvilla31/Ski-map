@@ -1,5 +1,5 @@
 import os;exec(open('route.py').read())
-G0=json.load(open(f'/home/user/Ski-map/areas/{n}/geo.json'));PP=[f for f in G0['f'] if f['t']=='p' and f['g']!='y' and not f.get('u')];LL=[f for f in G0['f'] if f['t']=='l']
+G0=json.load(open(f'out/{n}/geo0.json' if n=='verbier' else f'/home/user/Ski-map/areas/{n}/geo.json'));PP=[f for f in G0['f'] if f['t']=='p' and f['g']!='y' and not f.get('u')];LL=[f for f in G0['f'] if f['t']=='l']
 def st(sub,top=True):
     f=[f for f in LL if sub in f['name']];assert f,sub;e=[tuple(q) for x in f for p in x['path'] for q in(p[0],p[-1])];return (max if top else min)(e,key=lambda q:at(A,[q])[0])
 def near(q):
@@ -30,6 +30,44 @@ if n=='zermatt':
     OF.append(feat('o','Lower Theodul glacier',th,df=(3,3),sec=M_,fix=1,lift='Theodulpass side of the glacier pistes',text='A quieter glacier descent from the Theodulpass area down the lower Theodul glacier, joining the Gorner glacier exit to Furi.',how='Leave the pistes near the Theodulpass and follow the lower Theodul glacier down to the Gorner glacier, then the gorge to Furi. Go with a mountain guide.',risk=GW+'The gorge at the end can be impassable, usually from the middle or end of April.',src=[['SAC, lower Theodul glacier',T[2968]['url_sac_en']],SE],pub='SAC grade PD+ for the way over the lower Theodul glacier.',line='<b>Official ski route line from swisstopo and SAC.</b> Crevasses change. Do not follow it by GPS alone. Go with a guide.'))
     TS=[(104,'Breithorn','Matterhorn Glacier Paradise'),(928,'Pollux','Matterhorn Glacier Paradise'),(933,'Castor','Matterhorn Glacier Paradise'),(393,'Monte Rosa hut','Rotenboden station'),(2950,'Pfulwe','Blauherd'),(385,'Schönbiel hut','Schwarzsee'),(2949,'Äbihorn','Schwarzsee'),(509,'Rothorn hut','Zermatt village'),(3007,'Mettelhorn','Zermatt village'),(3060,'Mont Durand (Arbenhorn)','Schönbiel hut'),(1462,'Signalkuppe','Monte Rosa hut'),(747,'Dufourspitze','Monte Rosa hut'),(2969,'Liskamm east summit','Monte Rosa hut'),(1419,'Alphubel','Täsch hut')]
     sec=lambda f:'From the lifts' if f in(104,928,933,393,2950,385,2949) else 'From the village' if f in(509,3007) else 'From huts'
+elif n=='verbier':
+    VF=['Verbier 4Vallées, freeriding','https://verbier4vallees.ch/en/experiences-in-verbier/freeriding'];MGL=['Verbier 4Vallées, Mont-Gelé','https://verbier4vallees.ch/en/experiences-in-verbier/freeriding/mont-gele'];CHT=['Verbier 4Vallées, Chassoure–Tortin','https://verbier4vallees.ch/en/experiences-in-verbier/freeriding/chassoure-tortin'];NG=['New Generation, Verbier off-piste guide','https://www.skinewgen.com/ski-blog/ski-resorts/verbier-off-piste-and-ski-touring-an-insiders-guide/']
+    WAY={x['sources'][0]['record_id'].split('@')[0]:x for x in D['land_use'] if x['sources']}
+    def way(ids):
+        """chain OpenStreetMap ways, given in order, whatever way round each was drawn"""
+        q=[]
+        for i in ids.split():
+            v=[loc(a) for a in geom(WAY['w'+i]['geometry'])]
+            if not q:q=v;first=1;continue
+            if first:
+                if min(math.dist(q[0],e) for e in(v[0],v[-1]))<min(math.dist(q[-1],e) for e in(v[0],v[-1])):q=q[::-1]
+                first=0
+            if math.dist(q[-1],v[-1])<math.dist(q[-1],v[0]):v=v[::-1]
+            g=math.dist(q[-1],v[0])
+            if g>30:print('GAP',i,round(g))
+            q+=v[1:] if g<3 else v
+        h=at(A,[q[0],q[-1]]);return q if h[0]>=h[1] else q[::-1]
+    MK='<b>Marked yellow itinerary.</b> The line is from OpenStreetMap and is simplified. Follow the markers on the ground, not this line. Itineraries are not groomed, and they are open mountain when they are closed.'
+    UN='<b>The line comes from OpenStreetMap,</b> where volunteers mapped it as an ungroomed freeride run. It is simplified, and nobody official checks it. Do not follow it by GPS alone.'
+    RK='When it is closed, treat it as open mountain with no avalanche protection. Snow, ice and rocks change it from day to day. Carry avalanche gear.';UK='Ungroomed. Ask at the lift whether it is open and marked today. When it is closed, treat it as open mountain with no avalanche protection. Carry avalanche gear.'
+    def run(ids,name,sec,lift,text,src,mk=1,df=(0,0)):
+        p=way(ids);OF.append(feat('o',name,p,df=df,sec=sec,fix=1,lift=lift,text=text,how=ends(p)+(' Check that it is open on the lift boards first, then follow the yellow markers.' if mk else ''),risk=RK if mk else UK,src=src,line=MK if mk else UN))
+    VM='Verbier & Mont-Fort';SL_='Savoleyres & La Tzoumaz';NS='Nendaz & Siviez';VT='Veysonnaz & Thyon';BR='Bruson'
+    run('911298245 1396458984 1391597414 683587714 180399396 158850886 158850887 215634360','Chassoure–Tortin',VM,'Chassoure, above Lac des Vaux','The famous mogul face above Tortin, steep from the first turn. It faces north and is often in the shade. The resort gives 33° as its steepest part and says it is for good skiers only.',[CHT,NG,OSMS])
+    run('257012966 31154045 257012968','Gentianes–Tortin',VM,'Col des Gentianes','The long itinerary from the Col des Gentianes down to Tortin, under the cable car.',[VF,NG,OSMS])
+    run('28235365 911298246 257012968','Mont-Gelé–Tortin',VM,'Mont-Gelé cable car','Also called La Grande Journée. It leaves the top of Mont-Gelé, which has no groomed piste at all, down the east side to Tortin. The resort gives 34° as the steepest part and says it is for good skiers only.',[MGL,VF,OSMS])
+    run('257012967','Mont-Gelé–La Chaux',VM,'Mont-Gelé cable car','The south side of Mont-Gelé, down to La Chaux and the Mont-Fort hut side. The resort gives 34° as the steepest part and says it is for good skiers only.',[MGL,VF,OSMS])
+    run('28769745 28769744 683589292 911298247 683589293 1361882108 1361882109 32887633 32887631 1443419404 1443419403 365353889 50413394 185444936 910556938 914821233 914821232 472460323','Vallon d’Arbi',SL_,'Attelas, on the way to Lac des Vaux','The quiet valley itinerary to La Tzoumaz, far from the lifts. It starts with a long traverse shared with Col des Mines.',[VF,NG,OSMS],1,(2,1))
+    run('28769745 28769744 683589292 53588953','Col des Mines',VM,'Attelas, on the way to Lac des Vaux','The sunny itinerary back towards Verbier. It shares the traverse with Vallon d’Arbi, then turns down the south-west side.',[VF,NG,OSMS],1,(1,0))
+    run('135754697','Creblet',VM,'Attelas','A short ungroomed run below the Attelas side of the ski area.',[OSMS],0)
+    run('93354319','Les Ottanes',BR,'La Pasay, Bruson','An ungroomed run on the quiet Bruson side, facing Verbier.',[OSMS],0)
+    run('255543781','Bruson itinerary',BR,'La Pasay, Bruson','An ungroomed run through the forest side of Bruson.',[OSMS],0)
+    run('255550466','Le Châble itinerary',BR,'Mayens de Bruson gondola','An ungroomed run from the Bruson side down to the valley at Le Châble. It is low, so it often has too little snow.',[OSMS],0,(1,1));OF[-1]['how']+=' It starts in the woods above Bruson village, away from the lifts and pistes. I found no mapped way to it, so ask at the lift.'
+    run('1375779129 1578280900','Jean Blanc',VT,'Greppon Blanc drag lifts','An ungroomed itinerary between the Greppon Blanc lifts and the Veysonnaz side.',[OSMS],0)
+    run('1392884242 1392884241 1392884239 1575067144 1392884238 1489155843 1392884224 1489155844 1396775979 1489155845 1396775984','L’Eteygeon',VT,'Greppon Blanc drag lifts','A long ungroomed run from the Greppon Blanc side down into the Val d’Hérémence. It ends far from the lifts, so plan the way back first.',[OSMS],0,(2,1));OF[-1]['how']+=' It ends in the Val d’Hérémence, far from any lift. Arrange a pick-up, and check that the road is open.'
+    TS=[(94,'Six Blanc','the Bruson ski area'),(937,'Les Louèrettes','Siviez'),(2166,'Le Métailler','Siviez'),(2544,'Bec de la Montau','Mayens des Plans'),(2574,'Les Louèrettes from Mayens des Plans','Mayens des Plans'),(2865,'Tête de la Payanne','Bruson'),(2903,'Rosablanche','Col des Gentianes'),(2908,'Le Métailler from Pralong','Pralong'),(2904,'Rosablanche, descent to Fionnay','Col des Gentianes'),(2907,'Le Métailler, descent to Pralong','Siviez')]
+    DOWN={2904:(1060,'Rosablanche'),2907:(1480,'Le Métailler')}
+    sec=lambda f:'Bruson & Val de Bagnes' if f in(94,2865,2904) else 'Siviez, Nendaz & Mont-Fort' if f in(937,2166,2903) else 'Hérémence & Val des Dix'
 else:
     B5=['Engelberg Tourism, Big 5','https://www.engelberg.ch/en/winter/ski-tours-freeride/'];MG=['Engelberg Mountain Guide','https://www.engelbergmountainguide.ch/en/winter-2/off-piste/the-big-5/'];BW=lambda i:['Bergwelten',f'https://www.bergwelten.com/t/s/{i}'];ND=['Nidwalden Tourism','https://www.nidwalden.com/de/tour/steinberg'];US=['Ultimate Ski','https://www.ultimate-ski.com/ski-resorts/switzerland/engelberg/ski-area/']
     px=lambda x,y:loc((8.345+x/1700*.13,46.825-y/1336*.07))
@@ -62,8 +100,12 @@ for i,name,frm in TS:
     r=T[i];p=tour(i);h=at(A,[p[0],p[-1]]);p=p if h[0]>h[1] else p[::-1]
     f=feat('t',name,p,df=(2 if gr(r['difficulty_en'])<2 else 3,min(3,1+gr(r['difficulty_en']))),sec=sec(i),fix=1,lift=frm,grade=gr(r['difficulty_en']),rating=r['difficulty_en'],climb=int(r['ascent_altitude'] or 0),src=[['SAC Route Portal',r['url_sac_en']]])
     fit=i!=2115
+    if n=='verbier':f['text_']=f"An official ski tour from {frm} to {name.split(' from ')[0]}"
     if not fit:f['climb']=840
     b=f['steep'];f['text']=f"An official ski tour from {frm} to {name}{', '+format(int(r['target_altitude']),',')+' m' if r['target_altitude'] else ''}. SAC grade {r['difficulty_en']}"+(f", about {r['ascent_time_label'].lstrip('0').replace(':00 h',' h').replace(':30 h','½ h')} up." if r['ascent_time_label'] and fit else '.')
+    if n=='verbier':
+        f['text']=f['text'].replace(f"An official ski tour from {frm} to {name}",f.pop('text_'))
+        if i in DOWN:f['climb']=DOWN[i][0];f['text']=f"An official ski descent from {DOWN[i][1]}. SAC grade {r['difficulty_en']}. You first climb the mountain from {frm}, about {DOWN[i][0]:,} m up."
     f['how']='Read the full description on the SAC Route Portal before you go. This map shows only the line.'
     k=[]
     if f.get('gla'):k.append(f"About {f['gla']/1000:.1f} km of the line is on glacier. Crevasses can be hidden: rope up and carry rescue gear.")

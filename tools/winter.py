@@ -35,7 +35,7 @@ def winter(x0,z0,w,h,tag,sat):
     sh=np.clip((lt-.42)/.42,0,1)[...,None]                             # 0 shade, 1 sun
     snow=np.array([158,181,218],np.float32)*(1-sh)+np.array([222,231,245],np.float32)*sh+fine[...,None]*.22
     g=blur(I[...,1]-(I[...,0]+I[...,2])/2,14/k)
-    line=2300 if n=='zermatt' else 1950
+    line=2300 if n=='zermatt' else 2150 if n=='verbier' else 1950
     dark=np.clip((104-lum)/26,0,1);tree=dark*np.clip((g+1)/5,0,1)*np.clip((line-E)/180,0,1)*(S>.6)
     dens=blur(tree,22/k);tree=np.clip(tree*np.clip(dens*3.2,0,1)+np.clip(dens-.45,0,1)*.5,0,1)[...,None]
     tc=np.array([44,66,68],np.float32)*(.8+.35*sh)+(lum-blur(lum,9/k))[...,None]*.75

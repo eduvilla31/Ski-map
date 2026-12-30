@@ -3,7 +3,8 @@ from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 R=6378137;H=os.path.dirname(os.path.abspath(__file__))
 A={'zermatt':dict(box=(7.60,45.90,7.83,46.05),peaks={'Matterhorn 4478':(45.9764,7.6586),'Dufourspitze 4634':(45.9369,7.8668)}),
-   'engelberg':dict(box=(8.33,46.74,8.48,46.86),peaks={'Titlis 3238':(46.7719,8.4378)})}
+   'engelberg':dict(box=(8.33,46.74,8.48,46.86),peaks={'Titlis 3238':(46.7719,8.4378)}),
+   'verbier':dict(box=(7.17,46.03,7.42,46.20),peaks={'Mont Fort 3329':(46.0806,7.3187),'Rosablanche 3336':(46.0725,7.3486)})}
 mx=lambda lo:lo*math.pi/180*R
 my=lambda la:R*math.log(math.tan(math.pi/4+la*math.pi/360))
 def tile(z,x,y):
@@ -23,7 +24,7 @@ def mosaic(z,X0,Y0,X1,Y1):
     return at
 def main():
   pass
-for n,a in ({} if __name__!="__main__" else A).items():
+for n,a in ({} if __name__!="__main__" else {k:v for k,v in A.items() if len(sys.argv)<2 or k==sys.argv[1]}).items():
     lo0,la0,lo1,la1=a['box'];lat=(la0+la1)/2;ck=math.cos(lat*math.pi/180);bx,by=mx(lo0),my(la1)
     cx,cy=mx((lo0+lo1)/2),(my(la0)+my(la1))/2;half=21000/ck;N=561
     X=np.linspace(cx-half,cx+half,N);Y=np.linspace(cy+half,cy-half,N)

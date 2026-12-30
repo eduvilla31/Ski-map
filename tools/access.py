@@ -8,7 +8,7 @@ Run from the repo root: python3 tools/access.py (name areas to only print them)
 """
 import base64,glob,heapq,json,math,os,sys
 import numpy as np
-AREAS={'serre':'','zermatt':'areas/zermatt/','engelberg':'areas/engelberg/','formigal':'areas/formigal/'}
+AREAS={'serre':'','zermatt':'areas/zermatt/','engelberg':'areas/engelberg/','formigal':'areas/formigal/','verbier':'areas/verbier/'}
 STEP,JOIN,LIFT,TOUCH,MAXS=20,30,180,60,27
 class Dem:
     def __init__(s,b):
@@ -187,6 +187,8 @@ def run(n,p,mode,skip=None):
     return{'l':f['id'],'q':[round(v) for v in q],'s':S}
 # where the published description names another lift than the shortest way
 PREFER={'engelberg-o-small-sulz':'Trübsee – Jochpass','zermatt-o-49-bielti':'Matterhorn Express 2','balme':'Vallons','grotte':'Vallons','prorel':'Prorel','engelberg-o-ristis-valley-run':'Luftseilbahn Engelberg-Ristis',**{'formigal-o-'+k:'Collado' for k in('garmo-la-mina','arrigal','chinepros','saleras')}}
+# finishes at a village, and starts that no lift or piste really leads to
+VILLAGE={'verbier-o-bruson-itinerary':'Bruson','verbier-o-le-chable-itinerary':'Le Châble'};NOIN={'verbier-o-le-chable-itinerary'}
 def town(n,p,skip):
     """Closest village you can reach on pistes alone."""
     T=[l for f in('geo.json','geo-wide.json') for l in json.load(open(AREAS[n.area]+f))['lab'] if not l.get('e')]
@@ -244,8 +246,11 @@ if __name__=='__main__':
                 if A['out'] and t:A['out']['t']=t
                 v=[l['n'] for F in('geo.json','geo-wide.json') for l in json.load(open(AREAS[area]+F))['lab'] if not l.get('e') and math.dist(l['p'],e)<700]
                 if not A['out'] and v:A['out']={'v':v[0],'s':[]}
+            if f['id'] in VILLAGE:
+                A['out']={'v':VILLAGE[f['id']],'s':[]}
+            if f['id'] in NOIN:A['in']=None
             for m in('in','out'):
-                if A[m] is None:del A[m]
+                if A.get(m,0) is None:del A[m]
                 for x in A.get(m,{}).get('s',()):
                     if x['r']=='open' and x['s']>30:print('STEEP',f['id'],m,x['s'])
             OUT[f['id']]=A

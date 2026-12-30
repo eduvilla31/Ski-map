@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QTuPaePW6jSPlhO3L5r0QYN1vQY49CnmcV00Nxsq2Tk=' 'sha256-+LeV6wgSN6WCYM+4OK0meGqMxD/o+YBV1qGGctEDB9g='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-QTuPaePW6jSPlhO3L5r0QYN1vQY49CnmcV00Nxsq2Tk=' 'sha256-6tSCASqyBxI008QMAEWEu2AFlxFcaUuy24Vi/psEvLw='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://firestore.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="lang.js"></script><title>Ski map</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-512.png">
@@ -77,7 +77,7 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 <button class="big" id="sg">Suggest a route</button></form>
 <div id="out" aria-live="polite"></div>
 
-<p class="help" style="margin-top:30px">Personal planning tool, not a safety forecast. Weather: <a href="https://open-meteo.com/">Open-Meteo</a>. Map data credits are on each map. <a href="#terms">Disclaimer</a></p>
+<p class="help" style="margin-top:30px">Personal planning tool, not a safety forecast. Weather: <a href="https://www.meteoswiss.admin.ch/">MeteoSwiss</a> and <a href="https://open-meteo.com/">Open-Meteo</a>. Map data credits are on each map. <a href="#terms">Disclaimer</a></p>
 </div></main>
 <main class="pg off" id="friends"><div class="in">
 <button class="lang" data-lang></button><h1>Friends</h1>
@@ -121,8 +121,8 @@ details{margin-top:14px;font-size:15px}summary{cursor:pointer;font-weight:600;mi
 const $=i=>document.getElementById(i),M=Math,nf=n=>n.toLocaleString('en-GB'),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const get=k=>{try{return localStorage.getItem(k)}catch{return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const GR=['Easy','Moderate','Difficult','Severe'],SLOPE=['under 30°','30 to 35°','35 to 40°','40 to 45°','over 45°'],ASP={N:'north',NE:'north-east',E:'east',SE:'south-east',S:'south',SW:'south-west',W:'west',NW:'north-west'};
-const BUL={serre:['Météo-France','https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche'],zermatt:['SLF','https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'],engelberg:['SLF','https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'],formigal:['AEMET','https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_Pirineo_Nav_Ara.pdf']};
-const OPEN={serre:['Serre Chevalier','https://www.serre-chevalier.com/en/ski-area/ski-area-map'],zermatt:['Matterhorn Paradise','https://www.matterhornparadise.ch/'],engelberg0:['Titlis','https://www.titlis.ch/'],engelberg1:['Andermatt','https://andermatt-swissalps.ch/en/ski'],engelberg2:['Jungfrau','https://www.jungfrau.ch/en-gb/live/slope-data'],engelberg3:['Meiringen-Hasliberg','https://www.meiringen-hasliberg.ch/'],formigal:['Formigal','https://www.aramon.com/en/formigal']};
+const BUL={serre:['Météo-France','https://meteofrance.com/meteo-montagne/alpes-du-sud/risques-avalanche'],zermatt:['SLF','https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'],engelberg:['SLF','https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'],verbier:['SLF','https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/'],formigal:['AEMET','https://www.aemet.es/documentos/es/eltiempo/prediccion/montana/boletin_peligro_aludes/BPA_Pirineo_Nav_Ara.pdf']};
+const OPEN={serre:['Serre Chevalier','https://www.serre-chevalier.com/en/ski-area/ski-area-map'],zermatt:['Matterhorn Paradise','https://www.matterhornparadise.ch/'],engelberg0:['Titlis','https://www.titlis.ch/'],engelberg1:['Andermatt','https://andermatt-swissalps.ch/en/ski'],engelberg2:['Jungfrau','https://www.jungfrau.ch/en-gb/live/slope-data'],engelberg3:['Meiringen-Hasliberg','https://www.meiringen-hasliberg.ch/'],verbier:['Verbier 4Vallées','https://verbier4vallees.ch/en/ski-resort/4-vallees'],formigal:['Formigal','https://www.aramon.com/en/formigal']};
 let C=null,W=null,area='serre';
 const val=n=>document.querySelector(`#plan [name=${n}]:checked`)?.value;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -144,7 +144,7 @@ async function weather(){const K=Object.keys(C.w),p=i=>K.map(k=>C.w[k].wx[i]).jo
 function wx(a,day){const w=W?.a?.[a];if(!w)return null;const H=w.h,i0=H.time.indexOf(day+'T08:00'),n=w.d.time.indexOf(day);if(i0<0||n<0)return null;const s=k=>H[k].slice(i0,i0+9).map(v=>+v||0),mx=v=>M.max(...v),sum=v=>v.reduce((p,q)=>p+q,0),hr=t=>+t.slice(11,13)+t.slice(14,16)/60;
  return{gust:M.round(mx(s('wind_gusts_10m'))),cloud:M.round(sum(s('cloud_cover'))/9),snow:M.round(sum(s('snowfall'))),new72:M.round(sum(H.snowfall.slice(M.max(0,i0-72),i0).map(v=>+v||0))),lo:M.round(M.min(...s('temperature_2m'))),hi:M.round(mx(s('temperature_2m'))),frz:M.round(mx(s('freezing_level_height'))/100)*100,set:hr(w.d.sunset[n])}}
 const blind=w=>w&&(w.cloud>=80||w.snow>=5);
-const BFX={serre:'serre-chevalier',zermatt:'zermatt',engelberg0:'engelberg',engelberg1:'andermatt-oberalp-sedrun',engelberg2:'jungfrau-grindelwald-wengen',engelberg3:'meiringen-hasliberg',formigal:'formigal'},bfx=a=>BFX[a]?`<a href="https://www.bergfex.com/${BFX[a]}/wetter/berg/">Compare with bergfex</a>`:'';
+const BFX={serre:'serre-chevalier',zermatt:'zermatt',engelberg0:'engelberg',engelberg1:'andermatt-oberalp-sedrun',engelberg2:'jungfrau-grindelwald-wengen',engelberg3:'meiringen-hasliberg',verbier:'verbier',formigal:'formigal'},bfx=a=>BFX[a]?`<a href="https://www.bergfex.com/${BFX[a]}/wetter/berg/">Compare with bergfex</a>`:'';
 function wxBox(a,w){const n=C.w[a];if(!w)return`<div class="wx"><b>${esc(n.name)}: no weather loaded.</b> The suggestions below ignore the weather. Check a mountain forecast yourself. ${bfx(a)}</div>`;
  return`<div class="wx"><b>${esc(n.name)} at ${nf(n.wx[2])} m, 8:00 to 16:00</b><br>${w.lo} to ${w.hi} °C, gusts up to ${w.gust} km/h, ${w.cloud<35?'mostly clear':w.cloud<80?'some cloud':'mostly cloudy'}${w.snow?`, about ${w.snow} cm of new snow`:''}. ${w.new72} cm fell in the 3 days before. Freezing level up to ${nf(w.frz)} m. Sunset ${clock(w.set)}. ${bfx(a)}</div>`}
 

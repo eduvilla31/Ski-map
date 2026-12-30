@@ -3,6 +3,7 @@
 `index.html` opens on the map and has four pages: **Plan** suggests ski tours, or a ski station for pistes and off-piste, from your level, time, avalanche level, gear and the weather. **Map** is the 3D winter map with GPS (`map.html`, kept open in a frame). **Friends** can send your spot as a link or a plain SMS (no data needed) and lists people whose links you opened, where they are and what they did. **Me** tracks your day with GPS and lists your days, pistes and routes. It all stays on your phone unless you send a link or switch on live sharing. The button at the top changes between English and Spanish. Areas:
 
 - **Serre Chevalier:** pistes, lifts, off-piste routes, ski tours, and cliff and avalanche warnings.
+- **Verbier & 4 Vallées:** the same as Zermatt. All off-piste lines come from OpenStreetMap, and six are the resort's marked yellow itineraries.
 - **Zermatt & Cervinia** and **Engelberg, Andermatt & Grindelwald:** pistes, lifts, off-piste routes, official ski touring lines, slope angles and cliffs. No snow depth. The Titlis off-piste lines were drawn from published descriptions, not from a mapped source. Galtiberg is listed without a line.
 - **Formigal:** pistes, lifts, freeride runs and ski tours from OpenStreetMap, slope angles and cliffs. The tour grades are estimates, not official ones. No snow depth.
 
@@ -87,7 +88,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-29`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-30`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ### One map of Europe
 
@@ -107,9 +108,10 @@ To add an area: make its files with the scripts in `tools/`, add it to `AREAS`, 
 - Forest and water on the ground of Europe: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium ([CC BY 4.0](https://esa-worldcover.org/))
 - Names and places of ski resorts: OpenStreetMap, through [Overture Maps Foundation](https://overturemaps.org/) (ODbL)
 - Route information and recorded GPS tracks: [Camptocamp](https://www.camptocamp.org/) contributors, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
-- Zermatt, Engelberg and Formigal pistes, lifts and names, and Formigal ski tours: [Overture Maps Foundation](https://overturemaps.org/), from OpenStreetMap data (ODbL)
-- Zermatt and Engelberg terrain and imagery: © [swisstopo](https://www.swisstopo.admin.ch/)
-- Zermatt and Engelberg ski touring lines and grades: © swisstopo and the [Swiss Alpine Club SAC](https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/)
+- Zermatt, Engelberg, Verbier and Formigal pistes, lifts and names, and Formigal ski tours: [Overture Maps Foundation](https://overturemaps.org/), from OpenStreetMap data (ODbL)
+- Zermatt, Engelberg and Verbier terrain and imagery: © [swisstopo](https://www.swisstopo.admin.ch/)
+- Zermatt, Engelberg and Verbier ski touring lines and grades: © swisstopo and the [Swiss Alpine Club SAC](https://www.sac-cas.ch/en/huts-and-tours/sac-route-portal/)
 - Formigal terrain and summer photos: MDT05 and PNOA, [IGN España](https://www.ign.es/) (CC BY 4.0). French side: Copernicus DEM GLO-30 and Sentinel-2 imagery (contains modified Copernicus data 2024)
 - Avalanche bulletins: [SLF](https://www.slf.ch/) (Switzerland), [Météo-France](https://meteofrance.com/meteo-montagne), [Aludes Aragón](https://aludes.aragon.es/) and [AINEVA](https://bollettini.aineva.it/), the last three through the shared feed of [avalanche.report](https://avalanche.report/). Region borders: [EAWS](https://gitlab.com/eaws/eaws-regions)
-- Weather: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). `wx.js` turns its numbers into a short text and links to the [bergfex](https://www.bergfex.com/) forecast. No bergfex content is copied
+- Weather in the Swiss areas: [MeteoSwiss](https://www.meteoswiss.admin.ch/) local forecast, open data. The phone reads it straight from data.geo.admin.ch
+- Weather everywhere else, plus wind, sun and freezing level: [Open-Meteo](https://open-meteo.com/) (CC BY 4.0). `wx.js` turns its numbers into a short text and links to the [bergfex](https://www.bergfex.com/) forecast. No bergfex content is copied

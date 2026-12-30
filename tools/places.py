@@ -2,11 +2,11 @@
 usage: places.py <resorts.pkl>"""
 import json,math,pickle,re,sys,pathlib,unicodedata
 R=pathlib.Path(__file__).resolve().parent.parent;c=json.load(open(R/'catalog.json'));P=[]
-AK={'serre':'Briançon Monêtier Villeneuve Chantemerle Serre Che','zermatt':'Matterhorn Cervino Valtournenche','engelberg':'Titlis','formigal':'Aragon Panticosa'}
+AK={'serre':'Briançon Monêtier Villeneuve Chantemerle Serre Che','zermatt':'Matterhorn Cervino Valtournenche','engelberg':'Titlis','formigal':'Aragon Panticosa','verbier':'Nendaz Veysonnaz Thyon Bruson La Tzoumaz Siviez Savoleyres Mont Fort Four Valleys Quatre Vallees'}
 N={'engelberg':'Engelberg'}
-for k,a in c['areas'].items():P.append(dict(n=a['name'],k='a',a=k,la=a['wx'][0],lo=a['wx'][1],o=AK[k],**({'l':{'zermatt':'Zermatt','engelberg':'Engelberg & Andermatt'}[k]} if k in('zermatt','engelberg') else {})))
+for k,a in c['areas'].items():P.append(dict(n=a['name'],k='a',a=k,la=a['wx'][0],lo=a['wx'][1],o=AK[k],**({'l':{'zermatt':'Zermatt','engelberg':'Engelberg & Andermatt','verbier':'Verbier'}[k]} if k in('zermatt','engelberg','verbier') else {})))
 cosr=lambda la:math.cos(la*math.pi/180)
-F={'serre':(718332.5,5618916.5,44.932,''),'zermatt':(846028.130,5788365.379,45.975,'areas/zermatt/'),'engelberg':(927291.358,5919252.373,46.8,'areas/engelberg/'),'formigal':(-52876.758,5285524.6627,42.7805,'areas/formigal/')}
+F={'serre':(718332.5,5618916.5,44.932,''),'zermatt':(846028.130,5788365.379,45.975,'areas/zermatt/'),'engelberg':(927291.358,5919252.373,46.8,'areas/engelberg/'),'verbier':(798160.7489877715,5812457.491341966,46.115,'areas/verbier/'),'formigal':(-52876.758,5285524.6627,42.7805,'areas/formigal/')}
 SEC={}
 for k,(bx,by,lat,d) in F.items():
     ck=cosr(lat);L=json.load(open(R/d/'geo.json'))['f']+json.load(open(R/d/'geo-wide.json'))['f'];info={i['id']:i for i in json.load(open(R/'info.json'))} if k=='serre' else {}
@@ -45,7 +45,7 @@ if len(sys.argv)>1:
         l=re.sub(r"^(Estaci[oó]n?( de| d'| Invernal( de)?)*( ?[Ee]squ[ií])?( y Montaña)?( de| d')? ?|Domaine Skiable (de |du )?)(?=\S)",'',g['n'],flags=re.I)
         if l!=g['n'] and len(l)>3:g['l']=l
     # villages people search for whose ski area has another name in OpenStreetMap
-    for l in """Verbier 46.096 7.229|Sierra Nevada (Pradollano) 37.095 -3.398|Kitzbühel 47.446 12.392|Chamonix 45.924 6.87|St. Anton am Arlberg 47.128 10.264|Lech 47.208 10.142|Davos 46.8 9.83|Courchevel 45.415 6.634|Méribel 45.397 6.566|Val d’Isère 45.448 6.98|Morzine 46.179 6.709|Les Deux Alpes 45.007 6.122|La Grave 45.046 6.306|Courmayeur 45.797 6.969|St. Moritz 46.497 9.838|Wengen 46.605 7.922|Mürren 46.559 7.892|Crans-Montana 46.311 7.481|Nendaz 46.18 7.29|Obergurgl 46.87 11.027|Garmisch-Partenkirchen 47.49 11.09|Gstaad 46.475 7.286|Puerto de Navacerrada 40.79 -4.005|Boí Taüll 42.478 0.87""".split('|'):
+    for l in """Sierra Nevada (Pradollano) 37.095 -3.398|Kitzbühel 47.446 12.392|Chamonix 45.924 6.87|St. Anton am Arlberg 47.128 10.264|Lech 47.208 10.142|Davos 46.8 9.83|Courchevel 45.415 6.634|Méribel 45.397 6.566|Val d’Isère 45.448 6.98|Morzine 46.179 6.709|Les Deux Alpes 45.007 6.122|La Grave 45.046 6.306|Courmayeur 45.797 6.969|St. Moritz 46.497 9.838|Wengen 46.605 7.922|Mürren 46.559 7.892|Crans-Montana 46.311 7.481|Nendaz 46.18 7.29|Obergurgl 46.87 11.027|Garmisch-Partenkirchen 47.49 11.09|Gstaad 46.475 7.286|Puerto de Navacerrada 40.79 -4.005|Boí Taüll 42.478 0.87""".split('|'):
         n,la,lo=l.rsplit(' ',2);q=dict(n=n,k='r',la=float(la),lo=float(lo),r=9)
         if any(norm(g['n'])==norm(n) for g in G):continue
         near=[k for (k,s,t),v in SEC.items() if t=='p' for p in v if km((q['la'],q['lo']),p)<2.5]

@@ -1,5 +1,5 @@
 /* Me: tracks your day with GPS, matches it to the runs on the map and keeps it on this phone. */
-(()=>{const PJ={serre:[718332.5,5618916.5,44.932],zermatt:[846028.130,5788365.379,45.975],engelberg:[927291.358,5919252.373,46.8],formigal:[-52876.75812680494,5285524.662727692,42.7805]},RE=6378137;
+(()=>{const PJ={serre:[718332.5,5618916.5,44.932],zermatt:[846028.130,5788365.379,45.975],engelberg:[927291.358,5919252.373,46.8],verbier:[798160.7489877715,5812457.491341966,46.115],formigal:[-52876.75812680494,5285524.662727692,42.7805]},RE=6378137;
 const xz=(a,la,lo)=>{const[bx,by,l]=PJ[a],c=M.cos(l*M.PI/180);return[(lo*M.PI/180*RE-bx)*c,(by-M.log(M.tan(M.PI/4+la*M.PI/360))*RE)*c]};
 const gap=(p,q)=>M.hypot((p[0]-q[0])*111200,(p[1]-q[1])*111200*M.cos(p[0]*M.PI/180)),dur=s=>{const m=M.max(0,M.round(s/60));return m<60?m+' min':(m/60|0)+' h '+m%60+' min'};
 /* ---------- storage: tracks are too big for localStorage ---------- */

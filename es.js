@@ -433,6 +433,64 @@ for the Spanish side and|para el lado español y
 The one loaded here has expired, so every route is judged as if the level were 3 of 5.|El que hay cargado ha caducado, así que cada ruta se valora como si el nivel fuera 3 de 5.
 This map does not load the bulletin or snow depth here, so every route is judged as if the level were 3 of 5.|Este mapa no carga aquí el boletín ni el espesor de nieve, así que cada ruta se valora como si el nivel fuera 3 de 5.
 Much of this area is glacier, with crevasses beside the marked runs.|Gran parte de esta zona es glaciar, con grietas junto a los itinerarios balizados.
+Snow, ice and rocks change it from day to day.|La nieve, el hielo y las rocas lo cambian de un día a otro.
+Siviez, Nendaz & Mont-Fort|Siviez, Nendaz y Mont-Fort
+Hérémence & Val des Dix|Hérémence y Val des Dix
+Verbier & 4 Vallées|Verbier y 4 Vallées
+There are glaciers around Mont-Fort and Rosablanche, with crevasses beside the marked runs.|Hay glaciares alrededor de Mont-Fort y Rosablanche, con grietas junto a los itinerarios balizados.
+All of them are mapped in OpenStreetMap as ungroomed runs.|Todas figuran en OpenStreetMap como descensos sin pisar.
+Six are itineraries that the resort marks in yellow.|Seis son itinerarios que la estación baliza en amarillo.
+For the others I found no official page.|De las demás no encontré página oficial.
+Stairway to Heaven, the back of Mont-Fort and the Attelas couloirs.|Stairway to Heaven, la cara trasera de Mont-Fort y los corredores de Attelas.
+Marked yellow itinerary.|Itinerario amarillo balizado.
+Itineraries are not groomed, and they are open mountain when they are closed.|Los itinerarios no se pisan, y cuando están cerrados son montaña abierta.
+Carry avalanche gear.|Lleva equipo de avalanchas.
+The famous mogul face above Tortin, steep from the first turn.|La famosa pala de bañeras sobre Tortin, empinada desde el primer giro.
+It faces north and is often in the shade.|Mira al norte y suele estar a la sombra.
+The resort gives 33° as its steepest part and says it is for good skiers only.|La estación da 33° como parte más empinada y dice que es solo para buenos esquiadores.
+The resort gives 34° as the steepest part and says it is for good skiers only.|La estación da 34° como parte más empinada y dice que es solo para buenos esquiadores.
+The long itinerary from the Col des Gentianes down to Tortin, under the cable car.|El largo itinerario del Col des Gentianes a Tortin, bajo el teleférico.
+Also called La Grande Journée.|También se llama La Grande Journée.
+It leaves the top of Mont-Gelé, which has no groomed piste at all, down the east side to Tortin.|Sale de la cima de Mont-Gelé, donde no hay ninguna pista pisada, y baja por el lado este hasta Tortin.
+The south side of Mont-Gelé, down to La Chaux and the Mont-Fort hut side.|La cara sur de Mont-Gelé, hacia La Chaux y el lado del refugio Mont-Fort.
+The quiet valley itinerary to La Tzoumaz, far from the lifts.|El tranquilo itinerario del valle hasta La Tzoumaz, lejos de los remontes.
+It starts with a long traverse shared with Col des Mines.|Empieza con una larga travesía compartida con el Col des Mines.
+The sunny itinerary back towards Verbier.|El itinerario soleado de vuelta hacia Verbier.
+It shares the traverse with Vallon d’Arbi, then turns down the south-west side.|Comparte la travesía con el Vallon d’Arbi y luego baja por el lado suroeste.
+A short ungroomed run below the Attelas side of the ski area.|Un descenso corto sin pisar bajo el lado de Attelas.
+An ungroomed run on the quiet Bruson side, facing Verbier.|Un descenso sin pisar en el tranquilo lado de Bruson, frente a Verbier.
+An ungroomed run through the forest side of Bruson.|Un descenso sin pisar por la parte boscosa de Bruson.
+An ungroomed run from the Bruson side down to the valley at Le Châble.|Un descenso sin pisar del lado de Bruson al valle, en Le Châble.
+It is low, so it often has too little snow.|Está a poca altitud, así que a menudo le falta nieve.
+It starts in the woods above Bruson village, away from the lifts and pistes.|Empieza en el bosque sobre el pueblo de Bruson, lejos de remontes y pistas.
+I found no mapped way to it, so ask at the lift.|No encontré ningún acceso en el mapa, así que pregunta en el remonte.
+An ungroomed itinerary between the Greppon Blanc lifts and the Veysonnaz side.|Un itinerario sin pisar entre los remontes de Greppon Blanc y el lado de Veysonnaz.
+A long ungroomed run from the Greppon Blanc side down into the Val d’Hérémence.|Un descenso largo sin pisar del lado de Greppon Blanc al Val d’Hérémence.
+It ends far from the lifts, so plan the way back first.|Termina lejos de los remontes, así que planifica antes la vuelta.
+It ends in the Val d’Hérémence, far from any lift.|Termina en el Val d’Hérémence, lejos de cualquier remonte.
+Arrange a pick-up, and check that the road is open.|Organiza que te recojan y comprueba que la carretera esté abierta.
+Bruson itinerary|Itinerario de Bruson
+Le Châble itinerary|Itinerario de Le Châble
+Rosablanche, descent to Fionnay|Rosablanche, descenso a Fionnay
+Le Métailler, descent to Pralong|Le Métailler, descenso a Pralong
+Les Louèrettes from Mayens des Plans|Les Louèrettes desde Mayens des Plans
+Le Métailler from Pralong|Le Métailler desde Pralong
+Chassoure, above Lac des Vaux.|Chassoure, sobre el Lac des Vaux.
+Attelas, on the way to Lac des Vaux.|Attelas, camino del Lac des Vaux.
+Mont-Gelé cable car.|Teleférico de Mont-Gelé.
+Mayens de Bruson gondola.|Telecabina de Mayens de Bruson.
+Greppon Blanc drag lifts.|Telesquís de Greppon Blanc.
+the Bruson ski area|la zona de esquí de Bruson
+The Bruson ski area.|La zona de esquí de Bruson.
+Park at Siviez, by the lifts.|Aparca en Siviez, junto a los remontes.
+Park at Le Châble and take the gondola to Bruson, then the lifts.|Aparca en Le Châble, sube en telecabina a Bruson y sigue en los remontes.
+Park at Le Châble, by the gondola to Verbier, and take the lifts to the Col des Gentianes.|Aparca en Le Châble, junto a la telecabina de Verbier, y sube en los remontes al Col des Gentianes.
+An official ski descent from Rosablanche.|Un descenso oficial de esquí desde la Rosablanche.
+An official ski descent from Le Métailler.|Un descenso oficial de esquí desde Le Métailler.
+You first climb the mountain from Col des Gentianes, about 1,060 m up.|Primero subes la montaña desde el Col des Gentianes, unos 1.060 m de subida.
+You first climb the mountain from Siviez, about 1,480 m up.|Primero subes la montaña desde Siviez, unos 1.480 m de subida.
+Verbier 4Vallées, freeriding|Verbier 4Vallées, freeride
+New Generation, Verbier off-piste guide|New Generation, guía de fuera de pista de Verbier
 The top of Titlis is glacier, with crevasses beside the marked runs.|La parte alta del Titlis es glaciar, con grietas junto a los itinerarios balizados.
 These figures are out of date.|Estos datos están anticuados.
 Lowest concern first|Menor peligro primero

@@ -2,7 +2,7 @@
 import sys,re,json,pickle,math,heapq,numpy as np
 exec(open('vec.py').read().split("slug=lambda")[0])          # frame, terrain, helpers
 from PIL import Image,ImageDraw
-slug=lambda s:re.sub(r'[^a-z0-9]+','-',__import__('unicodedata').normalize('NFD',s.lower().replace('ß','ss')).encode('ascii','ignore').decode()).strip('-')
+slug=lambda s:re.sub(r'[^a-z0-9]+','-',__import__('unicodedata').normalize('NFD',(s.replace('–','-').replace('’','-') if n=='verbier' else s).lower().replace('ß','ss')).encode('ascii','ignore').decode()).strip('-')
 NY,NX=A.shape;ASPN=['N','NE','E','SE','S','SW','W','NW']
 asp_i=(np.round(np.degrees(np.arctan2(-gx,gy))%360/45)%8).astype(int)      # downhill direction
 # glacier mask on the raster
@@ -21,7 +21,7 @@ def rings(b):
             for _ in range(k):o=rd(o)
         return o
     rd(0);return out
-for x in pickle.load(open('glacier.pkl','rb')):
+for x in pickle.load(open(f'{n}-glacier.pkl' if os.path.exists(f'{n}-glacier.pkl') else 'glacier.pkl','rb')):
     try:R_=rings(x['geometry'])
     except Exception:continue
     for rs in R_:
@@ -30,7 +30,7 @@ for x in pickle.load(open('glacier.pkl','rb')):
 GL=np.asarray(gm);print(n,'glacier km2',round(GL.sum()/1e4,1))
 cliff=SL>=45
 def fromLV(p):lo,la=transform('EPSG:2056','EPSG:4326',[a[0] for a in p],[a[1] for a in p]);return [loc(q) for q in zip(lo,la)]
-T={r['fid']:r for r in pickle.load(open('tours.pkl','rb'))[n]}
+T={r['fid']:r for r in pickle.load(open(f'{n}-tours.pkl' if os.path.exists(f'{n}-tours.pkl') else 'tours.pkl','rb'))[n]}
 def tour(i):return max((fromLV(p) for p in T[i]['P']),key=L)
 OSM=collections.defaultdict(list);inb_=lambda x:c['box'][0]<x['bbox']['xmin'] and c['box'][2]>x['bbox']['xmax'] and c['box'][1]<x['bbox']['ymin'] and c['box'][3]>x['bbox']['ymax']
 for x in D['land_use']:
