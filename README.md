@@ -71,9 +71,9 @@ Each saved day has a timeline of its runs, lifts and climbs, the time spent on e
 
 1. Open the map's link in Safari.
 2. Tap Share, then **Add to Home Screen**.
-3. Open it once from the new icon while online, and leave it open until the map has loaded. The offline copy is about 10 MB, so use Wi-Fi if you can.
+3. Open it once from the new icon while online, and leave it open until the map has loaded. The map of Europe itself is about 3 MB.
 
-Zermatt, Engelberg and Formigal are saved separately, about 10 to 20 MB each. Open each one online and wait for "Saved for offline use". On the Engelberg, Andermatt & Grindelwald map, the close-up squares are saved when you look at them, or all at once with **Save the whole map** (about 90 MB). Summer photos are not saved.
+Each area with routes is saved when you go there, about 10 to 20 MB each. Go to each one online and wait for "Saved for offline use". Around Engelberg, Andermatt and Grindelwald, the close-up squares are saved when you look at them, or all at once with **Save all of this area** (about 90 MB). Summer photos are not saved.
 
 Offline, the map, routes, slope angles, cliffs and saved conditions still work. Live weather and the Summer (satellite) view need a connection.
 
@@ -87,19 +87,25 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-27`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-28`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
-### The big map
+### One map of Europe
 
-`areas/engelberg/` is one continuous map of about 69 x 40 km, from Grindelwald to Realp, Andermatt and Sedrun. It has a coarse overview (`dem-wide.json`, 75 m grid) and 13 close-up squares, the first in the folder itself and the others in folders named by column and row, such as `1_1`. The app loads the squares near the view and drops the rest. To grow the map, add squares and rebuild with `tools/bigalti.py`, `bigimg.py`, `bigrast.py` and `bigvec.py`, then `regions.py`, `roads.py`, `refs.py`, `access.py` and `catalog.py`.
+Everything is on one map. `map.html` draws it in one frame (Web Mercator, true to scale at 44.9° north) from coarse to fine:
 
-Ski tours there are swisstopo and SAC lines. Off-piste runs outside Titlis are only the ones OpenStreetMap has as ungroomed freeride runs. Every piste and route links to its source.
+1. **Ground of Europe** (`base/`, made by `tools/base.py` from Mapzen terrain and ESA WorldCover 2021): one overview file, then squares of level 7 for all land and level 9 for mountains. It is a drawing. It does not show today's snow.
+2. **Areas** (`AREAS` in `map.html`): Serre Chevalier in the main folder, the others in `areas/<name>/`. Each keeps its own files and coordinates and is moved into place when it loads. The Engelberg area has 13 close-up squares, the first in the folder itself and the others in folders named by column and row.
+3. **Places** (`places.json`, made by `tools/places.py`): areas, villages, towns, mountain ranges and about 1,100 other ski resorts from OpenStreetMap, which have no pistes or routes here yet. The search box uses this list.
+
+To add an area: make its files with the scripts in `tools/`, add it to `AREAS`, and run `tools/catalog.py` and `tools/places.py`. Links look like `./?area=zermatt#route-id`.
 
 ## Credits
 
 - Map data: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors
 - Slope maps and imagery: [IGN](https://www.ign.fr/)
 - Terrain elevation: [Mapzen](https://www.mapzen.com/) terrain tiles
+- Forest and water on the ground of Europe: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium ([CC BY 4.0](https://esa-worldcover.org/))
+- Names and places of ski resorts: OpenStreetMap, through [Overture Maps Foundation](https://overturemaps.org/) (ODbL)
 - Route information and recorded GPS tracks: [Camptocamp](https://www.camptocamp.org/) contributors, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Zermatt, Engelberg and Formigal pistes, lifts and names, and Formigal ski tours: [Overture Maps Foundation](https://overturemaps.org/), from OpenStreetMap data (ODbL)
 - Zermatt and Engelberg terrain and imagery: © [swisstopo](https://www.swisstopo.admin.ch/)

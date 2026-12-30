@@ -80,7 +80,7 @@ window.showFriendTrack=k=>{const i=k.indexOf('|'),d=load('sc-ftracks',[]).find(d
 let loaded=false;window.seasonNow=()=>{if(!C||!loaded)return null;const now=season(Date.now()),S=tot(days.filter(d=>season(d.at)===now),load('sc-mine',[]).filter(d=>own(d.a)&&byId(d.a,d.id)&&season(d.at)===now));return{d:S.days,km:+S.km.toFixed(1),dn:M.round(S.down),r:S.R.size}};
 window.dropFriendTracks=n=>set('sc-ftracks',JSON.stringify(load('sc-ftracks',[]).filter(d=>d.n!==n)));
 /* ---------- the map ---------- */
-let play=0;function see(t){shown=t;goTo(t.a,'');tell(true)}
+let play=0;function see(t){shown=t;goTo(null,'');tell(true)}
 const post=o=>$('map').firstChild?.contentWindow?.postMessage(o,location.origin);
 const segs=d=>thinSegs(d.P).map(s=>s.map(p=>[p[0],p[1]])),mine=()=>post({mine:routes.map(r=>({a:r.a,n:r.rt.n,segs:segs(r)}))}),KIND={o:'Off-piste',t:'Ski tour',p:'Piste'};
 function tell(fit){const p=rec?.P[rec.P.length-1],h=parseFloat(rec?.s?.km||0);post({rec:rec?{on:1,t:`${h.toFixed(1)} km`}:{on:0},at:p?{la:p[0],lo:p[1],at:p[3]*1000}:null,live:rec?thinSegs(rec.P.length>1500?thin(rec.P,4):rec.P).map(s=>s.map(p=>[p[0],p[1]])):null,trk:shown,fit:!!fit,play:!!(play&&fit&&shown)});document.body.classList.toggle('rec',!!rec)}

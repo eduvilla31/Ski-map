@@ -1134,6 +1134,50 @@ The route was not saved.|La ruta no se ha guardado.
 The route was not removed.|La ruta no se ha quitado.
 Remove this route?|¿Quitar esta ruta?
 Your blue dot appears when you are in this ski area.|Tu punto azul aparece cuando estás en esta zona de esquí.
+Ski map of Europe|Mapa de esquí de Europa
+Go to a place, piste or route|Ir a un lugar, pista o ruta
+Areas with pistes and routes|Zonas con pistas y rutas
+Other ski resorts in view|Otras estaciones a la vista
+Pistes, off-piste and ski tours|Pistas, fuera de pista y travesías
+Pistes and routes|Pistas y rutas
+Ski resort on the map|Estación en el mapa
+Ski resort, no pistes or routes here yet|Estación, aún sin pistas ni rutas aquí
+Mountain range|Cordillera
+Town|Ciudad
+Places|Lugares
+Did you mean|¿Querías decir…?
+Pistes, lifts and routes|Pistas, remontes y rutas
+Ski areas with routes|Zonas con rutas
+Other ski resorts|Otras estaciones
+Tap a place here or on the map to go there, or type its name above.|Toca un lugar aquí o en el mapa para ir, o escribe su nombre arriba.
+New areas are added little by little.|Iremos añadiendo zonas poco a poco.
+The ground is a drawing made from height and forest data.|El terreno es un dibujo hecho con datos de altura y de bosques.
+It does not show today’s snow.|No muestra la nieve de hoy.
+Resort names come from OpenStreetMap.|Los nombres de las estaciones vienen de OpenStreetMap.
+Still loading.|Aún está cargando.
+Try again in a moment.|Prueba en un momento.
+I can’t find that name.|No encuentro ese nombre.
+Try the resort or the village.|Prueba con la estación o el pueblo.
+Clear a filter.|Quita algún filtro.
+You are outside Europe, so I can’t show you on this map.|Estás fuera de Europa, así que no puedo mostrarte en este mapa.
+Show the whole area. Tap again to show all of Europe|Mostrar toda la zona. Toca otra vez para ver toda Europa
+This area did not load.|Esta zona no se ha cargado.
+Check your connection and try again.|Comprueba la conexión e inténtalo de nuevo.
+Save all of this area (about 90 MB)|Guardar toda esta zona (unos 90 MB)
+All of this area is saved for offline use.|Toda esta zona está guardada para usar sin conexión.
+Alps|Alpes
+Pyrenees|Pirineos
+Cantabrian Mountains|Cordillera Cantábrica
+Dolomites|Dolomitas
+Vosges|Vosgos
+Black Forest|Selva Negra
+Massif Central|Macizo Central
+Apennines|Apeninos
+Carpathians|Cárpatos
+Dinaric Alps|Alpes Dináricos
+Scandinavian Mountains|Montes Escandinavos
+Highlands|Tierras Altas
+Rila and Pirin|Rila y Pirin
 Your position is not exact.|Tu posición no es exacta.
 In the iPhone settings, turn on Precise Location for Safari Websites.|En los ajustes del iPhone, activa Ubicación exacta para los sitios web de Safari.
 Open my day|Abrir mi día
@@ -1326,7 +1370,7 @@ startSpanish(X,[
 [/^([\d,]+) m, (?:on|([\d.]+ k?m) from) ((?:(?!\. Set ).)+?)(\.?)$/,(m,a,d,n,p)=>`${a} m, ${d?`a ${d} de `:'en '}${t(n)}${p}`],[new RegExp('^Set '+AG+'\\.$'),(m,g)=>`Puesto ${ag(g)}.`],[/^(\d+) min$/,'$1 min'],[/^(\d+) of (\d+) pistes$/,'$1 de $2 pistas'],[/^(\d{1,2}) (\w{3,4}) (\d{4})(?:, (.+))?$/,(m,d,k,y,r)=>MO[k]?`${d} ${MO[k]} ${y}${r?', '+r:''}`:null],[/^(.+), (\d{1,2}) (\w{3,4}) (\d{4})( ✕|,)$/,(m,a,d,k,y,z)=>MO[k]?`${t(a)}, ${d} ${MO[k]} ${y}${z}`:null],[/^(\d{1,2}) (\w{3,4}) (\d{4}) ✕$/,(m,d,k,y)=>MO[k]?`${d} ${MO[k]} ${y} ✕`:null],
 [/^([\d.]+) km down, ([\d,]+) m drop(?:, (\d+) pistes?)?$/,(m,k,d,p)=>`${k} km de bajada, ${d} m de desnivel${p?`, ${p} ${p==='1'?'pista':'pistas'}`:''}`],[/^About ([\d.]+) km away from the mapped pistes\.$/,'Unos $1 km fuera de las pistas del mapa.'],[/^The GPS stopped (\d+) times?, so part of the day is missing\.$/,(m,n)=>`El GPS se detuvo ${n} ${n==='1'?'vez':'veces'}, así que falta parte del día.`],[/^All seasons: (\d+) days, ([\d.]+) km and ([\d,]+) m down\.$/,'Todas las temporadas: $1 días, $2 km y $3 m de bajada.'],[/^(.+)’s track is added\.$/,'Se ha añadido el track de $1.'],[/^(\S.{0,19}) skied (.+):$/,(m,a,b)=>`${a} ha esquiado ${t(b)}:`],
 [/^Your coordinates: (.+)$/,'Tus coordenadas: $1'],
-[/^Saving the whole map: (\d+)%\.$/,'Guardando todo el mapa: $1 %.'],[/^Keep the app open\.$/,'Deja la app abierta.'],[/^Stopped at (\d+)%\.$/,'Se ha parado en el $1 %.'],[/^Check your connection and the free space on your phone, then tap the button again\.$/,'Comprueba la conexión y el espacio libre del móvil, y toca otra vez el botón.'],
+[/^Saving this area: (\d+)%\.$/,'Guardando esta zona: $1 %.'],[/^([\d,]+ m, \d+ km) from (.+)$/,(m,a,b)=>`${a.replace(/,(?=\d)/g,'.')} de ${b}`],[/^Keep the app open\.$/,'Deja la app abierta.'],[/^Stopped at (\d+)%\.$/,'Se ha parado en el $1 %.'],[/^Check your connection and the free space on your phone, then tap the button again\.$/,'Comprueba la conexión y el espacio libre del móvil, y toca otra vez el botón.'],
 [/^the start near (.+)$/,'el inicio cerca de $1'],[/^(.+) (valley|top|middle) station(\.?)$/,(m,a,k,p)=>`${{valley:'Estación inferior',top:'Estación superior',middle:'Estación intermedia'}[k]} de ${a}${p}`],[/^(.+) station(\.?)$/,'Estación de $1$2'],[/^(.+) ski area(\.?)$/,'Estación de esquí de $1$2'],[/^The line starts at about ([\d,]+) m and ends at about ([\d,]+) m\.$/,'La línea empieza a unos $1 m y termina a unos $2 m.'],
 [/^An official ski tour from (.+?) to (.+?)(?:, ([\d,]+ m))?\.$/,(m,a,b,h)=>`Travesía oficial desde ${ab(a)} hasta ${ab(b)}${h?', '+h:''}.`],
 [/^([^.:?!]+?) from ((?:(?! from )[^.:?!])+?)(?:, ([A-Z]+[+-]?), ([\d,]+) m up)?$/,(m,a,b,g,h)=>/^\d|^(About|Take|You|The|It|Get|Set|No|Added|Back) /.test(m)?null:`${a} desde ${ab(b)}${g?`, ${g}, ${h} m de subida`:''}`],
