@@ -106,9 +106,66 @@ Speeds come from GPS and are estimates.|Las velocidades vienen del GPS y son est
 You can choose more than one.|Puedes elegir más de una opción.
 What to show|Qué mostrar
 ← Back to the list|← Volver a la lista
-My group|Mi grupo
-Make one group for the day.|Crea un grupo para el día.
-Friends join once with your invite link, and then you see their last spot, what they are doing and where to meet.|Tus amigos se unen una vez con tu enlace de invitación, y luego ves su última posición, qué están haciendo y dónde quedar.
+Add a friend|Añadir un amigo
+Have them scan me|Que me escaneen
+In this app, they tap Add a friend, then Scan their code.|En esta app, tocan Añadir un amigo y luego Escanear su código.
+Send as a link|Enviar como enlace
+Scan their code|Escanear su código
+Close|Cerrar
+Anyone with this code can ask to be your friend.|Cualquiera con este código puede pedirte amistad.
+You decide who to accept.|Tú decides a quién aceptas.
+Make a new code|Crear un código nuevo
+Make a new code? The old code and link stop working.|¿Crear un código nuevo? El código y el enlace antiguos dejan de funcionar.
+This is your new code.|Este es tu código nuevo.
+QR code to add you as a friend|Código QR para añadirte como amigo
+Point the camera at their code.|Apunta la cámara a su código.
+That is not a friend code from this app.|Ese no es un código de amigo de esta app.
+The camera is blocked.|La cámara está bloqueada.
+Allow it in the iPhone settings, or ask for the link instead.|Permítela en los ajustes del iPhone o pide el enlace.
+The camera did not start.|La cámara no se ha iniciado.
+Ask for the link instead.|Pide el enlace.
+You both choose what to share: where you are, your routes and your season.|Los dos elegís qué compartir: dónde estáis, vuestras rutas y vuestra temporada.
+Nothing is shared by itself.|Nada se comparte solo.
+Do you have this app on your Home Screen?|¿Tienes esta app en tu pantalla de inicio?
+It keeps its own list of friends.|Guarda su propia lista de amigos.
+Copy this link, open the app there, and paste it under Add from a link.|Copia este enlace, abre la app allí y pégalo en Añadir desde un enlace.
+Copy the link|Copiar el enlace
+Link copied.|Enlace copiado.
+The link could not be copied.|No se ha podido copiar el enlace.
+Add friend|Añadir amigo
+Accept|Aceptar
+No, thanks|No, gracias
+That is your own link.|Ese es tu propio enlace.
+Send it to a friend.|Envíaselo a un amigo.
+This friend link does not work.|Este enlace de amigo no funciona.
+This friend link does not work here.|Este enlace de amigo no funciona aquí.
+Ask for a new one.|Pide uno nuevo.
+Ask them to open the app.|Pídele que abra la app.
+Add me as a friend on the ski map:|Añádeme como amigo en el mapa de esquí:
+They appear here when they answer.|Aparecerá aquí cuando responda.
+Show them your code or send your link.|Enséñale tu código o envía tu enlace.
+Then you can see each other on the map and share your routes.|Así podréis veros en el mapa y compartir vuestras rutas.
+Share where I am today|Compartir dónde estoy hoy
+Show friends my season|Mostrar mi temporada a mis amigos
+Your friends no longer see your location.|Tus amigos ya no ven tu ubicación.
+Send to my friends|Enviar a mis amigos
+Sending to your friends…|Enviando a tus amigos…
+Open it on the map and tap Tell my friends I’m doing this.|Ábrela en el mapa y toca Decir a mis amigos que la hago.
+Tell my friends I’m doing this|Decir a mis amigos que la hago
+Your friends are different:|Tus amigos son distintos:
+Tap Add a friend.|Toca Añadir un amigo.
+Waiting for them to accept|Esperando a que acepte
+This season:|Esta temporada:
+Remove friend|Quitar amigo
+Share with friends|Compartir con amigos
+Shared with your friends.|Compartida con tus amigos.
+It is shared as soon as you add a friend.|Se compartirá en cuanto añadas un amigo.
+Your friends no longer see this route.|Tus amigos ya no ven esta ruta.
+The route was not shared.|La ruta no se ha compartido.
+Friends see only the ones you share.|Tus amigos solo ven las que compartes.
+This route is too long to share.|Esta ruta es demasiado larga para compartirla.
+You can share up to 30 routes.|Puedes compartir hasta 30 rutas.
+Stop sharing one first.|Deja de compartir una antes.
 Set a meeting point|Poner un punto de encuentro
 Meeting point|Punto de encuentro
 Tap the meeting point|Toca el punto de encuentro
@@ -119,9 +176,7 @@ Place|Lugar
 Time|Hora
 Name the place|Nombre del lugar
 Back around|De vuelta sobre las
-Send to my group|Enviar a mi grupo
 Choose a later time today.|Elige una hora más tarde de hoy.
-Share with my group today|Compartir hoy con mi grupo
 Sending your location…|Enviando tu ubicación…
 It updates while the app is open and stops by itself after 12 hours.|Se actualiza con la app abierta y se detiene sola después de 12 horas.
 Your location is off.|Tu ubicación está desactivada.
@@ -129,22 +184,13 @@ You can still see friends who share theirs.|Sigues viendo a los amigos que compa
 My plan|Mi plan
 I’m back|Ya he vuelto
 Off to ski a route?|¿Vas a hacer una ruta?
-Open it on the map and tap Tell my group I’m doing this.|Ábrela en el mapa y toca Decir a mi grupo que la hago.
-Tell my group I’m doing this|Decir a mi grupo que la hago
-Sending to your group…|Enviando a tu grupo…
 Not sent yet.|Aún no se ha enviado.
 It goes when you have signal.|Se enviará cuando tengas cobertura.
 Friends could not be updated.|No se han podido actualizar tus amigos.
 Showing what this phone last received.|Se muestra lo último que recibió este teléfono.
-Your location is removed from the group.|Tu ubicación se quita del grupo.
-No one is sharing yet.|Todavía no comparte nadie.
-Invite your friends and ask them to turn on Share with my group today.|Invita a tus amigos y pídeles que activen Compartir hoy con mi grupo.
 Location not shared|Ubicación no compartida
 End your route on the map first, then set the meeting point.|Termina antes tu ruta en el mapa y luego pon el punto de encuentro.
-Remove the meeting point for everyone?|¿Quitar el punto de encuentro para todos?
-Turn on Share with my group today if you want them to see you.|Activa Compartir hoy con mi grupo si quieres que te vean.
 No mobile data? Send your spot another way|¿Sin datos móviles? Envía tu posición de otra forma
-Your group is different:|Tu grupo es distinto:
 those pins update while that person has the app open.|esos pines se actualizan mientras esa persona tiene la app abierta.
 Grey pins are more than 20 minutes old.|Los pines grises tienen más de 20 minutos.
 Text my spot|Enviar mi posición por SMS
@@ -271,38 +317,24 @@ Tap the button again.|Vuelve a tocar el botón.
 Try again.|Vuelve a intentarlo.
 I can’t read that link.|No puedo leer ese enlace.
 Copy the whole link from the message and try again.|Copia el enlace completo del mensaje y vuelve a intentarlo.
-This invite link does not work here.|Este enlace de invitación no funciona aquí.
 See each other move on the map.|Veos moveros en el mapa.
-Create a group, then send the invite link to your friends.|Crea un grupo y envía el enlace de invitación a tus amigos.
 Nobody’s location is shared until they choose it.|No se comparte la ubicación de nadie hasta que esa persona lo decide.
-Create a group|Crear un grupo
 You are sharing your location.|Estás compartiendo tu ubicación.
 You are not sharing your location.|No estás compartiendo tu ubicación.
 You can still see friends who are.|Sigues viendo a los amigos que sí la comparten.
 It stops by itself after 12 hours.|Se detiene solo después de 12 horas.
 Share my location live|Compartir mi ubicación en directo
 Stop sharing|Dejar de compartir
-Invite a friend|Invitar a un amigo
-Leave the group|Salir del grupo
 Positions update only while the app is open on the screen.|Las posiciones se actualizan solo con la app abierta en pantalla.
 A locked phone sends nothing, so check the time next to a name.|Un teléfono bloqueado no envía nada: mira la hora junto a cada nombre.
 Do not rely on this for rescue.|No cuentes con esto para un rescate.
-Group created.|Grupo creado.
-Send the invite link to your friends.|Envía el enlace de invitación a tus amigos.
-You are already in this group.|Ya estás en este grupo.
-You stayed in your group.|Sigues en tu grupo.
-Leave your group and join this one?|¿Salir de tu grupo y unirte a este?
-Leave this group? You need a new invite link to come back.|¿Salir de este grupo? Necesitarás otro enlace de invitación para volver.
-You joined the group.|Te has unido al grupo.
 Tap Share my location live if you want them to see you.|Toca Compartir mi ubicación en directo si quieres que te vean.
-You left the group.|Has salido del grupo.
 You stopped sharing.|Has dejado de compartir.
 Your position is deleted.|Tu posición se ha borrado.
 Your last position will be deleted when you have signal.|Tu última posición se borrará cuando tengas cobertura.
 Your position was not sent.|No se ha enviado tu posición.
 Trying again.|Reintentando.
 Friends’ positions could not be updated.|No se han podido actualizar las posiciones de tus amigos.
-Join my ski group. Anyone with this link can see the group’s locations:|Únete a mi grupo de esquí. Cualquiera con este enlace puede ver las ubicaciones del grupo:
 Location is blocked.|La ubicación está bloqueada.
 On iPhone, open Settings, Privacy & Security, Location Services, Safari Websites and choose While Using the App.|En el iPhone, abre Ajustes, Privacidad y seguridad, Localización, Sitios web de Safari y elige Al usar la app.
 Then try again.|Después vuelve a intentarlo.
@@ -1141,7 +1173,7 @@ const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
 const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
-[/^You are about ([\d,]+) km from this map\.$/,(m,a)=>`Estás a unos ${a.replace(',','.')} km de este mapa.`],[/^(\d\d:\d\d)(?: (.+))?, ([\d.]+) km$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace('.',',')} km`],[/^(\d\d:\d\d)(?: (.+))?, ([\d,]+) m up$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace(',','.')} m de subida`],[/^top (\d+) km\/h$/,'máx. $1 km/h'],[/^([\d,]+) m up$/,(m,a)=>a.replace(',','.')+' m de subida'],[/^([\d,]+) m down$/,(m,a)=>a.replace(',','.')+' m de bajada'],[/^Stop, (\d\d:\d\d)$/,'Parar, $1'],[/^Avalanche level (\d) of 5 now$/,'Nivel de aludes $1 de 5 ahora'],[/^above ([\d,]+) m, (\d) below, in (.+)\.$/,(m,a,b,c)=>`por encima de ${a.replace(',','.')} m, ${b} por debajo, en ${c}.`],[/^above ([\d,]+) m, in (.+)\.$/,(m,a,c)=>`por encima de ${a.replace(',','.')} m, en ${c}.`],[/^in (.+)\.$/,'en $1.'],
+[/^(\d+) (days?)$/,(m,n,k)=>`${n} ${k==='day'?'día':'días'}`],[/^(.+) wants to be your friend$/,'$1 quiere ser tu amigo'],[/^Add (.+) as a friend\?$/,'¿Añadir a $1 como amigo?'],[/^(.+) is now your friend\.$/,'$1 ya es tu amigo.'],[/^(.+) is no longer in your friends\.$/,'$1 ya no está en tus amigos.'],[/^(.+) has to accept\.$/,'$1 tiene que aceptar.'],[/^(.+) is already on your list\.$/,'$1 ya está en tu lista.'],[/^Remove (.+) from your friends\? You no longer see each other\.$/,'¿Quitar a $1 de tus amigos? Dejaréis de veros.'],[/^You are about ([\d,]+) km from this map\.$/,(m,a)=>`Estás a unos ${a.replace(',','.')} km de este mapa.`],[/^(\d\d:\d\d)(?: (.+))?, ([\d.]+) km$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace('.',',')} km`],[/^(\d\d:\d\d)(?: (.+))?, ([\d,]+) m up$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace(',','.')} m de subida`],[/^top (\d+) km\/h$/,'máx. $1 km/h'],[/^([\d,]+) m up$/,(m,a)=>a.replace(',','.')+' m de subida'],[/^([\d,]+) m down$/,(m,a)=>a.replace(',','.')+' m de bajada'],[/^Stop, (\d\d:\d\d)$/,'Parar, $1'],[/^Avalanche level (\d) of 5 now$/,'Nivel de aludes $1 de 5 ahora'],[/^above ([\d,]+) m, (\d) below, in (.+)\.$/,(m,a,b,c)=>`por encima de ${a.replace(',','.')} m, ${b} por debajo, en ${c}.`],[/^above ([\d,]+) m, in (.+)\.$/,(m,a,c)=>`por encima de ${a.replace(',','.')} m, en ${c}.`],[/^in (.+)\.$/,'en $1.'],
 [/^Main problems: (.+)\.$/,(m,a)=>'Problemas principales: '+a.split(', ').map(p=>({'wind slabs':'placas de viento','old weak layers':'capas débiles persistentes','new snow':'nieve reciente','wet snow':'nieve húmeda','gliding snow':'deslizamientos basales'}[p]||p)).join(', ')+'.'],
 [/^Level (\d) in (.+)\.$/,'Nivel $1 en $2.'],[/^No bulletin loaded for (.+): routes there are judged as level 3\.$/,'Sin boletín cargado para $1: las rutas de allí se valoran con nivel 3.'],[/^Valid until (\d\d:\d\d) (today|tomorrow)\.$/,(m,a,b)=>`Válido hasta las ${a} de ${b==='today'?'hoy':'mañana'}.`],[/^Avalanche level (\d) of 5 today \((.+)\)\.$/,'Nivel de aludes $1 de 5 hoy ($2).'],
 [/^Meet at (\d\d:\d\d)(:.*)?$/,(m,h,x)=>'Quedamos a las '+h+(x||'')],[/^Set by (.+)\.$/,'Lo ha puesto $1.'],

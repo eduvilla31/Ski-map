@@ -1,17 +1,18 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // The group id is a long random secret from the invite link. Nobody can list groups.
-    match /groups/{group}/members/{member} {
-      allow read, delete: if group.matches('^[0-9a-f]{32}$');
-      allow create, update: if group.matches('^[0-9a-f]{32}$')
-        && member.matches('^[0-9a-f]{16}$')
+    // A box id is a long random secret that only friends have. Nobody can list the boxes.
+    // Everything inside is encrypted on the phone before it gets here.
+    match /box/{box}/items/{item} {
+      allow read, delete: if box.matches('^[0-9a-f]{32}$');
+      allow create, update: if box.matches('^[0-9a-f]{32}$')
+        && item.matches('^[0-9a-z]{1,16}$')
         && request.resource.data.keys().hasOnly(['c', 'x'])
         && request.resource.data.keys().hasAll(['c', 'x'])
-        && request.resource.data.c is string && request.resource.data.c.size() < 1200
+        && request.resource.data.c is string && request.resource.data.c.size() < 8000
         && request.resource.data.x is timestamp
         && request.resource.data.x > request.time
-        && request.resource.data.x < request.time + duration.value(13, 'h');
+        && request.resource.data.x < request.time + duration.value(400, 'd');
     }
   }
 }
