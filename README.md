@@ -64,7 +64,7 @@ The blue dot is your position. It moves by itself while the map is the open page
 
 **Me** records GPS points in the browser (IndexedDB), splits them into lifts, climbs and descents using the map's terrain, and matches descents to pistes and off-piste routes, and climbs to ski tours. A piste counts when at least half of it, or 600 m, was skied within 35 m of its line. Distances are estimates, usually a little high because of GPS noise.
 
-An iPhone stops GPS in a web app when the screen locks. Gaps are marked and never counted. **Put in my pocket** shows a dark screen that ignores touches while recording goes on. For a full day, record with a watch or another app and import the GPX file. A day sent to a friend is packed into the link itself, simplified, and only the part inside the ski area is included.
+An iPhone stops GPS in a web app when the screen locks. Gaps are marked and never counted. **Pocket** shows a dark screen that ignores touches while recording goes on. For a full day, record with a watch or another app and import the GPX file. A day sent to a friend is packed into the link itself, simplified, and only the part inside the ski area is included.
 
 Each saved day has a timeline of its runs, lifts and climbs, the time spent on each, and a 3D replay. **My records** lists the best of all days. Top speed is the straight distance covered in at least 10 seconds, so one bad GPS point does not count; it is still an estimate. Days saved by older versions get their timeline from the saved track.
 
@@ -92,7 +92,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-35`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-36`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ### One map of Europe
 

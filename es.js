@@ -1160,7 +1160,6 @@ A mountain club lists crampons for the pass near Pico Royo.|Un club de montaña 
 Me|Yo
 Your days, runs and routes.|Tus días, bajadas y rutas.
 To record, keep this app open and the screen on: iPhones stop GPS when you lock the phone or switch app.|Para grabar, mantén esta app abierta y la pantalla encendida: el iPhone detiene el GPS al bloquear el teléfono o cambiar de app.
-Put in my pocket gives you a dark screen that ignores touches.|Llevar en el bolsillo pone una pantalla oscura que no reacciona al tacto.
 To save battery on a whole day, record with a watch or another app and import the GPX file.|Para ahorrar batería en un día entero, graba con un reloj u otra app e importa el archivo GPX.
 Recording uses a lot of battery, so keep enough to call for help.|El seguimiento gasta mucha batería, así que guarda suficiente para pedir ayuda.
 This season|Esta temporada
@@ -1244,16 +1243,41 @@ Your position is not exact.|Tu posición no es exacta.
 In the iPhone settings, turn on Precise Location for Safari Websites.|En los ajustes del iPhone, activa Ubicación exacta para los sitios web de Safari.
 Open my day|Abrir mi día
 Finish and save|Terminar y guardar
-Put in my pocket|Llevar en el bolsillo
+Pocket|Bolsillo
+Finish|Terminar
+Finished?|¿Has terminado?
+Working out your runs…|Calculando tus descensos…
+Keep recording|Seguir grabando
+Stop without saving|Parar sin guardar
+Nothing to save yet|Aún no hay nada que guardar
+You have hardly moved since you started.|Casi no te has movido desde que empezaste.
+The phone has not given a GPS position yet.|El móvil aún no ha dado ninguna posición GPS.
+Delete|Borrar
+Delete this recording?|¿Borrar esta grabación?
+It cannot be brought back.|No se podrá recuperar.
+Saving…|Guardando…
+See my day|Ver mi día
+Not saved|No se ha guardado
+The track is still here, so try again.|El track sigue aquí, así que inténtalo otra vez.
+Part of the track is missing.|Falta parte del track.
+The GPS stops when the phone is locked or you leave the app.|El GPS se para cuando bloqueas el móvil o sales de la app.
+Location is blocked|Ubicación bloqueada
+Only approximate location|Solo ubicación aproximada
+Finding GPS…|Buscando GPS…
+No GPS signal|Sin señal GPS
+Weak GPS|GPS débil
+The screen may lock|La pantalla puede bloquearse
+GPS on. Do not lock the phone.|GPS activo. No bloquees el móvil.
+Your phone shares only an approximate location, so nothing is being recorded.|Tu móvil solo comparte una ubicación aproximada, así que no se graba nada.
+On iPhone, open Settings, Privacy & Security, Location Services, Safari Websites and turn on Precise Location.|En el iPhone, abre Ajustes, Privacidad y seguridad, Localización, Sitios web de Safari y activa Ubicación exacta.
+Your phone may turn the screen off, and that stops the recording.|Tu móvil puede apagar la pantalla, y eso para la grabación.
+Turn off Low Power Mode, or set Auto-Lock to Never while you ski.|Desactiva el modo de bajo consumo o pon el bloqueo automático en Nunca mientras esquías.
+Keep the app open while you ski. The GPS stops if you lock the phone.|Deja la app abierta mientras esquías. El GPS se para si bloqueas el móvil.
+How recording works|Cómo funciona la grabación
+Pocket shows a dark screen that ignores touches, so the app stays open while you ski.|Bolsillo pone una pantalla oscura que no reacciona al tacto, para que la app siga abierta mientras esquías.
 Hold to unlock|Mantén pulsado para desbloquear
 Keep the app open. Do not press the side button.|Deja la app abierta. No pulses el botón lateral.
-No movement recorded in the last 2 minutes.|Sin movimiento registrado en los últimos 2 minutos.
-Do not lock the phone or switch app: the GPS stops. Tap Put in my pocket instead.|No bloquees el móvil ni cambies de app: el GPS se para. Toca Llevar en el bolsillo.
-Your phone does not keep the screen on for this app, so the recording will stop. Turn off Low Power Mode, or set Auto-Lock to Never while you ski.|Tu móvil no mantiene la pantalla encendida con esta app, así que la grabación se parará. Desactiva el modo de bajo consumo o pon el bloqueo automático en Nunca mientras esquías.
 The GPS stopped for a while, so part of this track is missing.|El GPS se paró un rato, así que falta parte de este track.
-Recording stopped. You had hardly moved, so there was nothing to save.|Grabación detenida. Casi no te habías movido, así que no había nada que guardar.
-Recording stopped. The phone gave no GPS position, so there was nothing to save. Check that location is allowed, and keep the app open while you ski.|Grabación detenida. El móvil no dio ninguna posición GPS, así que no había nada que guardar. Comprueba que la ubicación está permitida y deja la app abierta mientras esquías.
-Saved, but part of the track is missing. The GPS stops when the phone is locked or you leave the app.|Guardado, pero falta parte del track. El GPS se para cuando bloqueas el móvil o sales de la app.
 The pistes are not worked out yet. Open this page again with internet.|Las pistas aún no están calculadas. Vuelve a abrir esta página con internet.
 No GPS here|Sin GPS aquí
 without GPS|sin GPS
