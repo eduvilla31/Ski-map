@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xm1dh2SSawU4u4F5u096AN0cMrEJlFAUJHxSqoiZiCY=' 'sha256-fFxfVy6CJTaYd9wdqpAh2A0bzESnQNzUan1iIyJAqkg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://data.geo.admin.ch https://aws.slf.ch https://static.avalanche.report https://raw.githubusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xm1dh2SSawU4u4F5u096AN0cMrEJlFAUJHxSqoiZiCY=' 'sha256-SOMY2AxK/IiWxEdNxOErZaYkA8yvlAU9TZ1+L+ob9w0='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://data.geo.admin.ch https://aws.slf.ch https://static.avalanche.report https://raw.githubusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="lang.js"></script><script src="wx.js"></script><title>Ski map of Europe</title>
 <script>if(top===self)location.replace('./'+location.search+(location.hash||'#map'))</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -487,9 +487,11 @@ function enter(k){if(k===AID&&!over)return;if(k!==AID){fs=fg='';goodOnly=openOnl
 const STU='https://raw.githubusercontent.com/eduvilla31/Ski-map/status/status.json',SMAP='https://www.serre-chevalier.com/en/ski-area/interactive-trail-map',STC={open:'#0f8c45',closed:'#c22b2b',prep:'#c07800'};
 let ST=null,stT=0,openOnly=false;try{ST=JSON.parse(localStorage.getItem('sc-st'))}catch{}
 const zh=(d,o)=>new Date(d).toLocaleString('en-GB',{timeZone:'Europe/Zurich',...o}),hhmm=d=>zh(d,{hour:'2-digit',minute:'2-digit'}),dkey=d=>zh(d,{dateStyle:'short'}),stFresh=x=>{const a=Date.parse(x.at),n=Date.now();return n-a<108e5&&a-n<6e5&&dkey(a)===dkey(n)},
- stSrc=a=>ST?.src?Object.values(ST.src).filter(x=>x&&x.a===a&&x.f&&stFresh(x)):[];
+ stSrc=a=>{const m=(Date.now()/6e4|0)+(ST?.at||'');if(m!==stS.m)stS={m};return stS[a]??=ST?.src?Object.values(ST.src).filter(x=>x&&x.a===a&&x.f&&stFresh(x)):[]};let stS={};
 /* {k:'open'|'closed'|'prep', t:words, x:source} or null when nobody says */
-function stOf(f){if(f.t!=='p'&&f.t!=='l')return null;for(const x of stSrc(f.a)){const v=x.f[f.id];if(!v)continue;const h=/^\d{1,2}:\d\d-\d{1,2}:\d\d$/.test(v[1])?v[1].split('-').map(t=>t.padStart(5,'0')):null,n=hhmm(Date.now());if(h&&h[1]<h[0])h[1]=String(+h[1].slice(0,2)+12)+h[1].slice(2);
+/* worked out once a minute: the map asks for every line in every frame */
+let stM='',stC=new Map();function stOf(f){if(f.t!=='p'&&f.t!=='l'||!ST)return null;const m=(Date.now()/6e4|0)+(ST.at||'');if(m!==stM){stM=m;stC=new Map()}let v=stC.get(f.id);if(v===undefined)stC.set(f.id,v=stSay(f));return v}
+function stSay(f){for(const x of stSrc(f.a)){const v=x.f[f.id];if(!v)continue;const h=/^\d{1,2}:\d\d-\d{1,2}:\d\d$/.test(v[1])?v[1].split('-').map(t=>t.padStart(5,'0')):null,n=hhmm(Date.now());if(h&&h[1]<h[0])h[1]=String(+h[1].slice(0,2)+12)+h[1].slice(2);
   if(v[0]===1)return h&&n>h[1]?{k:'closed',t:`Finished today at ${h[1]}`,x}:h&&n<h[0]?{k:'prep',t:`Opens at ${h[0]}`,x}:{k:'open',t:h?`Open until ${h[1]}`:'Open',x};return v[0]===2?{k:'prep',t:'Being prepared',x}:{k:'closed',t:'Closed',x}}return null}
 const stTag=f=>{const v=stOf(f);return v?`<small class="c" style="--k:${STC[v.k]}">${v.t}</small>`:''},shut=f=>stOf(f)?.k==='closed';
 function stBox(){const e=$('stb'),L=stSrc(AID),any=Object.values(ST?.src||{}).some(x=>x?.a===AID);e.hidden=over||!!$('q').value.trim()||tab==='w';
