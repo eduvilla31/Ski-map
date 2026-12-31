@@ -1347,17 +1347,18 @@ Unnamed red piste|Pista roja sin nombre
 Unnamed black piste|Pista negra sin nombre
 Unnamed itinerary|Itinerario sin nombre
 Unnamed lift|Remonte sin nombre
-Open now|Abierto ahora
 Open today|Abierto hoy
 Closed today|Cerrado hoy
-Being prepared|En preparación
-Open|Abierto
-Closed|Cerrado
+Being prepared today|En preparación hoy
+Being prepared this morning|En preparación esta mañana
+Open this morning|Abierto esta mañana
+Closed this morning|Cerrado esta mañana
+Checked once a day. Lifts and pistes can open or close later.|Se comprueba una vez al día. Los remontes y pistas pueden abrir o cerrar después.
 Which lifts are open today?|¿Qué remontes están abiertos hoy?
 Open the resort’s live map|Abrir el mapa en directo de la estación
 The resort does not let other apps read it, so it cannot show here.|La estación no permite que otras apps lo lean, así que no puede mostrarse aquí.
 Today’s lifts and pistes are not loaded.|Los remontes y pistas de hoy no están cargados.
-The last check is too old to show.|La última comprobación es demasiado antigua para mostrarla.
+The app checks the resorts once a day, at about 9:20 in the morning.|La app consulta las estaciones una vez al día, sobre las 9:20 de la mañana.
 Connect to the internet to load them.|Conéctate a internet para cargarlos.
 Check on|Consulta en
 See if it is open today|Ver si está abierto hoy
@@ -1373,7 +1374,7 @@ const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
 const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
-[/^line (\d)$/,'línea $1'],[/^checked at (\d\d:\d\d)$/,'comprobado a las $1'],[/^(\d+) of (\d+) lifts, (\d+) of (\d+) pistes$/,'$1 de $2 remontes, $3 de $4 pistas'],[/^Open until (\d\d:\d\d)$/,'Abierto hasta las $1'],[/^Opens at (\d\d:\d\d)$/,'Abre a las $1'],[/^Finished today at (\d\d:\d\d)$/,'Hoy cerró a las $1'],
+[/^line (\d)$/,'línea $1'],[/^checked at (\d\d:\d\d)$/,'comprobado a las $1'],[/^(\d+) of (\d+) lifts, (\d+) of (\d+) pistes$/,'$1 de $2 remontes, $3 de $4 pistas'],[/^Open (this morning|today) until (\d\d:\d\d)$/,'Abierto hoy hasta las $2'],[/^Opens at (\d\d:\d\d)$/,'Abre a las $1'],[/^Finished today at (\d\d:\d\d)$/,'Hoy cerró a las $1'],
 [/^(\d+) (days?)$/,(m,n,k)=>`${n} ${k==='day'?'día':'días'}`],[/^(.+) wants to be your friend$/,'$1 quiere ser tu amigo'],[/^Add (.+) as a friend\?$/,'¿Añadir a $1 como amigo?'],[/^(.+) is now your friend\.$/,'$1 ya es tu amigo.'],[/^(.+) is no longer in your friends\.$/,'$1 ya no está en tus amigos.'],[/^(.+) has to accept\.$/,'$1 tiene que aceptar.'],[/^(.+) is already on your list\.$/,'$1 ya está en tu lista.'],[/^Remove (.+) from your friends\? You no longer see each other\.$/,'¿Quitar a $1 de tus amigos? Dejaréis de veros.'],[/^You are about ([\d,]+) km from this map\.$/,(m,a)=>`Estás a unos ${a.replace(',','.')} km de este mapa.`],[/^(\d\d:\d\d)(?: (.+))?, ([\d.]+) km$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace('.',',')} km`],[/^(\d\d:\d\d)(?: (.+))?, ([\d,]+) m up$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace(',','.')} m de subida`],[/^top (\d+) km\/h$/,'máx. $1 km/h'],[/^([\d,]+) m up$/,(m,a)=>a.replace(',','.')+' m de subida'],[/^([\d,]+) m down$/,(m,a)=>a.replace(',','.')+' m de bajada'],[/^Stop, (\d\d:\d\d)$/,'Parar, $1'],[/^Avalanche level (\d) of 5 now$/,'Nivel de aludes $1 de 5 ahora'],[/^above ([\d,]+) m, (\d) below, in (.+)\.$/,(m,a,b,c)=>`por encima de ${a.replace(',','.')} m, ${b} por debajo, en ${c}.`],[/^above ([\d,]+) m, in (.+)\.$/,(m,a,c)=>`por encima de ${a.replace(',','.')} m, en ${c}.`],[/^in (.+)\.$/,'en $1.'],
 [/^Main problems: (.+)\.$/,(m,a)=>'Problemas principales: '+a.split(', ').map(p=>({'wind slabs':'placas de viento','old weak layers':'capas débiles persistentes','new snow':'nieve reciente','wet snow':'nieve húmeda','gliding snow':'deslizamientos basales'}[p]||p)).join(', ')+'.'],
 [/^Level (\d) in (.+)\.$/,'Nivel $1 en $2.'],[/^No bulletin loaded for (.+): routes there are judged as level 3\.$/,'Sin boletín cargado para $1: las rutas de allí se valoran con nivel 3.'],[/^Valid until (\d\d:\d\d) (today|tomorrow)\.$/,(m,a,b)=>`Válido hasta las ${a} de ${b==='today'?'hoy':'mañana'}.`],[/^Avalanche level (\d) of 5 today \((.+)\)\.$/,'Nivel de aludes $1 de 5 hoy ($2).'],

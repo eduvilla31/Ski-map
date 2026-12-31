@@ -42,7 +42,7 @@ Every area loads the official bulletin for its regions and keeps it on the phone
 
 ## Open lifts and pistes
 
-`tools/status.mjs` reads the resorts' own public pages (Zermatt, Cervinia, Verbier 4 Vallées, Engelberg, Andermatt–Sedrun–Disentis, Grindelwald–Wengen, Melchsee-Frutt, Formigal-Panticosa) and writes `status.json`. `.github/workflows/status.yml` runs it during skiing hours and keeps only the latest file on the `status` branch, where the app reads it. The app hides anything older than 3 hours. `tools/status-names.json` links names that differ between a resort and this map. Serre Chevalier's live map asks automated readers to stay out, so the app only links to it. Open or closed says nothing about avalanche danger off the pistes.
+`tools/status.mjs` reads the resorts' own public pages (Zermatt, Cervinia, Verbier 4 Vallées, Engelberg, Andermatt–Sedrun–Disentis, Grindelwald–Wengen, Melchsee-Frutt, Formigal-Panticosa) and writes `status.json`. `.github/workflows/status.yml` runs it once a morning from November to April and keeps only the latest file on the `status` branch, where the app reads it. The app shows it only on the same day. `tools/status-names.json` links names that differ between a resort and this map. Serre Chevalier's live map asks automated readers to stay out, so the app only links to it. Open or closed says nothing about avalanche danger off the pistes.
 
 ## Legend
 
