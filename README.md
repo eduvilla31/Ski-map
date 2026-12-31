@@ -40,6 +40,10 @@ This is off until `live-config.js` holds the settings of a Firebase project:
 
 Every area loads the official bulletin for its regions and keeps it on the phone until it expires. A route takes the worst level of all the regions it crosses (`regions.json`). Without a valid bulletin for all of them it is judged as level 3. Always read the full bulletin.
 
+## Open lifts and pistes
+
+`tools/status.mjs` reads the resorts' own public pages (Zermatt, Cervinia, Verbier 4 Vallées, Engelberg, Andermatt–Sedrun–Disentis, Grindelwald–Wengen, Melchsee-Frutt, Formigal-Panticosa) and writes `status.json`. `.github/workflows/status.yml` runs it during skiing hours and keeps only the latest file on the `status` branch, where the app reads it. The app hides anything older than 3 hours. `tools/status-names.json` links names that differ between a resort and this map. Serre Chevalier's live map asks automated readers to stay out, so the app only links to it. Open or closed says nothing about avalanche danger off the pistes.
+
 ## Legend
 
 Pistes are green, blue, red or black by grade, off-piste is orange, ski tours are purple and lifts are grey. An open route is coloured by concern instead. Tap the legend to hide it.
@@ -88,7 +92,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-31`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-33`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ### One map of Europe
 

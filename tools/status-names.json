@@ -1,0 +1,98 @@
+{
+ "jungfrau": {
+  "Pfingsteggbahn": "Grindelwald – Pfingstegg",
+  "Wengen LWM": "Wengen – Männlichen",
+  "Firstbahn": [
+   "Grindelwald – Bort",
+   "Bort – Schreckfeld",
+   "Schreckfeld – First"
+  ],
+  "Männlichenbahn": [
+   "Grindelwald Grund – Holenstein",
+   "Holenstein – Männlichen"
+  ],
+  "Wengernalp and Jungfrau railways": [
+   "Lauterbrunnen – Wengen",
+   "Wengen – Allmend",
+   "Allmend – Wengernalp",
+   "Wengernalp – Kleine Scheidegg",
+   "Grindelwald – Grund",
+   "Grund – Brandegg",
+   "Brandegg – Alpiglen",
+   "Alpiglen – Kleine Scheidegg",
+   "Kleine Scheidegg – Eigergletscher",
+   "Eigergletscher – Jungfraujoch"
+  ],
+  "45 Lauberhorn Weltcup-Abfahrt": "45 Lauberhorn Weltcupstrecke"
+ },
+ "engelberg": {
+  "Luftseilbahn Titlis-Rotair": "TITLIS Rotair Stand – Titlis",
+  "Titlis Connect": "TITLIS Connect Stand – Titlis",
+  "Älplerseil (Luftseilbahn Untertrübsee-Trübsee)": "Cable car Untertrübsee – Trübsee",
+  "Sesselbahn Engstlensee - Jochpass": "Engstlenalp – Jochpass",
+  "Skilift Eggen": "Eggenlift",
+  "Skilift Gerschnialp": "Gerschni T-bar",
+  "Skilift Untertrübsee": "Untertrübsee T-bar",
+  "Skilift Brunnihütte-Schonegg": "Schonegg",
+  "Luftseilbahn Kilchbühl-Bord": "Bordbahn",
+  "12 9a Graustock Jochpass - Trübsee": "9a Graustock Jochpass - Trübsee",
+  "12 9b Graustock Jochpass - Trübsee": "9b Graustock Jochpass - Trübsee",
+  "5+6 6 Talabfahrt Kanonenrohr Trübsee - Engelberg": "6 Talabfahrt Kanonenrohr Trübsee - Engelberg",
+  "10 12 Jochpass - Engstlenalp": "12 Jochpass - Engstlenalp",
+  "7 13 Jochpass - Engstlenalp": "13 Jochpass - Engstlenalp",
+  "13 7 Jochpass - Trübsee": "7 Jochpass - Trübsee",
+  "9 10 Jochstock - Jochpass": "10 Jochstock - Jochpass"
+ },
+ "zermatt": {
+  "Matterhorn Express 1": "Zermatt - Furi (Matterhorn-Express)",
+  "Matterhorn Express 2": "Furi - Schwarzsee",
+  "Matterhorn Express 3": "Schwarzsee - Furgg",
+  "Matterhorn Express 4": "Furgg - Trockener Steg",
+  "Riffelberg-Express": "Furi - Riffelberg",
+  "Trockener Steg - Klein Matterhorn Glacier Ride": "Matterhorn Glacier Ride I",
+  "Kumme": [
+   "Tuftern - Tufternkumme",
+   "Tufternkumme - Rothorn"
+  ],
+  "Gornergrat railway": [
+   "Zermatt - Riffelalp",
+   "Riffelalp - Riffelberg",
+   "Riffelberg - Rotenboden",
+   "Rotenboden - Gornergrat"
+  ],
+  "Plan Maison|cable car": "Breuil-Cervinia - Plan Maison"
+ },
+ "cervinia": {
+  "Trockener Steg - Matterhorn glacier paradise": "trockener steg - klein matterhorn",
+  "Cieloalto": "cielo alto",
+  "Lago Goillet": "goillet",
+  "Plan Maison|cable car": "breuil-plan maison"
+ },
+ "verbier": {
+  "TSCD6/10 Prarion Telemixt": "Prarion-Tracouet",
+  "Tortin - Col des Gentianes": "Tortin-Gentianes",
+  "TMX Savoleyres": "Piguet Galland (Télémixte Planards-Savoleyres)",
+  "Les Chottes-La Meina-Greppon Blanc": "Les Chottes",
+  "Bambino 1": "Bambino I",
+  "Bambino 2": "Bambino II",
+  "L'Aviation": "Aviation",
+  "Tortin-Chassoure": "Chassoure",
+  "Châble - Verbier": "Le Châble-Verbier"
+ },
+ "andermatt": {
+  "Gütsch-Express (Andermatt-Nätschen)": "1 Gütsch-Express 1. Sektion Gondelbahn",
+  "Gütsch-Express (Nätschen-Gütsch)": "1a Gütsch-Express 2. Sektion Gondelbahn",
+  "71 Gletscherabfahrt": "71 Gletscherabfahrt / Bernhard Russi Run",
+  "71b Bernhard Russi Run": "71 Gletscherabfahrt / Bernhard Russi Run"
+ },
+ "formigal": {
+  "T. Escarra Inf.": "Tubo Escarra Inf.",
+  "T. Escarra Sup.": "Tubo Escarra Sup.",
+  "Tubo Minutar": "TuboMinutar",
+  "Tobogán": "Tobogán Huegas",
+  "Agua": "Pista del Agua"
+ },
+ "frutt": {
+  "Bettenalp|drag": "Skilift Bettenalp"
+ }
+}

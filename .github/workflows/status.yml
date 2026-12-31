@@ -1,0 +1,41 @@
+# Reads which lifts and pistes are open (tools/status.mjs) and keeps only the latest answer on the `status` branch.
+name: Open lifts and pistes
+on:
+  schedule:
+    - cron: '7,27,47 5-16 * 1-4,11,12 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: status
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /tools/status*
+            /areas/*/geo.json
+            /areas/*/geo-wide.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Read the resorts' pages
+        run: |
+          mkdir out
+          if git fetch --depth 1 origin status; then git show FETCH_HEAD:status.json > out/status.json || rm -f out/status.json; fi
+          node tools/status.mjs out/status.json
+      - name: Publish the latest status only
+        run: |
+          cd out
+          git init -q -b status
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add status.json
+          git commit -qm 'Latest status'
+          git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -qf "https://github.com/${{ github.repository }}" status
+        env:
+          TOKEN: ${{ github.token }}
