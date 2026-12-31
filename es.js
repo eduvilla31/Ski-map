@@ -1160,7 +1160,8 @@ A mountain club lists crampons for the pass near Pico Royo.|Un club de montaña 
 Me|Yo
 Your days, runs and routes.|Tus días, bajadas y rutas.
 To record, keep this app open and the screen on: iPhones stop GPS when you lock the phone or switch app.|Para grabar, mantén esta app abierta y la pantalla encendida: el iPhone detiene el GPS al bloquear el teléfono o cambiar de app.
-For a whole day in your pocket, record with a watch or another app and import the GPX file.|Para un día entero en el bolsillo, graba con un reloj u otra app e importa el archivo GPX.
+Put in my pocket gives you a dark screen that ignores touches.|Llevar en el bolsillo pone una pantalla oscura que no reacciona al tacto.
+To save battery on a whole day, record with a watch or another app and import the GPX file.|Para ahorrar batería en un día entero, graba con un reloj u otra app e importa el archivo GPX.
 Recording uses a lot of battery, so keep enough to call for help.|El seguimiento gasta mucha batería, así que guarda suficiente para pedir ayuda.
 This season|Esta temporada
 Pistes skied|Pistas esquiadas
@@ -1243,6 +1244,19 @@ Your position is not exact.|Tu posición no es exacta.
 In the iPhone settings, turn on Precise Location for Safari Websites.|En los ajustes del iPhone, activa Ubicación exacta para los sitios web de Safari.
 Open my day|Abrir mi día
 Finish and save|Terminar y guardar
+Put in my pocket|Llevar en el bolsillo
+Hold to unlock|Mantén pulsado para desbloquear
+Keep the app open. Do not press the side button.|Deja la app abierta. No pulses el botón lateral.
+No movement recorded in the last 2 minutes.|Sin movimiento registrado en los últimos 2 minutos.
+Do not lock the phone or switch app: the GPS stops. Tap Put in my pocket instead.|No bloquees el móvil ni cambies de app: el GPS se para. Toca Llevar en el bolsillo.
+Your phone does not keep the screen on for this app, so the recording will stop. Turn off Low Power Mode, or set Auto-Lock to Never while you ski.|Tu móvil no mantiene la pantalla encendida con esta app, así que la grabación se parará. Desactiva el modo de bajo consumo o pon el bloqueo automático en Nunca mientras esquías.
+The GPS stopped for a while, so part of this track is missing.|El GPS se paró un rato, así que falta parte de este track.
+Recording stopped. You had hardly moved, so there was nothing to save.|Grabación detenida. Casi no te habías movido, así que no había nada que guardar.
+Recording stopped. The phone gave no GPS position, so there was nothing to save. Check that location is allowed, and keep the app open while you ski.|Grabación detenida. El móvil no dio ninguna posición GPS, así que no había nada que guardar. Comprueba que la ubicación está permitida y deja la app abierta mientras esquías.
+Saved, but part of the track is missing. The GPS stops when the phone is locked or you leave the app.|Guardado, pero falta parte del track. El GPS se para cuando bloqueas el móvil o sales de la app.
+The pistes are not worked out yet. Open this page again with internet.|Las pistas aún no están calculadas. Vuelve a abrir esta página con internet.
+No GPS here|Sin GPS aquí
+without GPS|sin GPS
 See it on the map|Verlo en el mapa
 Hide this track|Ocultar este track
 skied|esquiados
@@ -1374,7 +1388,7 @@ const MO={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',
 const sec=s=>s?', '+(X[s]||s.replace(/ & /g,' y ')):'',SL=s=>s.replace('under','menos de').replace('over','más de').replace(' to ',' a '),AG='(just now|\\d+ min ago|\\d+ h \\d+ min ago)',ag=s=>s==='just now'?'ahora mismo':'hace '+s.replace(' ago',''),dy=s=>s==='today'?'hoy':'el '+lo(X[s]||s),fr=s=>{const v=t(s);return/^el /.test(v)?'del '+v.slice(3):'de '+v},ab=s=>{const v=t(s);return/^(El|La|Los|Las) /.test(v)?lo(v):v},w=s=>s.replace(' km',' km');
 const LW=k=>lo(LI[k.charAt(0).toUpperCase()+k.slice(1)]||k);
 startSpanish(X,[
-[/^line (\d)$/,'línea $1'],[/^checked at (\d\d:\d\d)$/,'comprobado a las $1'],[/^(\d+) of (\d+) lifts, (\d+) of (\d+) pistes$/,'$1 de $2 remontes, $3 de $4 pistas'],[/^Open (this morning|today) until (\d\d:\d\d)$/,'Abierto hoy hasta las $2'],[/^Opens at (\d\d:\d\d)$/,'Abre a las $1'],[/^Finished today at (\d\d:\d\d)$/,'Hoy cerró a las $1'],
+[/^line (\d)$/,'línea $1'],[/^([\d,]+) m (lower|higher) afterwards$/,(m,n,k)=>`${n.replace(',','.')} m más ${k==='lower'?'abajo':'arriba'} después`],[/^checked at (\d\d:\d\d)$/,'comprobado a las $1'],[/^(\d+) of (\d+) lifts, (\d+) of (\d+) pistes$/,'$1 de $2 remontes, $3 de $4 pistas'],[/^Open (this morning|today) until (\d\d:\d\d)$/,'Abierto hoy hasta las $2'],[/^Opens at (\d\d:\d\d)$/,'Abre a las $1'],[/^Finished today at (\d\d:\d\d)$/,'Hoy cerró a las $1'],
 [/^(\d+) (days?)$/,(m,n,k)=>`${n} ${k==='day'?'día':'días'}`],[/^(.+) wants to be your friend$/,'$1 quiere ser tu amigo'],[/^Add (.+) as a friend\?$/,'¿Añadir a $1 como amigo?'],[/^(.+) is now your friend\.$/,'$1 ya es tu amigo.'],[/^(.+) is no longer in your friends\.$/,'$1 ya no está en tus amigos.'],[/^(.+) has to accept\.$/,'$1 tiene que aceptar.'],[/^(.+) is already on your list\.$/,'$1 ya está en tu lista.'],[/^Remove (.+) from your friends\? You no longer see each other\.$/,'¿Quitar a $1 de tus amigos? Dejaréis de veros.'],[/^You are about ([\d,]+) km from this map\.$/,(m,a)=>`Estás a unos ${a.replace(',','.')} km de este mapa.`],[/^(\d\d:\d\d)(?: (.+))?, ([\d.]+) km$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace('.',',')} km`],[/^(\d\d:\d\d)(?: (.+))?, ([\d,]+) m up$/,(m,h,n,k)=>`${h}${n?' '+n:''}, ${k.replace(',','.')} m de subida`],[/^top (\d+) km\/h$/,'máx. $1 km/h'],[/^([\d,]+) m up$/,(m,a)=>a.replace(',','.')+' m de subida'],[/^([\d,]+) m down$/,(m,a)=>a.replace(',','.')+' m de bajada'],[/^Stop, (\d\d:\d\d)$/,'Parar, $1'],[/^Avalanche level (\d) of 5 now$/,'Nivel de aludes $1 de 5 ahora'],[/^above ([\d,]+) m, (\d) below, in (.+)\.$/,(m,a,b,c)=>`por encima de ${a.replace(',','.')} m, ${b} por debajo, en ${c}.`],[/^above ([\d,]+) m, in (.+)\.$/,(m,a,c)=>`por encima de ${a.replace(',','.')} m, en ${c}.`],[/^in (.+)\.$/,'en $1.'],
 [/^Main problems: (.+)\.$/,(m,a)=>'Problemas principales: '+a.split(', ').map(p=>({'wind slabs':'placas de viento','old weak layers':'capas débiles persistentes','new snow':'nieve reciente','wet snow':'nieve húmeda','gliding snow':'deslizamientos basales'}[p]||p)).join(', ')+'.'],
 [/^Level (\d) in (.+)\.$/,'Nivel $1 en $2.'],[/^No bulletin loaded for (.+): routes there are judged as level 3\.$/,'Sin boletín cargado para $1: las rutas de allí se valoran con nivel 3.'],[/^Valid until (\d\d:\d\d) (today|tomorrow)\.$/,(m,a,b)=>`Válido hasta las ${a} de ${b==='today'?'hoy':'mañana'}.`],[/^Avalanche level (\d) of 5 today \((.+)\)\.$/,'Nivel de aludes $1 de 5 hoy ($2).'],
