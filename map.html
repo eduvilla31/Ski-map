@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xm1dh2SSawU4u4F5u096AN0cMrEJlFAUJHxSqoiZiCY=' 'sha256-PD9X/825WWFuaDmvC/JiCCJLNIgUJmVTNXkUJJP0f/M='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://data.geo.admin.ch https://aws.slf.ch https://static.avalanche.report https://raw.githubusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Xm1dh2SSawU4u4F5u096AN0cMrEJlFAUJHxSqoiZiCY=' 'sha256-b3SxLXRE1iBwEi4U1ZgN//lF4xMKoe29weaq0HJryMs='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://api.open-meteo.com https://data.geo.admin.ch https://aws.slf.ch https://static.avalanche.report https://raw.githubusercontent.com; frame-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="lang.js"></script><script src="wx.js"></script><title>Ski map of Europe</title>
 <script>if(top===self)location.replace('./'+location.search+(location.hash||'#map'))</script>
 <link rel="manifest" href="manifest.webmanifest">
@@ -101,7 +101,7 @@ ul{list-style:none;margin:0;padding:0}
 #bar,#card{display:none}body.full #bar{position:absolute;left:8px;bottom:calc(var(--ah,38px) + 8px);max-width:calc(100% - 76px);display:flex;flex-wrap:wrap;gap:6px}#bar button{min-height:46px;display:flex;align-items:center;gap:7px;border:0;border-radius:23px;background:#fff;color:#0d2136;font-size:15px;font-weight:700;padding:2px 14px 0 11px;box-shadow:0 1px 5px #0d213655}#bar i{display:flex;width:20px;height:8px;margin-top:-3px;border-radius:4px;overflow:hidden;background:var(--k);box-shadow:0 0 0 1.5px #fff}#bar u{flex:1;background:var(--k)}#bar button[aria-pressed=true]{background:#0d2136;color:#fff}#bar button[aria-pressed=false]{background:#ffffffd9;color:#4b6076}#bar button[aria-pressed=false] i{filter:grayscale(1);opacity:.45}
 body.full.pk #card{position:absolute;left:8px;right:8px;max-width:460px;bottom:calc(var(--ah,38px) + 8px);display:block;background:#fff;color:#0d2136;border-radius:14px;padding:12px 14px;box-shadow:0 2px 12px #0d213677}#card b{display:flex;align-items:center;gap:8px;font-size:18px;line-height:1.2;padding-right:44px}#card b i{flex:none;width:14px;height:14px;border-radius:50%}#card p{font-size:15px;line-height:1.35;color:#4b6076;margin-top:3px;padding-right:44px}#card .c{color:#0d2136;font-weight:600}#cx{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:#0d2136;font-size:20px}#cd{width:100%;min-height:46px;margin-top:10px;border:0;border-radius:10px;background:#d1006c;color:#fff;font-size:16px;font-weight:800;padding:3px 10px 0}
 body.full:not(.far):not(.pk) #leg,body.full.nk #leg,body.full.pk #bar,body.full.far #bar,body:has(#fly:not([hidden])) #bar,#map.on #bar,body:has(#ask:not([hidden])) #bar{display:none}body.full.pk #leg{bottom:calc(var(--ah,38px) + var(--bh,150px) + 16px)}body.full #toast{bottom:calc(var(--ah,38px) + 168px)}
-.lay #bW{display:none}
+
 #go1{width:100%;min-height:54px;margin-top:14px;border:0;border-radius:10px;background:var(--act);color:#fff;font-weight:800;font-size:19px;padding:4px 12px 0}
 .dz{margin-top:14px;border-radius:10px;background:var(--soft);overflow:hidden}.dz>p{padding:0 13px 11px;font-size:15px;line-height:1.4}.dz h3{margin:0!important;padding:12px 13px 2px;font-size:19px!important;line-height:1.2}
 .dz button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:10px 13px 9px;font-size:15px;line-height:1.4}.dz button b{display:block;font-size:16px}
@@ -125,7 +125,7 @@ body.full:not(.far):not(.pk) #leg,body.full.nk #leg,body.full.pk #bar,body.full.
 </style></head><body>
 <main id="map" aria-label="3D map"><canvas id="c" tabindex="0" aria-label="3D map. Drag to move, pinch or scroll to zoom, use two fingers or right-drag to rotate and tilt. Arrow keys move, Q and E rotate, plus and minus zoom."></canvas>
 <div id="labels" aria-hidden="true"></div><div id="tip" hidden></div>
-<div class="lay"><button id="bW" aria-pressed="true">Winter</button><button id="bA" aria-pressed="false">Slopes</button><button id="bC" aria-pressed="false">Cliffs</button><button id="bD" aria-pressed="false">Snow</button><button id="bS" aria-pressed="false">Summer</button><i></i><button id="rec" hidden>Record</button><button id="bR" aria-pressed="true">Roads</button><button id="tk" hidden></button></div>
+<div class="lay"><button id="bA" aria-pressed="false">Slopes</button><button id="bC" aria-pressed="false">Cliffs</button><button id="bD" aria-pressed="false">Snow</button><i></i><button id="rec" hidden>Record</button><button id="bR" aria-pressed="true">Roads</button><button id="tk" hidden></button></div>
 <button id="leg" aria-label="Legend. Tap to hide or show."></button>
 <div id="ks" hidden><b style="background:#9c5a1c">under 50 cm</b><b style="background:#8fd0f5;color:#0d2136">50+</b><b style="background:#2f7fd6">80+</b><b style="background:#1b2f8f">120+</b></div>
 <div class="key2" id="k2" hidden><div id="key"><b style="background:#fadc14">30°</b><b style="background:#ff8214">35°</b><b style="background:#e1141e;color:#fff">40°</b><b style="background:#963caf;color:#fff">45°+</b></div><button id="bN" aria-pressed="false">Only shady slopes over 2,000 m</button></div>
@@ -246,7 +246,7 @@ let nT=0;function squares(){const now=Date.now();for(const[z,lim,rad,cap]of[[7,1
   const keep=new Set(W.map(w=>w.k));if(Q.size>cap)for(const[k,t]of Q)if(!keep.has(k)&&t.g){gl.deleteTexture(t.tx.win);unmesh(t.m);Q.delete(k);dirty=true;if(Q.size<=cap)break}
   for(const w of W){const t=Q.get(w.k);if(nT>=5)return;if(t&&(t.g||t.load||t.bad>now-15000))continue;nT++;Q.set(w.k,{load:1});fetch(`base/${z}/${w.x}_${w.y}.bin`).then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>unpack(b,z,w.x,w.y)).then(t=>{Q.set(w.k,t);if(z===9)retrack();dirty=true},()=>Q.set(w.k,{bad:Date.now()})).finally(()=>{nT--;look=0})}}}
 /* one step at a time: the wide ground of the areas near the view, the squares near the middle, then the picture layers in use, then the sharpest picture for the square in the middle */
-const wideTx=['winw','satw','slow','clw'],lost={satw:()=>$('bW').click(),slow:()=>{slope=false;pr('bA',false);$('k2').hidden=true},clw:()=>{cliffs=autoC=false;pr('bC',false)}};
+const wideTx=['winw','satw','slow','clw'],lost={satw:()=>{sat=false},slow:()=>{slope=false;pr('bA',false);$('k2').hidden=true},clw:()=>{cliffs=autoC=false;pr('bC',false)}};
 /* weather of the nearest part of the area */
 /* weather for the place in the middle of the view: the nearest part of an area, or else the nearest resort or town. It waits until the map rests */
 let wxK='',wxT=0;function wxNear(){const e=$('wxb');if(over){const p=goal.d<900&&PL.length?PL.reduce((b,p)=>{if(p.k!=='r'&&p.k!=='c')return b;const d=M.hypot(p.x-goal.x,p.z-goal.z)*(p.k==='c'?1.5:1);return d<b[0]?[d,p]:b},[M.max(120,goal.d*.4),null])[1]:null;if(!p||$('q').value.trim()){e.hidden=true;return}const k=p.n+p.la;if(k!==wxK){wxK=k;wxT=Date.now();return}if(Date.now()-wxT<900)return;e.hidden=false;wxBox({n:p.n,l:p.l,la:p.la,lo:p.lo});return}
@@ -542,9 +542,9 @@ const goSec=s=>goTo_(AR.F.filter(f=>f.sec===s&&has(f.t)));
 function goTo_(L){const P=L.filter(f=>f.pts.length).flatMap(f=>f.pts.map(p=>p[p.length>>1]));if(!P.length)return;const q=(i,a)=>P.map(p=>p[i]).sort((x,y)=>x-y)[M.min(P.length-1,P.length*a|0)],x0=q(0,.08),x1=q(0,.92),z0=q(2,.08),z1=q(2,.92);unfol();goal.x=(x0+x1)/2;goal.z=(z0+z1)/2;goal.d=M.max(55,M.min(300,M.hypot(x1-x0,z1-z0)*1.25));clampG();dirty=true}
 $('q').oninput=()=>{if(sel)select(null);$('risk').hidden=over;drawList()};$('q').onkeydown=e=>{if(e.key==='Enter'){const b=$('list').querySelector('button');if(b&&$('q').value.trim())b.click()}};$('list').onclick=e=>{const b=e.target.closest('button[data-id],button[data-pl]');if(b?.dataset.pl){goPlace(PL[+b.dataset.pl]);return}if(b)select(F.find(f=>f.id===b.dataset.id))};
 function pr(b,v){$(b).setAttribute('aria-pressed',v)}
-$('bW').onclick=()=>{sat=false;pr('bW',true);pr('bS',false);dirty=true};
+
 $('bC').onclick=()=>{cliffs=!cliffs;autoC=false;if(cliffs&&slope)$('bA').click();pr('bC',cliffs);dirty=true};
-$('bS').onclick=async()=>{if(sat)return $('bW').click();sat=true;pr('bW',false);pr('bS',true);dirty=true};
+
 $('bD').onclick=()=>{if(!SN)return;snowOn=!snowOn;pr('bD',snowOn);$('ks').hidden=!snowOn;if(snowOn&&slope)$('bA').click();dirty=true};
 $('bR').onclick=()=>{roads=!roads;pr('bR',roads);try{localStorage.setItem('sc-roads',roads?'1':'0')}catch{}dirty=true};pr('bR',roads);
 $('bA').onclick=async()=>{slope=!slope;if(slope&&cliffs){cliffs=autoC=false;pr('bC',false)}if(slope&&snowOn)$('bD').click();pr('bA',slope);$('k2').hidden=!slope;dirty=true};

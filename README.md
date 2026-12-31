@@ -78,9 +78,9 @@ Each saved day has a timeline of its runs, lifts and climbs, the time spent on e
 2. Tap Share, then **Add to Home Screen**.
 3. Open it once from the new icon while online, and leave it open until the map has loaded. The map of Europe itself is about 3 MB.
 
-Each area with routes is saved when you go there, about 10 to 20 MB each. Go to each one online and wait for "Saved for offline use". Around Engelberg, Andermatt and Grindelwald, the close-up squares are saved when you look at them, or all at once with **Save all of this area** (about 90 MB). Summer photos are not saved.
+Each area with routes is saved when you go there, about 10 to 20 MB each. Go to each one online and wait for "Saved for offline use". Around Engelberg, Andermatt and Grindelwald, the close-up squares are saved when you look at them, or all at once with **Save all of this area** (about 90 MB).
 
-Offline, the map, routes, slope angles, cliffs and saved conditions still work. Live weather and the Summer (satellite) view need a connection.
+Offline, the map, routes, slope angles, cliffs and saved conditions still work. Live weather needs a connection.
 
 ## Run it locally
 
@@ -92,7 +92,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-38`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-39`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ### One map of Europe
 

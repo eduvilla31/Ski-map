@@ -364,7 +364,6 @@ Winter|Invierno
 Slopes|Pendientes
 Cliffs|Cortados
 Snow|Nieve
-Summer|Verano
 under 50 cm|menos de 50 cm
 Only shady slopes over 2,000 m|Solo laderas en sombra por encima de 2,000 m
 Show the map full screen|Ver el mapa a pantalla completa
