@@ -2,8 +2,8 @@
 name: Open lifts and pistes
 on:
   schedule:
-    # once a morning, 09:17 in winter time: earlier, most lifts still show as closed
-    - cron: '17 8 * 1-4,11,12 *'
+    # 09:17, 11:17, 13:17 and 15:17 in winter time: earlier, most lifts still show as closed
+    - cron: '17 8,10,12,14 * 1-4,11,12 *'
   workflow_dispatch:
 permissions:
   contents: write

@@ -132,7 +132,7 @@ const at = new Date().toISOString(), res = {};
 let old = {}; try { old = JSON.parse(fs.readFileSync(process.argv[2])).src; } catch {}
 await Promise.all(Object.entries(R).map(async ([k, f]) => {
   try {
-    const go = async n => { try { return await f(); } catch (e) { if (!n) throw e; await new Promise(r => setTimeout(r, 6e4)); return go(n - 1); } }; // there is one run a day, so try three times
+    const go = async n => { try { return await f(); } catch (e) { if (!n) throw e; await new Promise(r => setTimeout(r, 6e4)); return go(n - 1); } }; // the next run is 2 hours away, so try three times
     const seen = new Set(), L = (await go(process.argv[3] ? 0 : 2)).filter(x => { const q = x.t + x.n; return x.n && (seen.has(q) ? false : seen.add(q)); }); if (L.length < 10) throw Error('hardly anything found on the page');
     const n = (t, o) => L.filter(x => x.t === t && (!o || x.s === 1)).length;
     res[k] = { a: SRC[k].a, sec: SRC[k].sec, n: SRC[k].n, u: SRC[k].u, at, l: [n('l', 1), n('l')], p: [n('p', 1), n('p')], f: match(k, L) };

@@ -1353,12 +1353,12 @@ Being prepared today|En preparación hoy
 Being prepared this morning|En preparación esta mañana
 Open this morning|Abierto esta mañana
 Closed this morning|Cerrado esta mañana
-Checked once a day. Lifts and pistes can open or close later.|Se comprueba una vez al día. Los remontes y pistas pueden abrir o cerrar después.
+Checked every 2 hours from about 9:20 to 15:20. Lifts and pistes can open or close in between.|Se comprueba cada 2 horas, de 9:20 a 15:20 aproximadamente. Los remontes y pistas pueden abrir o cerrar entre medias.
 Which lifts are open today?|¿Qué remontes están abiertos hoy?
 Open the resort’s live map|Abrir el mapa en directo de la estación
 The resort does not let other apps read it, so it cannot show here.|La estación no permite que otras apps lo lean, así que no puede mostrarse aquí.
 Today’s lifts and pistes are not loaded.|Los remontes y pistas de hoy no están cargados.
-The app checks the resorts once a day, at about 9:20 in the morning.|La app consulta las estaciones una vez al día, sobre las 9:20 de la mañana.
+The app checks the resorts every 2 hours from about 9:20 to 15:20.|La app consulta las estaciones cada 2 horas, de 9:20 a 15:20 aproximadamente.
 Connect to the internet to load them.|Conéctate a internet para cargarlos.
 Check on|Consulta en
 See if it is open today|Ver si está abierto hoy

@@ -42,7 +42,7 @@ Every area loads the official bulletin for its regions and keeps it on the phone
 
 ## Open lifts and pistes
 
-`tools/status.mjs` reads the resorts' own public pages (Zermatt, Cervinia, Verbier 4 Vallées, Engelberg, Andermatt–Sedrun–Disentis, Grindelwald–Wengen, Melchsee-Frutt, Formigal-Panticosa) and writes `status.json`. `.github/workflows/status.yml` runs it once a morning from November to April and keeps only the latest file on the `status` branch, where the app reads it. The app shows it only on the same day. `tools/status-names.json` links names that differ between a resort and this map. Serre Chevalier's live map asks automated readers to stay out, so the app only links to it. Open or closed says nothing about avalanche danger off the pistes.
+`tools/status.mjs` reads the resorts' own public pages (Zermatt, Cervinia, Verbier 4 Vallées, Engelberg, Andermatt–Sedrun–Disentis, Grindelwald–Wengen, Melchsee-Frutt, Formigal-Panticosa) and writes `status.json`. `.github/workflows/status.yml` runs it every 2 hours from about 9:20 to 15:20, November to April, and keeps only the latest file on the `status` branch, where the app reads it. The app shows it only on the same day. `tools/status-names.json` links names that differ between a resort and this map. Serre Chevalier's live map asks automated readers to stay out, so the app only links to it. Open or closed says nothing about avalanche danger off the pistes.
 
 ## Legend
 
@@ -92,7 +92,7 @@ python3 -m http.server 8000
 
 Then open <http://localhost:8000>.
 
-If you change any file, raise the cache version (`sc-33`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
+If you change any file, raise the cache version (`sc-34`) at the top of `sw.js` so installed copies update. If you change files in `areas/`, raise that area's `area-N-` in `V` too, and run `python3 tools/catalog.py` to rebuild `catalog.json`, the route list the start page searches. `tools/` holds the scripts that built those areas, with the Formigal ones in `tools/formigal/`.
 
 ### One map of Europe
 
